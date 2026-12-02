@@ -290,3 +290,22 @@ footer{margin-top:56px}
 [data-theme=dark] .hero h1,[data-theme=dark] .hero p{color:#ece8f3 !important}
 [data-theme=dark] .site{background:rgba(27,24,36,.92)}
 @media(max-width:700px){.site .nav a{padding:6px 7px;font-size:13px}.site .wrap{padding-inline:12px}}
+
+/* airy summaries */
+section.block,.bio-card{padding:24px 22px;margin:22px 0}
+section.block>h2,.bio-title{font-size:21px;margin:10px 0 6px;line-height:1.35}
+.sub{font-size:15px;margin-bottom:14px}
+ul.items,ul.pts,.bio-points{font-size:16px;line-height:1.75;padding-inline-start:20px}
+ul.items li,ul.pts li,.bio-points li{margin:12px 0}
+ul.items b{font-size:15.5px;margin-bottom:2px}
+.mem,.rule,.bio-memory,.ex{padding:14px 16px;font-size:15px;line-height:1.7;margin-top:18px;border-radius:14px}
+.bio-items{gap:12px;margin-top:16px}
+.bio-item{padding:14px 16px;font-size:15px;line-height:1.65}
+.formula{padding:14px 16px;margin:12px 0;font-size:15px}
+.page-head{margin:28px 0 12px}
+.page-head p{font-size:16px;line-height:1.7}
+.pill-row{margin:20px 0 10px;gap:10px}
+.note{padding:16px 18px;font-size:15px;line-height:1.7;margin:20px 0}
+.block-tag,.bio-label{margin-bottom:4px}
+.tbl-wrap{margin-top:16px}table.tbl{font-size:14.5px}table.tbl th,table.tbl td{padding:11px 12px}
+@media(max-width:600px){section.block,.bio-card{padding:20px 16px}}
