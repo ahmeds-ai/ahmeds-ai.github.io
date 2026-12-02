@@ -319,3 +319,8 @@ ul.items b{font-size:15.5px;margin-bottom:2px}
 @media (max-width:520px){
   #tt td,#tt th{padding:6px 7px;font-size:12px}
 }
+/* chapter chips: clickable, never cut off */
+.pill-row{width:100%;box-sizing:border-box;max-width:100%}
+.pill-row .pill{max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;cursor:pointer;text-decoration:none;color:inherit}
+main h2[id]{scroll-margin-top:84px}
+html{scroll-behavior:smooth}
