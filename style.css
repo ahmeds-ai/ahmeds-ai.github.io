@@ -201,3 +201,4 @@ html[dir=rtl] .back{flex-direction:row-reverse;justify-content:flex-end}
 .site .tools{flex:none}
 @media(max-width:700px){.site .wrap{flex-wrap:wrap}}
 .site .nav{flex-wrap:nowrap;white-space:nowrap}
+.arnote{margin:6px 0 10px;padding:8px 12px;border-radius:12px;background:var(--violet-soft);border-inline-start:4px solid var(--violet);font-size:15px;line-height:1.8}
