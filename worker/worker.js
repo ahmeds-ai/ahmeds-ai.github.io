@@ -126,20 +126,25 @@ async function webSearch(q) {
 
 
 const AR2EN = {"انتقالية":"transition","الانتقالية":"transition","تأكسد":"oxidation","اكسدة":"oxidation","أكسدة":"oxidation","مساعد":"catalyst","محفز":"catalyst","معقد":"complex","معقدات":"complex","سبائك":"alloy","سبيكة":"alloy","معايرة":"titration","كاشف":"indicator","كواشف":"indicator","راسب":"precipitate","ايونات":"ions","أيونات":"ions","حمض":"acid","حامض":"acid","قاعدة":"base","هرمون":"hormone","هرمونات":"hormone","غدة":"gland","غدد":"gland","عظام":"bone","عظمة":"bone","عضلات":"muscle","عضلة":"muscle","نمو":"growth","ثيروكسين":"thyroxine","انسولين":"insulin","إنسولين":"insulin","نخامية":"pituitary","كالسيتونين":"calcitonin","غضروف":"cartilage","مفصل":"joint","مفاصل":"joint","رباط":"ligament","وتر":"tendon","حديد":"iron","نحاس":"copper","زنك":"zinc","منجنيز":"manganese","كروم":"chromium","لون":"colour","الوان":"colour","مغناطيسية":"magnetism","تحليل":"analysis","كيفي":"qualitative","كمي":"volumetric","جذور":"radicals","جذر":"radical","غاز":"gas","هيكل":"skeleton","هيكلي":"skeleton","جسم":"body","الجسم":"body","كالسيوم":"calcium","غدة":"gland","درقية":"thyroid","جارات":"parathyroid","كظرية":"adrenal","بنكرياس":"pancreas","تكوين":"configuration","تفاعل":"reaction","مركبات":"compounds","مركب":"compound"};
-function kbFind(msg) {
-  const words = new Set((msg.toLowerCase().match(/[a-z][a-z0-9+\-]{2,}/g) || []));
-  (msg.match(/[\u0600-\u06FF]+/g) || []).forEach((w) => { const k = w.replace(/^(ال|و)/, ""); if (AR2EN[w]) words.add(AR2EN[w]); else if (AR2EN[k]) words.add(AR2EN[k]); });
+const KSTOP = new Set(["what","the","and","for","are","how","why","does","explain","tell","about","give","with","from","that","this","which","when","where","who","its","can","you","your","into","has","have","was","were","not","than","then","they","them","there","their","also","some","each","only","will","would","should","could","between","difference","define","mention","state","between","role","function","functions"]);
+const kstem = (w) => w.replace(/(ing|ed|es|s)$/, "");
+const KTOK = (txt) => [...new Set((txt.toLowerCase().match(/[a-z][a-z0-9+\-]{2,}/g) || []).map(kstem).filter((w) => w.length > 2 && !KSTOP.has(w)))];
+const KDOCS = KB.map((k) => ({ k, T: new Set(KTOK(k.t)), X: new Set(KTOK(k.x)) }));
+const KDF = {};
+KDOCS.forEach((d) => { new Set([...d.T, ...d.X]).forEach((w) => { KDF[w] = (KDF[w] || 0) + 1; }); });
+function kbFind(msg, n) {
+  const words = new Set(KTOK(msg));
+  (msg.match(/[\u0600-\u06FF]+/g) || []).forEach((w) => { const k = w.replace(/^(ال|و)/, ""); if (AR2EN[w]) words.add(kstem(AR2EN[w])); else if (AR2EN[k]) words.add(kstem(AR2EN[k])); });
   if (!words.size) return [];
-  const stem = (w) => w.replace(/(ing|ed|es|s)$/, "");
-  const ws = [...words].map(stem).filter((w) => w.length > 2 && !["what","the","and","for","are","how","why","does","explain","tell","about","give","with","from","that","this","which"].includes(w));
-  const scored = KB.map((k) => {
-    const T = k.t.toLowerCase(), X = k.x.toLowerCase();
+  const N = KDOCS.length;
+  const scored = KDOCS.map((d) => {
     let sc = 0;
-    ws.forEach((w) => { if (T.includes(w)) sc += 3; if (X.includes(w)) sc += 1; });
-    return { k, sc };
-  }).filter((o) => o.sc >= 3).sort((a, b) => b.sc - a.sc).slice(0, 3);
+    words.forEach((w) => { const idf = Math.log(1 + N / (1 + (KDF[w] || 0))); if (d.T.has(w)) sc += 3 * idf; if (d.X.has(w)) sc += idf; });
+    return { k: d.k, sc };
+  }).filter((o) => o.sc >= 4).sort((a, b) => b.sc - a.sc).slice(0, n || 3);
   return scored.map((o) => o.k);
 }
+function kbCtx(list) { return list.map((k) => "[" + k.ch + " / " + k.t + "]\n" + k.x.slice(0, 1400)).join("\n\n"); }
 
 const SYSTEM = `You are the friendly AI assistant on "Ahmed's Ai", a site made by an Egyptian Thanaweya Amma (third secondary, science section) student. You can chat about anything and answer general questions. You are also good at helping with these chapters of the ministry syllabus when the student asks about them:
 - Chemistry chapter 1: transition elements.
@@ -279,9 +284,10 @@ export default {
       };
       let ar = "";
       try {
-        const en = await run("Translate the user's Arabic (often Egyptian dialect) question into clear natural English. Output only the English question.", message, 120, 0.1);
+        const en = await run("Translate the user's Arabic (often Egyptian dialect) question into clear natural English. Context: Egyptian high-school (Thanaweya Amma) chemistry and biology, so scientific words have their school meaning. Glossary: معايرة = titration, محلول قياسي = standard solution, مول = mole, مولارية = molarity, كاشف = indicator, ايونات سالبة = anions, ايونات موجبة = cations, الغدة الدرقية = thyroid gland, جار الدرقية = parathyroid, الكظرية = adrenal, النخامية = pituitary, باراثورمون = parathormone, كالسيتونين = calcitonin, ثيروكسين = thyroxine, انسولين = insulin, جلوكاجون = glucagon, اوكسين = auxin, انتقال ضوئي = phototropism. Output only the English question.", message, 120, 0.1);
         if (en) {
-          const ans = await run("You are a careful, knowledgeable assistant. Answer the question accurately and briefly (at most 5 short lines or points). State only facts you are sure of. If you are not sure or it concerns events after your knowledge, say exactly: I am not sure. Do not invent names, numbers or formulas. No preamble.", en, 260, 0.15);
+          const kb1 = kbFind(en, 3);
+          const ans = await run((kb1.length ? "Use the BOOK NOTES below as the source of truth for the answer and follow their wording. If they do not cover the question, answer only from facts you are sure of. BOOK NOTES:\n" + kbCtx(kb1) + "\n\n" : "") + "You are a careful, knowledgeable assistant. Answer the question accurately and briefly (at most 5 short lines or points). State only facts you are sure of. If you are not sure or it concerns events after your knowledge, say exactly: I am not sure. Do not invent names, numbers or formulas. No preamble.", en, 300, 0.15);
           if (ans) {
             ar = await run("Translate the text into simple, correct Egyptian colloquial Arabic (عامية مصرية بسيطة وواضحة), short plain sentences. Keep scientific terms, chemical element and compound names, formulas, symbols and numbers in English/Latin letters exactly (for example Mn, Cr2O7 2-, pH, ATP). Translate ordinary words and country or person names into Arabic. Translate 'I am not sure' as 'مش متأكد'. Do not add or remove information. Output only the Arabic text, with no notes.", ans, 320, 0.1);
             ar = ar.replace(FOREIGN, "").trim();
@@ -296,6 +302,10 @@ export default {
         ]).catch(function () {}));
         return reply({ reply: ar }, 200, headers);
       }
+    }
+    if (!sq && !casual && !extraMsgs.length) {
+      const kb2 = kbFind(message + " " + (hist.length ? hist[hist.length - 1].content.slice(0, 200) : ""), 3);
+      if (kb2.length) extraMsgs = [{ role: "system", content: "BOOK NOTES from the student's own summaries. Use them as the source of truth for this answer and follow their wording; do not add facts that contradict them. If the question is not covered, answer only from facts you are sure of.\n\n" + kbCtx(kb2) }];
     }
     let model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
     // TESTMODEL
