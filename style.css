@@ -5,7 +5,7 @@
   --bio:#e8f0fc; --bio-line:#c4d7f5; --bio-ink:#1c4f9c;
   --soon:#fff4e0; --soon-line:#f3d9a6; --soon-ink:#8a5a00;
   --pink:#fdeaf1; --pink-ink:#b02a5b;
-  color-scheme:only light;
+  
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -153,3 +153,30 @@ input,button,textarea{font-family:inherit}
 .lv.hard{background:#fde1e1;color:#8a2a2a}
 .chip.flt[aria-pressed="true"]{background:var(--violet);color:#fff;border-color:var(--violet)}
 .mcq[hidden]{display:none}
+
+/* theme and language controls */
+.site .wrap{flex-wrap:wrap}
+.tools{display:flex;gap:6px;align-items:center}
+.tbtn{min-width:40px;min-height:36px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+html[dir=rtl] .back{flex-direction:row-reverse;justify-content:flex-end}
+.score .sc-l{margin-inline:8px}
+:root{color-scheme:light dark}
+[data-theme=dark]{--ink:#ece8f3;--muted:#b6b0c2;--line:#3a3548;--bg:#14121a;--violet-soft:#2a2340;
+  --chem:#14302a;--chem-line:#245a44;--chem-ink:#86e6b8;--bio:#14253f;--bio-line:#26457a;--bio-ink:#a5c8ff;
+  --soon:#33280f;--soon-line:#6a5420;--soon-ink:#f0c872;--pink:#3a2030;--pink-ink:#f6bfd3;color-scheme:dark}
+[data-theme=dark] .site{background:#1b1824}
+[data-theme=dark] section.block,[data-theme=dark] .card,[data-theme=dark] .ex,[data-theme=dark] .qa details,[data-theme=dark] .chat,[data-theme=dark] .bubble,[data-theme=dark] .steps li,[data-theme=dark] .fc,[data-theme=dark] .tbl-wrap,[data-theme=dark] .plan{background:#1d1a28 !important;border-color:#3a3548 !important;color:#ece8f3}
+[data-theme=dark] .card.chem{background:var(--chem) !important;border-color:var(--chem-line) !important}
+[data-theme=dark] .card.bio{background:var(--bio) !important;border-color:var(--bio-line) !important}
+[data-theme=dark] .bubble.me{background:var(--violet) !important;color:#fff}
+[data-theme=dark] .fc.back{background:#2a2340 !important}
+[data-theme=dark] .chip,[data-theme=dark] .pill,[data-theme=dark] .tag{background:#221f2d;color:#ece8f3;border-color:#463f5a}
+[data-theme=dark] .chip[aria-pressed="true"],[data-theme=dark] .chip.send{background:var(--violet);color:#fff;border-color:var(--violet)}
+[data-theme=dark] .note{background:#3a2030;color:#f6d3e0;border-color:#5a3045}
+[data-theme=dark] .card p,[data-theme=dark] .card ul,[data-theme=dark] .ex .s,[data-theme=dark] .qa .a,[data-theme=dark] .page-head p,[data-theme=dark] .hero p,[data-theme=dark] .s,[data-theme=dark] li,[data-theme=dark] td,[data-theme=dark] th{color:#d9d4e3}
+[data-theme=dark] .block-tag,[data-theme=dark] .block-tag *{color:#fff}
+[data-theme=dark] table.tbl th{background:#2a2638;color:#ece8f3}
+[data-theme=dark] table.tbl td{border-color:#3a3548}
+[data-theme=dark] input,[data-theme=dark] textarea{background:#221f2d;color:#ece8f3;border-color:#463f5a}
+[data-theme=dark] a.pill,[data-theme=dark] .open{color:#ece8f3}
+[data-theme=dark] .logo{color:#fff}

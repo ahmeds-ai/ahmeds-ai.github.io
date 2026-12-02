@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmed's Ai | Thanaweya Amma study hub</title>
 <meta name="description" content="A free study hub for Egyptian Thanaweya Amma: chemistry and biology chapter summaries in short exam-ready points, with a free AI helper for study questions and general chat.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261202b">
+<script>try{var t=localStorage.getItem("theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
 <header class="site">
@@ -15,13 +16,14 @@
       <span><b>Ahmed's Ai</b><small>Thanaweya study hub · منصة المذاكرة</small></span>
     </a>
     <nav class="nav"><a href="index.html">Home</a><a href="chemistry-ch1.html">Chem Ch 1</a><a href="chemistry.html">Chem Ch 2</a><a href="biology-ch1.html">Bio Ch 1</a><a href="biology.html">Bio Ch 2</a><a href="practice.html">Quizzes</a><a href="mistakes.html">Mistakes</a><a href="flashcards.html">Cards</a><a href="plan.html">Plan</a></nav>
+  <div class="tools"><button type="button" id="langbtn" class="tbtn">عربي</button><button type="button" id="themebtn" class="tbtn" aria-label="Toggle dark mode">☾</button></div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
     <h1>مرحبا بيك في منصتك للمذاكرة</h1>
-    <p>الملخصات كلها في مكان واحد، والشات اللي بيرد على أسئلتك جاي في الخطوة الجاية.</p>
+    <p>الملخصات والاختبارات في مكان واحد، وشات بيرد على أسئلتك.</p>
     <div class="hero-actions">
       <a class="btn" href="#summaries">ابدأ المذاكرة</a>
       <a class="btn ghost" href="#chat">اسأل الـ AI</a>
@@ -162,5 +164,7 @@ for (var i = 0; i < chips.length; i++) {
   chips[i].addEventListener('click', function () { ask(this.textContent); });
 }
 </script>
+<script src="i18n.js?v=20261202b"></script>
+<script src="theme.js?v=20261202b"></script>
 </body>
 </html>
