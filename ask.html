@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask the AI | Ahmed's Ai</title>
 <meta name="description" content="Ask the free AI anything, in Arabic, Egyptian Arabic or English.">
-<link rel="stylesheet" href="style.css?v=20261202s">
+<link rel="stylesheet" href="style.css?v=20261202t">
 <script>try{var t=localStorage.getItem("theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body class="askpage">
@@ -17,7 +17,7 @@
 
 <main class="askmain">
   <div class="askhead"><h1>Ask the AI <span>· اسأل الـ AI</span></h1></div>
-  <div id="thread" class="askthread" aria-live="polite"><div class="bubble">اكتب سؤالك هنا. اسأل أي حاجة، بالعربي أو بالانجليزي.<br>Ask me anything, in Arabic or English.</div></div>
+  <div id="thread" class="askthread" aria-live="polite"></div>
   <form id="chatform" class="askform">
     <input id="q" type="text" maxlength="600" placeholder="اكتب سؤالك هنا..." aria-label="Your question" autocomplete="off">
     <button type="submit" id="send" class="chip send">Send</button>
@@ -59,7 +59,7 @@ function ask(q) {
 }
 form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
 </script>
-<script src="i18n.js?v=20261202s"></script>
-<script src="theme.js?v=20261202s"></script>
+<script src="i18n.js?v=20261202t"></script>
+<script src="theme.js?v=20261202t"></script>
 </body>
 </html>
