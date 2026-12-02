@@ -116,3 +116,8 @@ table.tbl td b{color:var(--ink)}
   .hero{padding:22px 18px}
   .hero h1{font-size:21px}
 }
+
+.chat-form{display:flex;gap:8px;margin:12px 0}
+.chat-form input{flex:1;min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid #b9a8e6;font:inherit;font-size:15px}
+.chip.send{background:var(--violet);color:#fff;border-color:var(--violet)}
+.chip.send:disabled{opacity:.6}

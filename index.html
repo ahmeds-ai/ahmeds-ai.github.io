@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmed's Ai | Thanaweya Amma study hub</title>
-<meta name="description" content="A free study hub for Egyptian Thanaweya Amma: chemistry and biology chapter summaries in short exam-ready points, with an AI study helper on the way.">
+<meta name="description" content="A free study hub for Egyptian Thanaweya Amma: chemistry and biology chapter summaries in short exam-ready points, with a free AI study helper that answers from the chapters.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -86,7 +86,7 @@
   </div>
 
   <h2 id="chat" class="sec-title">Ask the AI <span>· اسأل الـ AI</span></h2>
-  <p class="sec-sub">Tap a question to see the kind of answer the helper will give.</p>
+  <p class="sec-sub">Ask about Chemistry Ch 1 and 2 or Biology Ch 1 and 2. The helper answers only from these chapters. اسأل بالعربي أو بالإنجليزي.</p>
   <div class="chat">
     <div class="chips" id="chips">
       <button class="chip" type="button">What does PTH do?</button>
@@ -94,21 +94,21 @@
       <button class="chip" type="button">What is the titration law?</button>
       <button class="chip" type="button">Which gland is the master gland?</button>
     </div>
-    <div id="thread">
-      <div class="bubble">Tap a question above to see how answers will look.</div>
+    <div id="thread" aria-live="polite">
+      <div class="bubble">اكتب سؤالك أو اختار سؤال من فوق.</div>
     </div>
-    <div class="mock-input">
-      <div>اكتب سؤالك هنا... (not live yet)</div>
-      <span>Send</span>
-    </div>
-    <p class="note"><b>This is not a live AI yet.</b> The answers above are written from the summaries on this site. A real chat that answers any question you type needs a service running behind the site, and that is the next step in the plan below.</p>
+    <form id="chatform" class="chat-form">
+      <input id="q" type="text" maxlength="600" placeholder="اكتب سؤالك هنا..." aria-label="Your question" autocomplete="off">
+      <button type="submit" id="send" class="chip send">Send</button>
+    </form>
+    <p class="note"><b>AI answers can contain mistakes.</b> Check every answer against your book. Free daily limit: 20 questions each.</p>
   </div>
 
   <section class="plan" id="plan">
     <h2 class="sec-title">Plan to make it real</h2>
     <ol class="steps">
       <li>The site is live and free, with the summaries on it. That is this page.</li>
-      <li>A real AI chat: a small service behind the site that reads these summaries and answers your question. It runs on a free plan of a hosting service, and it is the next build.</li>
+      <li>The AI chat is live. It answers only from the four chapters on this site.</li>
       <li>Showing up on Google: the site is public, so it can be indexed. Adding it to Google Search Console speeds that up. It takes days to weeks, not minutes.</li>
       <li>Answering people on WhatsApp or Messenger: possible later, through the business APIs of those apps.</li>
     </ol>
@@ -122,29 +122,39 @@
 </footer>
 
 <script>
-var answers = {
-  "What does PTH do?": "PTH (parathormone) comes from the four parathyroid glands and raises blood calcium by freeing it from the bones. Calcitonin from the thyroid does the opposite and lowers it. They are antagonistic.",
-  "How do I test for chloride?": "Warm the salt with concentrated H2SO4. Colourless pungent HCl gas comes off, and a glass rod dipped in ammonia gives white fumes of NH4Cl. With silver nitrate you get a white precipitate of AgCl that dissolves in ammonia.",
-  "What is the titration law?": "Ma x Va / na = Mb x Vb / nb. Balance the equation first to get na and nb, and use the same volume unit on both sides.",
-  "Which gland is the master gland?": "The pituitary, under the brain and controlled by the hypothalamus. The anterior lobe makes its own hormones (GH, TSH, ACTH, FSH, LH, prolactin). The posterior lobe stores ADH and oxytocin, which are made in the hypothalamus."
-};
-var chips = document.querySelectorAll('.chip');
+var CHAT_URL = 'https://ahmeds-ai-chat.123456789messi18.workers.dev/chat';
 var thread = document.getElementById('thread');
+var form = document.getElementById('chatform');
+var input = document.getElementById('q');
+var sendBtn = document.getElementById('send');
+function addBubble(text, me) {
+  var d = document.createElement('div');
+  d.className = 'bubble' + (me ? ' me' : '');
+  d.textContent = text;
+  d.setAttribute('dir', 'auto');
+  thread.appendChild(d);
+  return d;
+}
+function ask(q) {
+  q = (q || '').trim();
+  if (!q) return;
+  thread.innerHTML = '';
+  addBubble(q, true);
+  var wait = addBubble('...', false);
+  sendBtn.disabled = true;
+  fetch(CHAT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: q })
+  }).then(function (r) { return r.json().catch(function () { return {}; }); })
+    .then(function (d) { wait.textContent = d.reply || 'Something went wrong. Try again in a minute.'; })
+    .catch(function () { wait.textContent = 'No connection. Try again in a minute.'; })
+    .then(function () { sendBtn.disabled = false; });
+}
+form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
+var chips = document.querySelectorAll('.chip[type=button]');
 for (var i = 0; i < chips.length; i++) {
-  chips[i].addEventListener('click', function () {
-    var q = this.textContent;
-    for (var j = 0; j < chips.length; j++) chips[j].setAttribute('aria-pressed', 'false');
-    this.setAttribute('aria-pressed', 'true');
-    thread.innerHTML = '';
-    var me = document.createElement('div');
-    me.className = 'bubble me';
-    me.textContent = q;
-    var bot = document.createElement('div');
-    bot.className = 'bubble';
-    bot.textContent = answers[q] || '';
-    thread.appendChild(me);
-    thread.appendChild(bot);
-  });
+  chips[i].addEventListener('click', function () { ask(this.textContent); });
 }
 </script>
 </body>

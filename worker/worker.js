@@ -1,8 +1,8 @@
 const ALLOWED = ["https://ahmeds-ai.github.io"];
 const MAX_CHARS = 600;
 const MAX_TOKENS = 512;
-const PER_VISITOR_DAY = 30;
-const GLOBAL_DAY = 400;
+const PER_VISITOR_DAY = 20;
+const GLOBAL_DAY = 120;
 
 const SYSTEM = `You are the study helper on "Ahmed's Ai", a revision site for Egyptian Thanaweya Amma (third secondary, science section) students.
 
@@ -85,7 +85,7 @@ export default {
 
     let answer = "";
     try {
-      const res = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+      const res = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
         messages: [
           { role: "system", content: SYSTEM },
           { role: "user", content: message }
