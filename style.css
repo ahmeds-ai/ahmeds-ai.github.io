@@ -9,16 +9,6 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-  --ink:#1d1a22; --muted:#5d5763; --line:#e8e3ee; --bg:#ffffff;
-  --violet:#7a4bc4; --violet-soft:#f3eefc;
-  --chem:#e6f5ee; --chem-line:#bfe3d0; --chem-ink:#166b45;
-  --bio:#e8f0fc; --bio-line:#c4d7f5; --bio-ink:#1c4f9c;
-  --soon:#fff4e0; --soon-line:#f3d9a6; --soon-ink:#8a5a00;
-  --pink:#fdeaf1; --pink-ink:#b02a5b;
-  color-scheme:only light;
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
 a{color:inherit}
 .wrap{max-width:980px;margin:0 auto;padding:0 18px}
@@ -105,6 +95,20 @@ ol.steps2 li::before{content:counter(t);flex:none;width:24px;height:24px;border-
 .bio-item{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:14px;padding:10px 12px;font-size:14px}
 .bio-item strong{display:block;font-size:14px}
 .bio-memory{margin-top:12px;border-radius:14px;padding:10px 12px;background:#fff;border:1px dashed rgba(0,0,0,.14);font-size:13.5px}
+.tbl-wrap{overflow-x:auto;margin-top:12px;border-radius:14px;border:1px solid var(--line)}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.tbl th{background:#f7f4fb;font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted)}
+table.tbl tr:last-child td{border-bottom:none}
+table.tbl td b{color:var(--ink)}
+.ex{margin-top:12px;border-radius:14px;padding:12px 14px;background:#fff;border:1px solid var(--line);font-size:14px}
+.ex .q{font-weight:700;margin:0 0 6px}
+.ex .s{margin:4px 0;color:#453f49}
+.qa{margin-top:12px;display:grid;gap:10px}
+.qa details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.qa summary{font-weight:700;cursor:pointer}
+.qa .a{margin-top:6px;color:#453f49}
+
 @media(max-width:600px){
   .brand small{display:none}
   .brand b{font-size:16px}
