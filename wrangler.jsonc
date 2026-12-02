@@ -1,0 +1,9 @@
+{
+  "name": "ahmeds-ai-chat",
+  "main": "worker/worker.js",
+  "compatibility_date": "2026-12-02",
+  "ai": { "binding": "AI" },
+  "kv_namespaces": [
+    { "binding": "CHAT_KV", "id": "e0b8182edc1c4199a905b4e5e0b255e3" }
+  ]
+}
