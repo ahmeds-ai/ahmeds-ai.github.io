@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed's Ai | Thanaweya Amma study hub</title>
+<meta name="description" content="A free study hub for Egyptian Thanaweya Amma: chemistry and biology chapter summaries in short exam-ready points, with an AI study helper on the way.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="logo">A</span>
+      <span><b>Ahmed's Ai</b><small>Thanaweya study hub · منصة المذاكرة</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#summaries">Summaries</a>
+      <a href="#chat">Ask</a>
+      <a href="#plan">Plan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>مرحبا بيك في منصتك للمذاكرة</h1>
+    <p>الملخصات كلها في مكان واحد، والشات اللي بيرد على أسئلتك جاي في الخطوة الجاية.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#summaries">ابدأ المذاكرة</a>
+      <a class="btn ghost" href="#chat">اسأل الـ AI</a>
+    </div>
+  </section>
+
+  <h2 id="summaries" class="sec-title">Summaries <span>· الملخصات</span></h2>
+  <p class="sec-sub">Third secondary (علمي علوم), written in short points you can read the night before the exam.</p>
+  <div class="grid">
+    <a class="card chem" href="chemistry.html">
+      <span class="tag">Chemistry · كيمياء</span>
+      <h3>Ch 2: Chemical analysis</h3>
+      <ul>
+        <li>Dry tests, then dilute HCl and conc H2SO4 for acid radicals</li>
+        <li>Basic radicals: Pb, Cu, Fe, Al, Zn, NH<sub>4</sub></li>
+        <li>Titration, indicators and the titration law with worked examples</li>
+      </ul>
+      <span class="open">Open summary →</span>
+    </a>
+    <a class="card bio" href="biology.html">
+      <span class="tag">Biology · أحياء</span>
+      <h3>Ch 2: Hormonal co-ordination</h3>
+      <ul>
+        <li>9 topics, colour coded: pituitary, thyroid, parathyroid, adrenal, pancreas, gonads, gut</li>
+        <li>Hormone properties and how they were discovered</li>
+        <li>"Remember" lines for fast revision</li>
+      </ul>
+      <span class="open">Open summary →</span>
+    </a>
+    <div class="card soon">
+      <span class="tag">Next · الجاي</span>
+      <h3>Physics, geology, Arabic, English</h3>
+      <p>Each new chapter gets added here as a summary in the same style. Send a photo of the lesson and it becomes a summary.</p>
+    </div>
+  </div>
+
+  <h2 id="chat" class="sec-title">Ask the AI <span>· اسأل الـ AI</span></h2>
+  <p class="sec-sub">Tap a question to see the kind of answer the helper will give.</p>
+  <div class="chat">
+    <div class="chips" id="chips">
+      <button class="chip" type="button">What does PTH do?</button>
+      <button class="chip" type="button">How do I test for chloride?</button>
+      <button class="chip" type="button">What is the titration law?</button>
+      <button class="chip" type="button">Which gland is the master gland?</button>
+    </div>
+    <div id="thread">
+      <div class="bubble">Tap a question above to see how answers will look.</div>
+    </div>
+    <div class="mock-input">
+      <div>اكتب سؤالك هنا... (not live yet)</div>
+      <span>Send</span>
+    </div>
+    <p class="note"><b>This is not a live AI yet.</b> The answers above are written from the summaries on this site. A real chat that answers any question you type needs a service running behind the site, and that is the next step in the plan below.</p>
+  </div>
+
+  <section class="plan" id="plan">
+    <h2 class="sec-title">Plan to make it real</h2>
+    <ol class="steps">
+      <li>The site is live and free, with the summaries on it. That is this page.</li>
+      <li>A real AI chat: a small service behind the site that reads these summaries and answers your question. It runs on a free plan of a hosting service, and it is the next build.</li>
+      <li>Showing up on Google: the site is public, so it can be indexed. Adding it to Google Search Console speeds that up. It takes days to weeks, not minutes.</li>
+      <li>Answering people on WhatsApp or Messenger: possible later, through the business APIs of those apps.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Ahmed's Ai · built for Thanaweya Amma revision. The summaries are study notes, so always check small details against your book.
+  </div>
+</footer>
+
+<script>
+var answers = {
+  "What does PTH do?": "PTH (parathormone) comes from the four parathyroid glands and raises blood calcium by freeing it from the bones. Calcitonin from the thyroid does the opposite and lowers it. They are antagonistic.",
+  "How do I test for chloride?": "Warm the salt with concentrated H2SO4. Colourless pungent HCl gas comes off, and a glass rod dipped in ammonia gives white fumes of NH4Cl. With silver nitrate you get a white precipitate of AgCl that dissolves in ammonia.",
+  "What is the titration law?": "Ma x Va / na = Mb x Vb / nb. Balance the equation first to get na and nb, and use the same volume unit on both sides.",
+  "Which gland is the master gland?": "The pituitary, under the brain and controlled by the hypothalamus. The anterior lobe makes its own hormones (GH, TSH, ACTH, FSH, LH, prolactin). The posterior lobe stores ADH and oxytocin, which are made in the hypothalamus."
+};
+var chips = document.querySelectorAll('.chip');
+var thread = document.getElementById('thread');
+for (var i = 0; i < chips.length; i++) {
+  chips[i].addEventListener('click', function () {
+    var q = this.textContent;
+    for (var j = 0; j < chips.length; j++) chips[j].setAttribute('aria-pressed', 'false');
+    this.setAttribute('aria-pressed', 'true');
+    thread.innerHTML = '';
+    var me = document.createElement('div');
+    me.className = 'bubble me';
+    me.textContent = q;
+    var bot = document.createElement('div');
+    bot.className = 'bubble';
+    bot.textContent = answers[q] || '';
+    thread.appendChild(me);
+    thread.appendChild(bot);
+  });
+}
+</script>
+</body>
+</html>
