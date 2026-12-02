@@ -1,6 +1,6 @@
 (function () {
   var E2A = {
-    "Home": "الرئيسية", "Chem Ch 1": "كيمياء ب1", "Chem Ch 2": "كيمياء ب2", "Bio Ch 1": "أحياء ب1", "Bio Ch 2": "أحياء ب2",
+    "Home": "الرئيسية", "Subjects": "المواد", "Chem Ch 1": "كيمياء ب1", "Chem Ch 2": "كيمياء ب2", "Bio Ch 1": "أحياء ب1", "Bio Ch 2": "أحياء ب2",
     "Quizzes": "الاختبارات", "Mistakes": "الأخطاء", "Cards": "البطاقات", "Plan": "الخطة",
     "Thanaweya study hub · منصة المذاكرة": "منصة المذاكرة",
     "Summaries": "الملخصات",
