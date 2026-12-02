@@ -196,3 +196,7 @@ html[dir=rtl] .back{flex-direction:row-reverse;justify-content:flex-end}
 .askfoot{color:var(--muted);font-size:12px;text-align:center;margin:0}
 .askpage .chips{margin:8px 0}
 .nav{overflow-x:auto;white-space:nowrap}
+.site .wrap{flex-wrap:nowrap}
+.site .nav{flex:1;min-width:0;justify-content:flex-end;overflow-x:auto}
+.site .tools{flex:none}
+@media(max-width:700px){.site .wrap{flex-wrap:wrap}}
