@@ -451,3 +451,57 @@ body.sum .rule::after{content:"";position:absolute;top:8px;inset-inline-end:10px
 .fc.back::before{background-image:var(--st-bulb);transform:rotate(-8deg)}
 .fc::after{content:"";position:absolute;bottom:8px;inset-inline-start:12px;width:30px;height:30px;background:var(--st-heart) center/contain no-repeat;opacity:.85}
 @media (prefers-reduced-motion:reduce){.fb.ok{animation:none}}
+
+/* ===== study-tool pass: collapsible, one-liners, progress ===== */
+body.sum section.foldable>h2{cursor:pointer;position:relative;padding-inline-end:34px;margin-bottom:6px}
+body.sum section.foldable>h2::after{content:"";position:absolute;inset-inline-end:2px;top:50%;width:11px;height:11px;margin-top:-8px;border-inline-end:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(225deg);transition:transform .2s;opacity:.7}
+body.sum section.foldable.collapsed>h2::after{transform:rotate(45deg);margin-top:-10px}
+body.sum section.foldable.collapsed .blk-body{display:none}
+body.sum section.foldable.collapsed{padding-bottom:14px !important}
+body.sum .block-tag{cursor:pointer}
+body.sum .oneline{margin:0 0 10px;font-size:15px;line-height:1.55;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.7);text-align:left;color:#3a3347}
+body.sum .oneline b{display:inline-block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;background:#7a4bc4;color:#fff;padding:2px 8px;border-radius:99px;margin-inline-end:6px;vertical-align:1px}
+body.sum section.foldable:not(.collapsed) .oneline{background:rgba(255,255,255,.5)}
+body.sum section.isdone{opacity:.85}
+body.sum section.isdone>h2::before{content:"✓";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-inline-end:8px;border-radius:50%;background:#22a06b;color:#fff;font-size:13px;vertical-align:2px}
+body.sum .donebtn{display:block;width:100%;margin-top:14px;padding:11px;border:2px dashed #22a06b;background:transparent;color:#166b45;border-radius:14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+body.sum section.isdone .donebtn{background:#22a06b;color:#fff;border-style:solid}
+body.sum .sumbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 4px;padding:10px 12px;border-radius:16px;background:#f3eefc;border:1.5px solid #d8c8f2}
+body.sum .sumbar .prog{flex:1 1 100%;font-weight:800;font-size:14px;color:#4b2a93}
+body.sum .sumbar.all .prog::after{content:"  All done, great work!";color:#166b45}
+body.sum .flowmap{background:#fff;border:1.5px solid #d8c8f2;border-radius:20px;padding:14px;margin:14px 0;direction:ltr;text-align:left}
+body.sum .flowmap h3{margin:0 0 10px;font-size:15px;color:#4b2a93}
+body.sum .fm{display:flex;flex-direction:column;gap:8px}
+body.sum .fm .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+body.sum .fm .arrow{font-weight:800;color:#7a4bc4}
+body.sum .fm a.node{padding:7px 12px;border-radius:12px;font-weight:700;font-size:13.5px;text-decoration:none;color:#1d1530;border:2px solid transparent}
+body.sum .fm .n1{background:#e9ddff;border-color:#bfa9ea}
+body.sum .fm .n2{background:#d8f3e6;border-color:#8fd3b0}
+body.sum .fm .n3{background:#ffe9c8;border-color:#f0c97a}
+body.sum .fm .n4{background:#ffd9e4;border-color:#f3a6bf}
+body.sum .fm .lab{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#6b6478;margin-top:4px}
+[data-theme=dark] body.sum .oneline{background:#252133 !important;color:#e8e2f5}
+[data-theme=dark] body.sum .sumbar{background:#221f2f !important;border-color:#4a3f6a}
+[data-theme=dark] body.sum .sumbar .prog{color:#d9c8ff}
+[data-theme=dark] body.sum .donebtn{color:#7fe0ae;border-color:#2fb57f}
+[data-theme=dark] body.sum section.isdone .donebtn{background:#1f8a5f;color:#fff}
+[data-theme=dark] body.sum .flowmap{background:#1b1825 !important;border-color:#4a3f6a}
+[data-theme=dark] body.sum .flowmap h3,[data-theme=dark] body.sum .fm .lab{color:#d9c8ff}
+[data-theme=dark] body.sum .fm a.node{color:#fff}
+[data-theme=dark] body.sum .fm .n1{background:#3b2d63;border-color:#6a5aa0}
+[data-theme=dark] body.sum .fm .n2{background:#1f4a39;border-color:#2f8a64}
+[data-theme=dark] body.sum .fm .n3{background:#5a431a;border-color:#a8782a}
+[data-theme=dark] body.sum .fm .n4{background:#5a2438;border-color:#a8486e}
+/* bigger text in summaries */
+body.sum ul.items,body.sum ul.pts{font-size:17px;line-height:1.75}
+body.sum ul.items b{font-size:17px}
+body.sum .sub,body.sum .rule,body.sum .ex,body.sum .oneline,body.sum ol.steps2 li,body.sum .qa details,body.sum .note{font-size:16.5px}
+body.sum .ex .q{font-size:17px}
+body.sum .oneline{font-size:16px}
+body.sum table.tbl td,body.sum table.tbl th{font-size:15px}
+body.sum .formula b{font-size:16px}
+body.sum section.block>h2{font-size:22px}
+body.sum .page-head::before{inset-inline-end:auto;right:14px}
+body.sum .page-head h1{padding-inline-end:0;padding-right:46px}
+body.sum .sumbar{direction:ltr}
+body.sum section.foldable:not(.collapsed) .oneline.auto{display:none}
