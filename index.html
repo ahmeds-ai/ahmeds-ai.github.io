@@ -1,40 +1,81 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Ahmed's Ai: a free study hub for Egyptian Thanaweya Amma with chapter summaries, quizzes, flashcards and a free AI helper."><title>Ahmed's Ai | Thanaweya Amma study hub</title><script>try{var t=localStorage.getItem("theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script data-goatcounter="https://ahmedsai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><style>@font-face{font-family:"AhmedFont";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cairo-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
-@font-face{font-family:"AhmedFont";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cairo-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"AhmedFont";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cairo-arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
-@font-face{font-family:"AhmedFont";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cairo-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed's Ai | Thanaweya Amma study hub</title>
+<meta name="description" content="A free study hub for Egyptian Thanaweya Amma: chemistry and biology chapter summaries in short exam-ready points, with a free AI helper for study questions and general chat.">
+<link rel="stylesheet" href="style.css?v=20261202r6">
+<script>try{var t=localStorage.getItem("theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script data-goatcounter="https://ahmedsai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="logo">A</span>
+      <span><b>Ahmed's Ai</b><small>Thanaweya study hub · منصة المذاكرة</small></span>
+    </a>
+    <nav class="nav"><a href="index.html">Home</a><a href="ask.html">Ask AI</a><a href="index.html#summaries">Subjects</a><a href="practice.html">Quizzes</a><a href="mistakes.html">Mistakes</a><a href="plan.html">Plan</a></nav>
+  <div class="tools"><button type="button" id="langbtn" class="tbtn">عربي</button><button type="button" id="themebtn" class="tbtn" aria-label="Toggle dark mode">☾</button></div>
+  </div>
+</header>
 
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:AhmedFont,system-ui,sans-serif}a{text-decoration:none;color:inherit}
-body{background:#fff7e6;color:#2a1f3d}
-.w{max-width:560px;margin:0 auto;padding:16px 16px 40px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:20px}
-.logo{width:42px;height:42px;border-radius:14px;background:#ff5d8f;color:#fff;display:grid;place-items:center;font-size:24px;border:3px solid #2a1f3d;box-shadow:3px 3px 0 #2a1f3d;transform:rotate(-6deg)}
-.chip{background:#fff;border:3px solid #2a1f3d;border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px;box-shadow:2px 2px 0 #2a1f3d}
-.hero{margin:18px 0;background:#ffd23f;border:3px solid #2a1f3d;border-radius:28px;padding:20px;box-shadow:6px 6px 0 #2a1f3d;position:relative;overflow:hidden}
-.hero h1{margin:0 0 6px;font-size:30px;line-height:1.2}.hero p{margin:0 0 14px;font-size:16px}
-.hero .star{position:absolute;right:-6px;top:-6px;font-size:64px;transform:rotate(14deg)}
-.btn{display:inline-block;background:#2a1f3d;color:#fff;border-radius:16px;padding:12px 18px;font-weight:700;margin-inline-end:8px;margin-top:4px;box-shadow:3px 3px 0 #ff5d8f}
-.btn.w2{background:#fff;color:#2a1f3d;border:3px solid #2a1f3d;box-shadow:3px 3px 0 #2a1f3d}
-h2{font-size:21px;margin:26px 0 10px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.s{display:block;border:3px solid #2a1f3d;border-radius:24px;padding:16px;box-shadow:5px 5px 0 #2a1f3d;position:relative;min-height:138px}
-.s .e{font-size:42px;display:block;transform:rotate(-5deg)}.s b{display:block;font-size:19px;margin-top:6px}.s small{opacity:.8;font-size:13px}
-.s .go{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:#2a1f3d;color:#fff;display:grid;place-items:center;font-weight:700}
-.c1{background:#7ee0b0}.c2{background:#8fc5ff}.c3{background:#ffb26b;grid-column:span 2;min-height:110px}
-.soon{display:flex;flex-wrap:wrap;gap:8px}.soon span{background:#fff;border:2px dashed #2a1f3d;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:700;opacity:.75}
-.t{display:grid;grid-template-columns:1fr 1fr;gap:10px}.t a{background:#fff;border:3px solid #2a1f3d;border-radius:18px;padding:12px;font-weight:700;box-shadow:3px 3px 0 #2a1f3d;display:flex;gap:8px;align-items:center}
-.ask{margin-top:20px;background:#b79cff;border:3px solid #2a1f3d;border-radius:24px;padding:16px;box-shadow:5px 5px 0 #2a1f3d;display:flex;gap:12px;align-items:center}.ask .e{font-size:40px}.ask b{font-size:19px}.ask small{display:block}
+<main class="wrap">
+  <section class="hero">
+    <h1>مرحبا بيك في منصتك للمذاكرة</h1>
+    <p>الملخصات والاختبارات في مكان واحد، وشات بيرد على أسئلتك.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#summaries">ابدأ المذاكرة</a>
+      <a class="btn ghost" href="ask.html">اسأل الـ AI</a>
+    </div>
+  </section>
 
-[data-theme=dark] body{background:#17121f;color:#f5f0ff}
-[data-theme=dark] .chip,[data-theme=dark] .btn.w2,[data-theme=dark] .t a,[data-theme=dark] .soon span{background:#2a2140;color:#f5f0ff;border-color:#f5f0ff}
-[data-theme=dark] .chip,[data-theme=dark] .t a,[data-theme=dark] .btn.w2{box-shadow:3px 3px 0 #000}
-[data-theme=dark] .hero,[data-theme=dark] .s,[data-theme=dark] .ask,[data-theme=dark] .logo{border-color:#f5f0ff;box-shadow:5px 5px 0 #000}
-[data-theme=dark] .hero,[data-theme=dark] .s,[data-theme=dark] .ask{color:#2a1f3d}
-[data-theme=dark] .btn{background:#f5f0ff;color:#2a1f3d}
-[data-theme=dark] .soon span{border-color:#8f84b0}
-</style></head><body><div class="w"><div class="top"><div class="brand"><span class="logo">A</span>Ahmed's Ai</div><button type="button" id="themebtn" class="chip" aria-label="Toggle dark mode" style="font:inherit;cursor:pointer;color:inherit">☾</button></div>
-<div class="hero"><span class="star">★</span><h1>Ready to level up?</h1><p>جاهز تذاكر؟ اختار مادة وابدأ.</p><a class="btn" href="#s">Start · ابدأ</a><a class="btn w2" href="ask.html">Ask AI ✦</a></div>
-<h2 id="s">Pick a subject · المواد</h2><div class="g"><a class="s c1" href="subject-chemistry.html"><span class="e">⚗</span><b>Chemistry</b><small>كيمياء · 2 chapters</small><span class="go">→</span></a><a class="s c2" href="subject-biology.html"><span class="e">✿</span><b>Biology</b><small>أحياء · 2 chapters</small><span class="go">→</span></a><a class="s c3" href="subject-physics.html"><span class="e">⚛</span><b>Physics</b><small>فيزياء · 2 chapters</small><span class="go">→</span></a></div><h2>Coming soon · قريبا</h2><div class="soon"><span>ع Arabic</span><span>Aa English</span><span>◆ Geology</span><span>∑ Maths</span></div><h2>Tools · أدوات</h2><div class="t"><a href="practice.html">✎ Quizzes</a><a href="flashcards.html">❏ Flashcards</a><a href="mistakes.html">⚠ Mistakes</a><a href="plan.html">⌛ Plan</a></div><a class="ask" href="ask.html"><span class="e">✦</span><div><b>Ask the AI</b><small>اسأل أي حاجة، دراسة أو لا</small></div></a></div><script>(function(){var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  <h2 id="summaries" class="sec-title">Subjects <span>· المواد</span></h2>
+  <p class="sec-sub">Pick a subject. Each one has its own summaries, quizzes, flashcards and common mistakes.</p>
+  <div class="grid subjects">
+    <a class="card chem subj" href="subject-chemistry.html"><span class="ico">⚗️</span><h3>Chemistry · كيمياء</h3><p>2 chapters: summaries, quizzes, flashcards, mistakes</p><span class="open">Open →</span></a>
+    <a class="card bio subj" href="subject-biology.html"><span class="ico">🧬</span><h3>Biology · أحياء</h3><p>2 chapters: summaries, quizzes, flashcards, mistakes</p><span class="open">Open →</span></a>
+    <a class="card phy subj" href="subject-physics.html"><span class="ico">⚛️</span><h3>Physics · فيزياء</h3><p>2 chapters: summaries, quizzes, flashcards, formula triangles</p><span class="open">Open →</span></a>
+    <div class="card subj soonc"><span class="ico">📖</span><h3>Arabic · عربي</h3><p>Coming soon. Needs the book.</p></div>
+    <div class="card subj soonc"><span class="ico">🔤</span><h3>English · انجليزي</h3><p>Coming soon. Needs the book.</p></div>
+    <div class="card subj soonc"><span class="ico">🌍</span><h3>Geology · جيولوجيا</h3><p>Coming soon. Needs the book.</p></div>
+    <div class="card subj soonc"><span class="ico">📐</span><h3>Maths · رياضيات</h3><p>Coming soon. Needs the book.</p></div>
+  </div>
+
+  <h2 id="tools" class="sec-title">Study tools <span>· أدوات المذاكرة</span></h2>
+  <p class="sec-sub">Practise after reading a summary.</p>
+  <div class="pill-row">
+    <a class="pill" href="practice.html">Chapter quizzes (easy and hard)</a>
+    <a class="pill" href="mistakes.html">Common mistakes</a>
+    <a class="pill" href="flashcards.html">Flashcards (40 terms)</a>
+    <a class="pill" href="plan.html">Timetable and exam countdown</a>
+  </div>
+
+  <h2 id="chat" class="sec-title">Ask the AI <span>· اسأل الـ AI</span></h2>
+  <p class="sec-sub">Ask about the four chapters, or just chat, in Arabic, Egyptian Arabic or English.</p>
+  <a class="btn" href="ask.html">Open the AI chat · افتح الشات</a>
+
+  <section class="plan" id="plan">
+    <h2 class="sec-title">Plan to make it real</h2>
+    <ol class="steps">
+      <li>The site is live and free, with the summaries on it. That is this page.</li>
+      <li>The AI chat is live. It helps with the four chapters on this site and can also chat and answer general questions.</li>
+      <li>Showing up on Google: the site is public, so it can be indexed. Adding it to Google Search Console speeds that up. It takes days to weeks, not minutes.</li>
+      <li>Answering people on WhatsApp or Messenger: possible later, through the business APIs of those apps.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Ahmed's Ai · built for Thanaweya Amma revision. The summaries are study notes, so always check small details against your book.
+  </div>
+</footer>
+
+<script src="i18n.js?v=20261202r6"></script>
+<script src="theme.js?v=20261202r6"></script>
+<script>(function(){var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function clr(){var o=document.getElementById("zoomx");if(o)o.remove();document.querySelectorAll(".fadeout").forEach(function(e){e.classList.remove("fadeout");e.style.opacity=""})}
 addEventListener("pageshow",clr);
 function R(a,b){return a+Math.random()*(b-a)}
@@ -61,4 +102,6 @@ if(!o.animate){go();return}
 var an=o.animate([{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",borderRadius:cs.borderRadius},{left:"0px",top:"0px",width:W+"px",height:H+"px",borderRadius:"0px"}],{duration:210,easing:"cubic-bezier(.6,0,.2,1)",fill:"forwards"});
 var sc=el("inset:0;background:"+tint+";opacity:0",o);sc.animate([{opacity:0},{opacity:1}],{duration:120,fill:"forwards"});
 setTimeout(function(){(/chem/.test(href)?chem:/bio/.test(href)?bio:phys)(sc,W,H)},70);
-setTimeout(go,340)});})();</script><script src="theme.js?v=20261202r5"></script></body></html>
+setTimeout(go,340)});})();</script>
+</body>
+</html>
