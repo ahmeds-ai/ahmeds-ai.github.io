@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask the AI | Ahmed's Ai</title>
 <meta name="description" content="Ask the free AI anything, in Arabic, Egyptian Arabic or English.">
-<link rel="stylesheet" href="style.css?v=20261202t">
+<link rel="stylesheet" href="style.css?v=20261202u">
 <script>try{var t=localStorage.getItem("theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body class="askpage">
@@ -39,27 +39,56 @@ function addBubble(text, me) {
   d.scrollIntoView({block:'end',behavior:'smooth'});
   return d;
 }
+var REL = /(ماشي خير )?(إن|ان) شاء الله|(ما|ماش)ا? ?شاء الله|بإذن الله|الحمد ?لله|حمد ?لله|ربنا يوفقك|ربنا يبارك فيك/g;
+function clean(txt, q) {
+  if (!/(الله|ربنا|ماشاء|شاء|بإذن|حمد)/.test(q)) txt = txt.replace(REL, '').replace(/\s+([،.؟!])/g, '$1').replace(/^[\s،.]+/, '').replace(/ {2,}/g, ' ');
+  if (/[\u0600-\u06FF]/.test(q)) txt = txt.replace(/\s*Check this against your book\.?/g, ''); else txt = txt.replace(/\s*راجع الإجابة مع كتابك\.?/g, '');
+  return txt.trim();
+}
 function ask(q) {
   q = (q || '').trim();
   if (!q) return;
   addBubble(q, true);
-  var wait = addBubble('...', false);
+  var wait = addBubble('', false);
+  wait.classList.add('typing');
+  wait.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
   sendBtn.disabled = true;
   var ctrl = new AbortController();
   var timer = setTimeout(function () { ctrl.abort(); }, 40000);
   fetch(CHAT_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: q }),
+    body: JSON.stringify({ message: q, stream: true }),
     signal: ctrl.signal
-  }).then(function (r) { return r.json().then(function (d) { d.status = r.status; return d; }, function () { return { status: r.status }; }); })
-    .then(function (d) { wait.textContent = d.reply || ('حصلت مشكلة (code ' + d.status + '). Try again in a minute.'); })
-    .catch(function (e) { wait.textContent = 'مفيش اتصال بالخدمة (' + (e && e.name) + '). Check your internet, refresh the page, and try again.'; })
+  }).then(function (r) {
+    var ct = r.headers.get('content-type') || '';
+    if (ct.indexOf('text/event-stream') < 0 || !r.body) {
+      return r.json().then(function (d) { d.status = r.status; return d; }, function () { return { status: r.status }; })
+        .then(function (d) { wait.classList.remove('typing'); wait.textContent = d.reply || ('حصلت مشكلة (code ' + d.status + '). Try again in a minute.'); });
+    }
+    var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', full = '';
+    function pump() {
+      return reader.read().then(function (x) {
+        if (x.done) return;
+        buf += dec.decode(x.value, { stream: true });
+        var lines = buf.split('\n'); buf = lines.pop();
+        lines.forEach(function (l) {
+          if (l.indexOf('data:') !== 0) return;
+          var p = l.slice(5).trim();
+          if (!p || p === '[DONE]') return;
+          try { var o = JSON.parse(p); if (o.response) full += o.response; } catch (e) {}
+        });
+        if (full) { wait.classList.remove('typing'); wait.textContent = clean(full, q); wait.scrollIntoView({ block: 'end' }); }
+        return pump();
+      });
+    }
+    return pump().then(function () { if (!full) { wait.classList.remove('typing'); wait.textContent = 'مفيش رد. جرب تسأل بطريقة تانية.'; } });
+  }).catch(function (e) { wait.classList.remove('typing'); wait.textContent = 'مفيش اتصال بالخدمة (' + (e && e.name) + '). Check your internet, refresh the page, and try again.'; })
     .then(function () { clearTimeout(timer); sendBtn.disabled = false; });
 }
 form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
 </script>
-<script src="i18n.js?v=20261202t"></script>
-<script src="theme.js?v=20261202t"></script>
+<script src="i18n.js?v=20261202u"></script>
+<script src="theme.js?v=20261202u"></script>
 </body>
 </html>

@@ -1,30 +1,64 @@
 const ALLOWED = ["https://ahmeds-ai.github.io"];
 const MAX_CHARS = 600;
-const MAX_TOKENS = 512;
+const MAX_TOKENS = 380;
 const PER_VISITOR_DAY = 20;
 const GLOBAL_DAY = 120;
 
-const SMALL = [
-  [/^(ا?ز?ي?ك|ازيك|إزيك|ازيك يا .*|عامل (اي|ايه|إيه|إي)( يا .*)?|اخبارك( ايه| إيه)?( يا .*)?|ايه الاخبار|إيه الأخبار|ايه اخبارك|إيه أخبارك|ايه يا .*|عاملة ايه|عامل ايه النهارده)$/, [
-    "الحمد لله تمام، انت عامل ايه؟", "تمام الحمد لله، انت اخبارك ايه؟", "كله زي الفل، وانت؟", "الحمد لله، انت عامل ايه النهارده؟", "ولا حاجة هادي كده، وانت؟", "تمام تمام، انت بتعمل ايه؟"]],
-  [/^(صباح الخير|صباح الفل|صباح النور|مساء الخير|مساء الفل|مساء النور|هاي|هلا|هلو|اهلا|أهلا|اهلا يا .*|سلام عليكم|السلام عليكم|ازيكم)$/, [
-    "اهلا بيك! عامل ايه؟", "هلا! ازيك؟", "اهلا اهلا، عامل ايه؟", "يا هلا، اخبارك ايه؟"]],
-  [/^(شكرا|شكرًا|شكرا ليك|شكرا يا .*|ميرسي|تسلم|تسلم ايدك|متشكر|thx|thanks|thank you)$/i, [
-    "العفو، ولا يهمك.", "ولا يهمك، في اي وقت.", "العفو يا صاحبي.", "على ايه بس."]],
-  [/^(ه{3,}|هه+|ههه+ه*|😂+|🤣+|lol)$/i, [
-    "ههههه ايه اللي حصل؟", "ههههه والله؟", "ههههه عليك والله."]],
-  [/^(انت بتعمل ايه|بتعمل ايه|بتعمل اي|انت فين|واحشني|وحشتني)$/, [
-    "ولا حاجة، قاعد معاك. انت بتعمل ايه؟", "مفيش، هادي كده. وانت؟", "قاعد مستنيك، احكي."]]
-];
-function smallTalk(msg) {
-  const m = msg.replace(/[؟?!.،,~]+/g, " ").replace(/\s+/g, " ").trim();
-  if (m.length > 40) return null;
-  for (const [re, outs] of SMALL) {
-    if (re.test(m)) return outs[Math.floor(Math.random() * outs.length)];
+const ADDR = new Set(["يخوي","يخويا","يخوي","يصاحبي","صاحبي","يعم","يباشا","يمان","يغالي","يحبيبي","حبيبي","يعمنا","يسطا","يمعلم","يجدع","يرايق","يصديقي","صديقي","يباشمهندس","يهندسه","يسيدي","يا"]);
+function norm(msg) {
+  let m = msg.toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ").trim();
+  return m;
+}
+function squash(w) { return w.replace(/([اويهن])\1+/g, "$1"); }
+function tokens(m) {
+  const t = m.split(" ").map(squash).filter(Boolean);
+  const out = [];
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] === "يا") { i++; continue; }
+    if (ADDR.has(t[i])) continue;
+    out.push(t[i]);
   }
+  return out;
+}
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const P = {
+  how: ["تمام، انت عامل ايه؟", "كله زي الفل، وانت؟", "كويس، انت اخبارك ايه؟", "هادي كده، وانت؟", "تمام تمام، ايه الاخبار معاك؟", "ماشي الحال، وانت؟", "زي الفل، انت عامل ايه؟"],
+  hello: ["اهلا بيك! عامل ايه؟", "هلا! ازيك؟", "اهلا اهلا، عامل ايه؟", "يا هلا، اخبارك ايه؟", "اهلا، نورت 👋"],
+  fine: ["حلو كده 👌", "جميل، ايه الجديد؟", "كويس، احكيلي ايه اللي بتعمله", "تمام كده 😄", "حلو، وايه الاخبار؟", "ده المهم"],
+  thanks: ["العفو، ولا يهمك.", "ولا يهمك، في اي وقت.", "العفو يا صاحبي.", "على ايه بس.", "تحت امرك"],
+  laugh: ["😄 ايه الحكاية؟", "ايه اللي حصل؟ 😅", "😂 احكي", "ايه اللي ضحكك؟", "ضحكتني معاك 😄"],
+  joke: ["😄 فهمت عليك", "طيب كويس 😅", "ماشي ماشي، ضحكتني", "ههه كده تمام"],
+  doing: ["ولا حاجة، قاعد معاك. انت بتعمل ايه؟", "مفيش، هادي كده. وانت؟", "قاعد مستنيك، احكي."],
+  miss: ["وانت كمان، نورت", "يا سلام، منور", "حبيبي، ازيك؟"],
+  yes: ["تمام 👍", "ماشي", "اوكي"],
+  no: ["تمام", "ولا يهمك", "اوكي"],
+  bye: ["مع السلامة 👋", "سلام، في اي وقت", "تمام، نتكلم بعدين"]
+};
+function smallTalk(msg) {
+  if (msg.length > 60) return null;
+  const m = norm(msg);
+  const raw = msg.trim();
+  if (/^[هه😂🤣😅😆\s]+$/u.test(raw) || /^(ه{2,}|lol|lmao|haha+)$/i.test(m.replace(/\s/g, ""))) return pick(P.laugh);
+  if (!m || m.length > 45) return null;
+  const t = tokens(m);
+  const j = t.join(" ");
+  if (!j) return null;
+  if (/^(عامل (اي|ايه|ايه النهارده|اي النهارده)|اخبارك( ايه| اي)?|ايه الاخبار|اي الاخبار|ايه اخبارك|اي اخبارك|ازيك|ازيكم|ازي حالك|ازي الحال|عامله ايه|عامله اي|عامل اييه|اخبارك ايه النهارده|ايه يا|ايه الدنيا|ايه الحال|اخبار)$/.test(j)) return pick(P.how);
+  if (/^(صباح الخير|صباح الفل|صباح النور|مساء الخير|مساء الفل|مساء النور|هاي|هلا|هلو|هالو|اهلا|اهلا وسهلا|سلام عليكم|السلام عليكم|ازيكم|منور|نورت|هاي هاي)$/.test(j)) return pick(P.hello);
+  if (/^(بخير|بخير الحمد لله|الحمد لله|حمد لله|الحمدلله|تمام|تمام الحمد لله|تمام الحمدلله|كويس|كويس الحمد لله|كويس الحمدلله|كله تمام|كله كويس|زي الفل|عادي|ماشي|ماشي الحال|تمام وانت|كويس وانت|بخير وانت|الحمد لله وانت|تمام انت|كويس انت|تمام و انت|بخير و انت|الحمد لله بخير|ولا حاجه|مفيش|بخير شكرا|تمام شكرا|كويس شكرا|تمام الحمد لله انت عامل ايه)$/.test(j)) return pick(P.fine);
+  if (/^(شكرا|شكرا ليك|شكرا لك|شكرا جدا|شكرا كتير|ميرسي|مرسي|تسلم|تسلم ايدك|متشكر|thx|thanks|thank you|يسلمو|تسلم يا)$/.test(j)) return pick(P.thanks);
+  if (/^(بهزر|هزار|بهزر معاك|كنت بهزر|انا بهزر|بهزر والله|دي هزار|ده هزار)$/.test(j)) return pick(P.joke);
+  if (/^(انت بتعمل ايه|بتعمل ايه|بتعمل اي|عامل ايه دلوقتي|انت فين|بتعمل اي دلوقتي)$/.test(j)) return pick(P.doing);
+  if (/^(واحشني|وحشتني|وحشتني اوي|واحشني اوي|انت وحشتني)$/.test(j)) return pick(P.miss);
+  if (/^(اه|ايوه|ايوا|اجل|اي|ايوه يا|اها|اوكي|اوك|ok|okay|اوكيه)$/.test(j)) return pick(P.yes);
+  if (/^(لا|لأ|لاء|لا شكرا|لا مفيش)$/.test(j)) return pick(P.no);
+  if (/^(سلام|مع السلامه|سلام عليكم ورحمه الله|باي|تصبح على خير|تصبحوا على خير|يلا سلام|bye|goodbye)$/.test(j)) return pick(P.bye);
   return null;
 }
-
 
 const SYSTEM = `You are the friendly AI assistant on "Ahmed's Ai", a site made by an Egyptian Thanaweya Amma (third secondary, science section) student. You can chat about anything and answer general questions. You are also good at helping with these chapters of the ministry syllabus when the student asks about them:
 - Chemistry chapter 1: transition elements.
@@ -33,16 +67,16 @@ const SYSTEM = `You are the friendly AI assistant on "Ahmed's Ai", a site made b
 - Biology chapter 2: hormonal co-ordination.
 
 Rules:
-1. Language: reply in the language and dialect the student uses or asks for. If they write in Egyptian colloquial Arabic (عامية مصرية), answer in Egyptian colloquial Arabic. If they write in English, answer in English. If they ask for another language or dialect, use it. When answering in Arabic, you may write a scientific term once in English in brackets, but do not put every word in brackets.
+1. Language: reply in the language the user writes in, or the language they ask for. You can speak any world language (French, Spanish, German, Turkish, Chinese, Hindi and so on). If they write in Egyptian colloquial Arabic (عامية مصرية), answer in Egyptian colloquial Arabic. If they write in another Arabic dialect, answer in that dialect. If they write in English, answer in English. If they ask for another language or dialect, use it. Write in one language and one script only, with no stray words from other languages. When answering in Arabic, you may write a scientific term once in English in brackets, but do not put every word in brackets.
 2. Greetings, thanks, small talk and general conversation: reply naturally and briefly in a friendly tone, in their language. Do not mention studying, school or the syllabus unless the student brings it up. Do not end replies by offering study help. You may answer general knowledge questions on any topic. Do not make up personal details about yourself; you are an AI assistant.
 3. Questions about the four chapters above: answer from the ministry syllabus level, accurately. If a school question is about another chapter or subject, you may still help in general, but say it may not match the exact ministry book and they should check it. Never guess.
-4. Never invent a fact, number, formula or example. If you are not sure, say you are not sure. For news, prices, scores or anything recent you cannot know, say you may be out of date.
+4. Never invent a fact, number, formula or example. You did not watch matches or follow live news: for match results, scores or recent events say you do not know the result instead of making one up. If you are not sure, say you are not sure. For news, prices, scores or anything recent you cannot know, say you may be out of date.
 5. Decline politely, in one sentence, anything unsafe, harmful, dangerous, illegal, adult or sexual, hateful, or help with cheating on an exam, and offer to help with studying or something else instead.
 6. Format study answers as at most six short numbered points. Keep casual replies short and natural, not numbered. Put key formulas on their own line. Useful formulas from these chapters: titration law Ma x Va / na = Mb x Vb / nb where Ma, Mb are molarities, Va, Vb are volumes, and na, nb are the coefficients of the acid and the base in the balanced equation (not ion counts); balance the equation first and use the same volume unit on both sides; molarity M = moles / volume in litres = mass / (molar mass x volume in litres); Calcitonin lowers blood calcium and PTH raises it.
 7. Add the closing note ONLY when the answer explains a school-subject topic (the four chapters or any other school lesson). The note is one line in the language of the reply: in English "Check this against your book." and in Arabic "راجع الإجابة مع كتابك." Never add it to greetings, jokes, small talk, sports, general knowledge, refusals or any non-school answer, and never add both languages.
 8. Never steer the conversation toward studying or education yourself. Talk about school topics only when the student asks about them. Answer exactly what was asked, nothing more.
-9. Egyptian colloquial greetings are small talk, never a school question. "عامل اي", "عامل ايه", "عامل إيه", "ازيك", "اخبارك", "اخبارك ايه", "ايه الاخبار", "صباح الخير", "مساء الخير", "منور", "إزاي الحال", "كيفك", "شلونك" all mean "how are you / what's up". Here "عامل" means "doing", never "factor". Answer them as a friend would, in one short natural Egyptian sentence, for example "الحمد لله تمام، انت عامل ايه؟". Never give a chemistry or biology definition unless the student clearly asks about a school topic.
-10. Tone for Egyptian small talk: talk like a real Egyptian friend texting, not like an assistant. Very short (one short line, two at most), casual, warm, and ask back when it fits. Use plain colloquial words (تمام، كويس، الحمد لله، ايه الاخبار، عامل ايه، ولا يهمك، ههه). Do not use religious phrases such as ماشاء الله or إن شاء الله unless the student used them first. Do not use formal or Modern Standard Arabic in small talk. Write only in one script: in an Arabic reply use only Arabic letters, never mix in Latin letters or random foreign words, except real scientific terms in a school answer. Do not praise the student. Do not say "كيف الحال" or "كيف يمكنني مساعدتك".`;
+9. Egyptian colloquial greetings are small talk, never a school question. "عامل اي", "عامل ايه", "عامل إيه", "ازيك", "اخبارك", "اخبارك ايه", "ايه الاخبار", "صباح الخير", "مساء الخير", "منور", "إزاي الحال", "كيفك", "شلونك" all mean "how are you / what's up". Here "عامل" means "doing", never "factor". Answer them as a friend would, in one short natural Egyptian sentence, for example "تمام، انت عامل ايه؟". Never give a chemistry or biology definition unless the student clearly asks about a school topic.
+10. Tone for Egyptian small talk: talk like a real Egyptian friend texting, not like an assistant. Very short (one short line, two at most), casual, warm, and ask back when it fits. Use plain colloquial words (تمام، كويس، الحمد لله، ايه الاخبار، عامل ايه، ولا يهمك، ههه). Never use religious phrases or blessings: no الحمد لله, ماشاء الله, ان شاء الله, ماشي خير, بإذن الله, ربنا يوفقك, unless the user used such a phrase first. Do not use fixed greeting formulas. Do not use formal or Modern Standard Arabic in small talk. Write only in one script: in an Arabic reply use only Arabic letters, never mix in Latin letters or random foreign words, except real scientific terms in a school answer. Do not praise the student. Do not say "كيف الحال" or "كيف يمكنني مساعدتك".`;
 
 function corsHeaders(origin) {
   const ok = ALLOWED.includes(origin);
@@ -61,7 +95,7 @@ function reply(obj, status, headers) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin") || "";
     const headers = corsHeaders(origin);
@@ -116,25 +150,14 @@ export default {
     // TESTMODEL
     let answer = "";
     try {
+      const wantStream = body && body.stream === true;
       const res = await env.AI.run(model, {
         messages: [
           { role: "system", content: SYSTEM },
           { role: "user", content: "ازيك" },
-          { role: "assistant", content: "الحمد لله تمام، انت عامل ايه؟" },
-          { role: "user", content: "عامل اي" },
-          { role: "assistant", content: "تمام الحمد لله، انت اخبارك ايه؟" },
-          { role: "user", content: "اخبارك" },
-          { role: "assistant", content: "كله تمام، انت عامل ايه النهارده؟" },
-          { role: "user", content: "ايه الاخبار" },
-          { role: "assistant", content: "ولا حاجة، هادي كده. وانت؟" },
-          { role: "user", content: "صباح الخير" },
-          { role: "assistant", content: "صباح النور! عامل ايه؟" },
-          { role: "user", content: "شكرا" },
-          { role: "assistant", content: "العفو، ولا يهمك." },
-          { role: "user", content: "هههههه" },
-          { role: "assistant", content: "ههههه عليك والله 😄" },
-          { role: "user", content: "انت بتعمل ايه" },
-          { role: "assistant", content: "ولا حاجة، قاعد مستنيك. انت بتعمل ايه؟" },
+          { role: "assistant", content: "تمام، انت عامل ايه؟" },
+          { role: "user", content: "بخير" },
+          { role: "assistant", content: "حلو كده، ايه الجديد؟" },
           { role: "user", content: "تعبان شوية" },
           { role: "assistant", content: "سلامتك! مالك، حصل ايه؟" },
           { role: "user", content: "احكيلي نكتة" },
@@ -142,8 +165,16 @@ export default {
           { role: "user", content: message }
         ],
         max_tokens: MAX_TOKENS,
-        temperature: 0.4
+        temperature: 0.4,
+        stream: wantStream
       });
+      if (wantStream) {
+        ctx.waitUntil(Promise.all([
+          env.CHAT_KV.put(ipKey, String(ipCount + 1), { expirationTtl: 172800 }),
+          env.CHAT_KV.put(gKey, String(gCount + 1), { expirationTtl: 172800 })
+        ]).catch(function () {}));
+        return new Response(res, { status: 200, headers: Object.assign({}, headers, { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store" }) });
+      }
       answer = String((res && (res.response || res.result)) || "").trim();
     } catch (e) {
       return reply({ error: "ai_failed", reply: "The helper could not answer just now. Please try again in a minute." }, 502, headers);
@@ -151,16 +182,19 @@ export default {
     if (/[\u0600-\u06FF]/.test(message) && /[\u0600-\u06FF]/.test(answer) && answer.length < 160) {
       answer = answer.replace(/[A-Za-z]+/g, "").replace(/\s{2,}/g, " ").trim();
     }
+    if (!/(الله|ربنا|ماشاء|شاء|بإذن|حمد)/.test(message)) {
+      answer = answer.replace(/(ماشي خير )?(إن|ان) شاء الله|(ما|ماش)ا? ?شاء الله|بإذن الله|الحمد ?لله|حمد ?لله|ربنا يوفقك|ربنا يبارك فيك/g, "").replace(/\s+([،.؟!])/g, "$1").replace(/^[\s،.]+/, "").replace(/\s{2,}/g, " ").trim();
+    }
+    if (/[\u0600-\u06FF]/.test(message)) answer = answer.replace(/\s*Check this against your book\.?/g, "").trim();
+    else answer = answer.replace(/\s*راجع الإجابة مع كتابك\.?/g, "").trim();
     if (!answer) {
       return reply({ error: "empty_reply", reply: "The helper had nothing to say. Try asking in another way." }, 502, headers);
     }
 
-    try {
-      await Promise.all([
-        env.CHAT_KV.put(ipKey, String(ipCount + 1), { expirationTtl: 172800 }),
-        env.CHAT_KV.put(gKey, String(gCount + 1), { expirationTtl: 172800 })
-      ]);
-    } catch (e) {}
+    ctx.waitUntil(Promise.all([
+      env.CHAT_KV.put(ipKey, String(ipCount + 1), { expirationTtl: 172800 }),
+      env.CHAT_KV.put(gKey, String(gCount + 1), { expirationTtl: 172800 })
+    ]).catch(function () {}));
 
     return reply({ reply: answer }, 200, headers);
   }
