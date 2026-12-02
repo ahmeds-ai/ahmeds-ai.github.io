@@ -142,14 +142,17 @@ function ask(q) {
   addBubble(q, true);
   var wait = addBubble('...', false);
   sendBtn.disabled = true;
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { ctrl.abort(); }, 40000);
   fetch(CHAT_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: q })
-  }).then(function (r) { return r.json().catch(function () { return {}; }); })
-    .then(function (d) { wait.textContent = d.reply || 'Something went wrong. Try again in a minute.'; })
-    .catch(function () { wait.textContent = 'No connection. Try again in a minute.'; })
-    .then(function () { sendBtn.disabled = false; });
+    body: JSON.stringify({ message: q }),
+    signal: ctrl.signal
+  }).then(function (r) { return r.json().then(function (d) { d.status = r.status; return d; }, function () { return { status: r.status }; }); })
+    .then(function (d) { wait.textContent = d.reply || ('حصلت مشكلة (code ' + d.status + '). Try again in a minute.'); })
+    .catch(function (e) { wait.textContent = 'مفيش اتصال بالخدمة (' + (e && e.name) + '). Check your internet, refresh the page, and try again.'; })
+    .then(function () { clearTimeout(timer); sendBtn.disabled = false; });
 }
 form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
 var chips = document.querySelectorAll('.chip[type=button]');
