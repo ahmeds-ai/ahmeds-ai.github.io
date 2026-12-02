@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the AI | Ahmed's Ai</title>
+<meta name="description" content="Ask the free AI anything, in Arabic, Egyptian Arabic or English.">
+<link rel="stylesheet" href="style.css?v=20261202d">
+<script>try{var t=localStorage.getItem("theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="askpage">
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo">A</span><span><b>Ahmed's Ai</b><small>Thanaweya study hub · منصة المذاكرة</small></span></a>
+  <nav class="nav"><a href="index.html">Home</a><a href="ask.html">Ask AI</a><a href="chemistry-ch1.html">Chem Ch 1</a><a href="chemistry.html">Chem Ch 2</a><a href="biology-ch1.html">Bio Ch 1</a><a href="biology.html">Bio Ch 2</a><a href="practice.html">Quizzes</a><a href="mistakes.html">Mistakes</a><a href="flashcards.html">Cards</a><a href="plan.html">Plan</a></nav>
+  <div class="tools"><button type="button" id="langbtn" class="tbtn">عربي</button><button type="button" id="themebtn" class="tbtn" aria-label="Toggle dark mode">☾</button></div>
+</div></header>
+
+<main class="askmain">
+  <div class="askhead"><h1>Ask the AI <span>· اسأل الـ AI</span></h1></div>
+  <div id="thread" class="askthread" aria-live="polite"><div class="bubble">اكتب سؤالك هنا. اسأل أي حاجة، بالعربي أو بالانجليزي.<br>Ask me anything, in Arabic or English.</div></div>
+  <div class="chips" id="chips">
+    <button class="chip" type="button">What does PTH do?</button>
+    <button class="chip" type="button">How do I test for chloride?</button>
+    <button class="chip" type="button">What is the titration law?</button>
+    <button class="chip" type="button">Which gland is the master gland?</button>
+  </div>
+  <form id="chatform" class="askform">
+    <input id="q" type="text" maxlength="600" placeholder="اكتب سؤالك هنا..." aria-label="Your question" autocomplete="off">
+    <button type="submit" id="send" class="chip send">Send</button>
+  </form>
+  <p class="askfoot">AI answers can contain mistakes. Check school answers against your book. Free daily limit: 20 questions each.</p>
+</main>
+<script>
+var CHAT_URL = 'https://ahmeds-ai-chat.123456789messi18.workers.dev/chat';
+var thread = document.getElementById('thread');
+var form = document.getElementById('chatform');
+var input = document.getElementById('q');
+var sendBtn = document.getElementById('send');
+function addBubble(text, me) {
+  var d = document.createElement('div');
+  d.className = 'bubble' + (me ? ' me' : '');
+  d.textContent = text;
+  d.setAttribute('dir', 'auto');
+  thread.appendChild(d);
+  d.scrollIntoView({block:'end',behavior:'smooth'});
+  return d;
+}
+function ask(q) {
+  q = (q || '').trim();
+  if (!q) return;
+  addBubble(q, true);
+  var wait = addBubble('...', false);
+  sendBtn.disabled = true;
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { ctrl.abort(); }, 40000);
+  fetch(CHAT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: q }),
+    signal: ctrl.signal
+  }).then(function (r) { return r.json().then(function (d) { d.status = r.status; return d; }, function () { return { status: r.status }; }); })
+    .then(function (d) { wait.textContent = d.reply || ('حصلت مشكلة (code ' + d.status + '). Try again in a minute.'); })
+    .catch(function (e) { wait.textContent = 'مفيش اتصال بالخدمة (' + (e && e.name) + '). Check your internet, refresh the page, and try again.'; })
+    .then(function () { clearTimeout(timer); sendBtn.disabled = false; });
+}
+form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
+var chips = document.querySelectorAll('.chip[type=button]');
+for (var i = 0; i < chips.length; i++) {
+  chips[i].addEventListener('click', function () { ask(this.textContent); });
+}
+</script>
+<script src="i18n.js?v=20261202d"></script>
+<script src="theme.js?v=20261202d"></script>
+</body>
+</html>

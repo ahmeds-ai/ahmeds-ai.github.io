@@ -184,3 +184,15 @@ html[dir=rtl] .back{flex-direction:row-reverse;justify-content:flex-end}
 [data-theme=dark] input,[data-theme=dark] textarea{background:#221f2d;color:#ece8f3;border-color:#463f5a}
 [data-theme=dark] a.pill,[data-theme=dark] .open{color:#ece8f3}
 [data-theme=dark] .logo{color:#fff}
+
+.askmain{max-width:760px;margin:0 auto;padding:12px 16px 24px;display:flex;flex-direction:column;min-height:calc(100vh - 140px)}
+.askhead h1{font-size:22px;margin:8px 0}.askhead h1 span{color:var(--muted);font-weight:500;font-size:16px}
+.askthread{flex:1;display:flex;flex-direction:column;gap:6px;padding:8px 0}
+.askpage .bubble{font-size:17px;line-height:1.7;max-width:88%;border-radius:18px}
+.askpage .bubble.me{align-self:flex-end;margin-inline-start:0}
+.askform{display:flex;gap:10px;position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+.askform input{flex:1;min-height:54px;padding:10px 20px;border-radius:99px;border:1px solid #b9a8e6;font:inherit;font-size:17px;background:var(--bg);color:var(--ink)}
+.askform .chip{min-height:54px;padding:0 24px;font-size:16px}
+.askfoot{color:var(--muted);font-size:12px;text-align:center;margin:0}
+.askpage .chips{margin:8px 0}
+.nav{overflow-x:auto;white-space:nowrap}
