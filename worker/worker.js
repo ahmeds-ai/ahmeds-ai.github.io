@@ -270,6 +270,33 @@ export default {
         return reply({ reply: isAr(message) ? "معرفتش الاقي نتايج دلوقتي. جرب تكتب البحث بكلمات تانية." : "I could not get any search results right now. Try different words." }, 200, headers);
       }
     }
+    const qaPath = isAr(message) && !sq && !casual && !hist.length && /(مين|من هو|من هي|ايه|إيه|اي |ليه|لماذا|ازاي|كيف|فين|امتى|متى|كام|كم|هل|اشرح|عرف|اذكر|وضح|قارن|الفرق|ما هو|ما هي|ماهو|ماذا|؟)/.test(message) && !/(حاسس|زهقان|تعبان|مضايق|حزين|مخنوق)/.test(message);
+    if (qaPath) {
+      const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+      const run = async (sys, user, max, temp) => {
+        const r = await env.AI.run(MODEL, { messages: [{ role: "system", content: sys }, { role: "user", content: user }], max_tokens: max, temperature: temp });
+        return String((r && (r.response || r.result)) || "").trim();
+      };
+      let ar = "";
+      try {
+        const en = await run("Translate the user's Arabic (often Egyptian dialect) question into clear natural English. Output only the English question.", message, 120, 0.1);
+        if (en) {
+          const ans = await run("You are a careful, knowledgeable assistant. Answer the question accurately and briefly (at most 5 short lines or points). State only facts you are sure of. If you are not sure or it concerns events after your knowledge, say exactly: I am not sure. Do not invent names, numbers or formulas. No preamble.", en, 260, 0.15);
+          if (ans) {
+            ar = await run("Translate the text into simple, correct Egyptian colloquial Arabic (عامية مصرية بسيطة وواضحة), short plain sentences. Keep scientific terms, chemical element and compound names, formulas, symbols and numbers in English/Latin letters exactly (for example Mn, Cr2O7 2-, pH, ATP). Translate ordinary words and country or person names into Arabic. Translate 'I am not sure' as 'مش متأكد'. Do not add or remove information. Output only the Arabic text, with no notes.", ans, 320, 0.1);
+            ar = ar.replace(FOREIGN, "").trim();
+            if (ar && /(oxidation|acid|base|titration|hormone|gland|bone|muscle|\bion|element|reaction|cell|enzyme|molar|catalyst|alloy|chemical|biolog)/i.test(ans)) ar += "\n\nراجع الإجابة مع كتابك.";
+          }
+        }
+      } catch (e) {}
+      if (ar) {
+        ctx.waitUntil(Promise.all([
+          env.CHAT_KV.put(ipKey, String(ipCount + 1), { expirationTtl: 172800 }),
+          env.CHAT_KV.put(gKey, String(gCount + 1), { expirationTtl: 172800 })
+        ]).catch(function () {}));
+        return reply({ reply: ar }, 200, headers);
+      }
+    }
     let model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
     // TESTMODEL
     let answer = "";
