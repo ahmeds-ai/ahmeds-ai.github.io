@@ -3,7 +3,7 @@
   var slug = (location.pathname.match(/quiz-([a-z0-9]+)\.html/) || [])[1];
   var rows = D[slug];
   if (!rows) return;
-  function bi(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/[A-Za-z][A-Za-z0-9 .+()\/\-\[\]=]*[A-Za-z0-9+)\]]|[A-Za-z]/g, function (m) { return '<bdi dir="ltr">' + m + '</bdi>'; }); }
+  function bi(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/[A-Za-z](?:[A-Za-z0-9 .+\/\-=\[\]]|\([A-Za-z0-9 +\-]*\))*[A-Za-z0-9+\]]|[A-Za-z]/g, function (m) { return '<bdi dir="ltr">' + m + '</bdi>'; }); }
   function ar() { return document.documentElement.getAttribute('lang') === 'ar'; }
   function apply() {
     var old = document.querySelectorAll('.arq,.arwhy');
