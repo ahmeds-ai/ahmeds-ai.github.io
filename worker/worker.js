@@ -193,7 +193,9 @@ export default {
       hist = body.history.slice(-6).map((h) => ({ role: h && h.role === "assistant" ? "assistant" : "user", content: String((h && h.content) || "").trim().slice(0, 700) })).filter((h) => h.content);
     }
     const trM = message.length <= 40 && /^(ترجم|ترجمه|ترجمها|ترجملي|translate)/i.test(message.replace(/[^\u0600-\u06FFA-Za-z ]/g, "").trim());
-    const quick = trM ? null : smallTalk(message);
+    const lastA = hist.length && hist[hist.length - 1].role === "assistant" ? hist[hist.length - 1].content : "";
+    const pending = !trM && /^(ابعتلي النص اللي عايز اترجمه|Send me the text you want translated)/.test(lastA);
+    const quick = (trM || pending) ? null : smallTalk(message);
     if (quick) return reply({ reply: quick }, 200, headers);
 
     const day = new Date().toISOString().slice(0, 10);
@@ -215,10 +217,11 @@ export default {
       return reply({ error: "busy", reply: "The helper has answered a lot today and is resting. Please try again tomorrow." }, 429, headers);
     }
 
-    if (trM) {
-      const last = hist.length ? hist[hist.length - 1].content : "";
+    if (trM || pending) {
+      const prevU = hist.length > 1 ? hist[hist.length - 2].content : "";
+      const last = pending ? message : (hist.length ? hist[hist.length - 1].content : "");
       if (!last) return reply({ reply: isAr(message) ? "ابعتلي النص اللي عايز اترجمه." : "Send me the text you want translated." }, 200, headers);
-      const toEn = /(انجليزي|إنجليزي|english)/i.test(message);
+      const toEn = pending ? (/(انجليزي|إنجليزي|english)/i.test(prevU) || !/[A-Za-z]{3}/.test(message)) : /(انجليزي|إنجليزي|english)/i.test(message);
       let tr = "";
       try {
         const r2 = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [
