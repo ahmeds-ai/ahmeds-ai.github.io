@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics Ch 1: Electricity | Ahmed's Ai</title>
+<meta name="description" content="Thanaweya Amma physics chapter 1: current, potential difference, Ohm's law, resistivity, series and parallel circuits, internal resistance.">
+<link rel="stylesheet" href="style.css?v=20261202r4">
+<script>try{var t=localStorage.getItem("theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script data-goatcounter="https://ahmedsai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="sum phy">
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo">A</span><span><b>Ahmed's Ai</b><small>Thanaweya study hub · منصة المذاكرة</small></span></a>
+  <nav class="nav"><a href="index.html">Home</a><a href="ask.html">Ask AI</a><a href="index.html#summaries">Subjects</a><a href="practice.html">Quizzes</a><a href="mistakes.html">Mistakes</a><a href="plan.html">Plan</a></nav>
+  <div class="tools"><button type="button" id="langbtn" class="tbtn">عربي</button><button type="button" id="themebtn" class="tbtn" aria-label="Toggle dark mode">☾</button></div>
+</div></header>
+
+<main class="wrap">
+  <a class="back" href="index.html">← All summaries</a>
+  <div class="page-head">
+    <h1>Chapter 1: Current electricity</h1>
+    <p>Lessons one to three in the book's order, with the laws and tap triangles up top.</p>
+  </div>
+  <div class="pill-row"><a class="pill" href="#sec1">Laws</a><a class="pill" href="#sec3">Current</a><a class="pill" href="#sec4">Potential difference</a><a class="pill" href="#sec5">Resistance</a><a class="pill" href="#sec7">Power</a><a class="pill" href="#sec8">Resistivity</a><a class="pill" href="#sec10">Series</a><a class="pill" href="#sec11">Parallel</a><a class="pill" href="#sec12">Complex circuits</a><a class="pill" href="#sec14">Brightness</a><a class="pill" href="#sec15">Emf</a></div>
+  <p class="s"><a class="pill quizlink" href="quiz-phy1.html">Practice quiz for this chapter →</a></p>
+  <p class="note"><b>Check against your book.</b> Written from your Physics book (printed pages 14 to 66). Science words are kept in English as in the book. Parts that depend on a figure, and a few worked examples with figures, are summarised in words only. Check the figures in your book.</p>
+
+  <section class="block" style="background:#fff1d6;border-color:#f0c97a">
+    <span class="block-tag" style="background:#d9791f">Learn these first</span>
+    <h2 id="sec1">The key laws of Chapter 1</h2>
+    <div class="lawrow" dir="ltr" data-noi18n="1"><span>Current</span><b style="font-family:inherit;font-size:15px;font-weight:700">I = Q ÷ t     (ampere = coulomb ÷ second)</b></div>
+    <div class="lawrow" dir="ltr" data-noi18n="1"><span>Number of electrons</span><b style="font-family:inherit;font-size:15px;font-weight:700">N = Q ÷ e,  e = 1.6 × 10⁻¹⁹ C</b></div>
+    <div class="lawrow" dir="ltr" data-noi18n="1"><span>Potential difference</span><b style="font-family:inherit;font-size:15px;font-weight:700">V = W ÷ Q     (volt = joule ÷ coulomb)</b></div>
+    <div class="lawrow" dir="ltr" data-noi18n="1"><span>Ohm's law</span><b style="font-family:inherit;font-size:15px;font-weight:700">V = I R     (R in ohm, constant at constant temperature)</b></div>
+    <div class="lawrow" dir="ltr" data-noi18n="1"><span>Power</span><b style="font-family:inherit;font-size:15px;font-weight:700">P = W ÷ t = V I = I² R = V² ÷ R</b></div>
+    <div class="lawrow" dir="ltr" data-noi18n="1"><span>Energy</span><b style="font-family:inherit;font-size:15px;font-weight:700">W = P t = V Q = V I t = I² R t = V² t ÷ R</b></div>
+    <div class="lawrow" dir="ltr" data-noi18n="1"><span>Resistance of a wire</span><b style="font-family:inherit;font-size:15px;font-weight:700">R = ρ ℓ ÷ A     (ρ in Ω·m)</b></div>
+    <div class="lawrow" dir="ltr" data-noi18n="1"><span>Conductivity</span><b style="font-family:inherit;font-size:15px;font-weight:700">σ = 1 ÷ ρ     (Ω⁻¹·m⁻¹)</b></div>
+    <div class="lawrow" dir="ltr" data-noi18n="1"><span>Series</span><b style="font-family:inherit;font-size:15px;font-weight:700">I same, V adds, R = R₁ + R₂ + …</b></div>
+    <div class="lawrow" dir="ltr" data-noi18n="1"><span>Parallel</span><b style="font-family:inherit;font-size:15px;font-weight:700">V same, I adds, 1/R = 1/R₁ + 1/R₂ + …</b></div>
+    <div class="lawrow" dir="ltr" data-noi18n="1"><span>Cell with internal resistance</span><b style="font-family:inherit;font-size:15px;font-weight:700">V_B = I R + I r,   V = V_B − I r,   I = V_B ÷ (R + r)</b></div>
+    <div class="trigrid" dir="ltr"><div class="tri" dir="ltr" data-noi18n="1" data-t="Q" data-l="I" data-r="t"><b class="tt">Charge</b><svg viewBox="0 0 120 104" class="trisvg" role="img" aria-label="Charge triangle"><polygon points="60,4 116,100 4,100" class="tp"/><line x1="32" y1="52" x2="88" y2="52" class="tl"/><line x1="60" y1="52" x2="60" y2="100" class="tl"/><text x="60" y="42" class="v t" data-k="T">Q</text><text x="38" y="84" class="v l" data-k="L">I</text><text x="82" y="84" class="v r" data-k="R">t</text></svg><p class="ts">Q in C, I in A, t in s</p><p class="tres">Tap a letter to cover it</p></div><div class="tri" dir="ltr" data-noi18n="1" data-t="Q" data-l="N" data-r="e"><b class="tt">Electrons</b><svg viewBox="0 0 120 104" class="trisvg" role="img" aria-label="Electrons triangle"><polygon points="60,4 116,100 4,100" class="tp"/><line x1="32" y1="52" x2="88" y2="52" class="tl"/><line x1="60" y1="52" x2="60" y2="100" class="tl"/><text x="60" y="42" class="v t" data-k="T">Q</text><text x="38" y="84" class="v l" data-k="L">N</text><text x="82" y="84" class="v r" data-k="R">e</text></svg><p class="ts">N electrons, e = 1.6×10⁻¹⁹ C</p><p class="tres">Tap a letter to cover it</p></div><div class="tri" dir="ltr" data-noi18n="1" data-t="W" data-l="V" data-r="Q"><b class="tt">Potential difference</b><svg viewBox="0 0 120 104" class="trisvg" role="img" aria-label="Potential difference triangle"><polygon points="60,4 116,100 4,100" class="tp"/><line x1="32" y1="52" x2="88" y2="52" class="tl"/><line x1="60" y1="52" x2="60" y2="100" class="tl"/><text x="60" y="42" class="v t" data-k="T">W</text><text x="38" y="84" class="v l" data-k="L">V</text><text x="82" y="84" class="v r" data-k="R">Q</text></svg><p class="ts">W in J, V in volt, Q in C</p><p class="tres">Tap a letter to cover it</p></div><div class="tri" dir="ltr" data-noi18n="1" data-t="V" data-l="I" data-r="R"><b class="tt">Ohm's law</b><svg viewBox="0 0 120 104" class="trisvg" role="img" aria-label="Ohm&#x27;s law triangle"><polygon points="60,4 116,100 4,100" class="tp"/><line x1="32" y1="52" x2="88" y2="52" class="tl"/><line x1="60" y1="52" x2="60" y2="100" class="tl"/><text x="60" y="42" class="v t" data-k="T">V</text><text x="38" y="84" class="v l" data-k="L">I</text><text x="82" y="84" class="v r" data-k="R">R</text></svg><p class="ts">V in volt, I in A, R in ohm</p><p class="tres">Tap a letter to cover it</p></div><div class="tri" dir="ltr" data-noi18n="1" data-t="P" data-l="V" data-r="I"><b class="tt">Power</b><svg viewBox="0 0 120 104" class="trisvg" role="img" aria-label="Power triangle"><polygon points="60,4 116,100 4,100" class="tp"/><line x1="32" y1="52" x2="88" y2="52" class="tl"/><line x1="60" y1="52" x2="60" y2="100" class="tl"/><text x="60" y="42" class="v t" data-k="T">P</text><text x="38" y="84" class="v l" data-k="L">V</text><text x="82" y="84" class="v r" data-k="R">I</text></svg><p class="ts">P in watt, V in volt, I in A</p><p class="tres">Tap a letter to cover it</p></div><div class="tri" dir="ltr" data-noi18n="1" data-t="W" data-l="P" data-r="t"><b class="tt">Energy</b><svg viewBox="0 0 120 104" class="trisvg" role="img" aria-label="Energy triangle"><polygon points="60,4 116,100 4,100" class="tp"/><line x1="32" y1="52" x2="88" y2="52" class="tl"/><line x1="60" y1="52" x2="60" y2="100" class="tl"/><text x="60" y="42" class="v t" data-k="T">W</text><text x="38" y="84" class="v l" data-k="L">P</text><text x="82" y="84" class="v r" data-k="R">t</text></svg><p class="ts">W in J, P in watt, t in s</p><p class="tres">Tap a letter to cover it</p></div></div>
+  </section>
+  <section class="block" style="background:#f4eefc;border-color:#d8c8f2">
+    <span class="block-tag" style="background:#7a4bc4">Lesson One</span>
+    <h2 id="sec2">Lesson One: Basic concepts of electricity</h2>
+    <ul class="items"><li><b>Electric current</b><span>A flow of electric charges through conductors.</span></li><li><b>Conductors</b><span>Many free electrons, so high conductivity. Example: metals such as copper. The valence electrons are loosely bound and move freely.</span></li><li><b>Insulators</b><span>Very few free electrons, so low conductivity. Examples: sulfur, wood, rubber.</span></li><li><b>Semiconductors</b><span>Conductivity is between conductors and insulators. Examples: silicon and germanium.</span></li></ul>
+    <div class="tbl-wrap"><table class="tbl"><tr><th></th><th>Free electrons</th><th>Conventional current</th></tr><tr><td>Outside the source (through the conductor)</td><td>From the negative pole to the positive pole</td><td>From the positive pole to the negative pole</td></tr><tr><td>Inside the source</td><td>From the positive pole to the negative pole</td><td>From the negative pole to the positive pole</td></tr></table></div>
+  </section>
+  <section class="block" style="background:#fdeaea;border-color:#f3c9c6">
+    <span class="block-tag" style="background:#d2382f">Current</span>
+    <h2 id="sec3">Electric current intensity (I)</h2>
+    <ul class="items"><li><b>Definition</b><span>The amount of electric charge passing through a cross-section of a conductor in 1 second.</span></li><li><b>Law</b><span>I = Q ÷ t. Q is in coulomb (C), t in second (s).</span></li><li><b>Unit</b><span>Ampere (A) = coulomb per second. 1 A means 1 C passes a cross-section each second.</span></li><li><b>Ammeter</b><span>Measures current. It is connected in series in the circuit.</span></li></ul>
+    <p class="sub">Graphs (Q against t)</p>
+    <ul class="pts"><li>Slope of the Q–t line = current intensity I.</li><li>Area under the I–t line = charge Q that passed in that time.</li><li>If the cross-section of a conductor changes, the same current (same charge in the same time) passes through every section.</li></ul>
+    <p class="sub">Number of free electrons</p>
+    <ul class="pts"><li>N = Q ÷ e, where e = 1.6 × 10⁻¹⁹ C is the charge of one electron.</li><li>Since Q = I t, then N = I t ÷ e.</li></ul>
+    <div class="ex">Example: 15 mC pass through a section in 3 s. I = Q ÷ t = 15 × 10⁻³ ÷ 3 = 5 × 10⁻³ A = 5 mA.</div>
+    <div class="ex">Example: 20 A for 2 s. Q = 20 × 2 = 40 C. N = 40 ÷ 1.6 × 10⁻¹⁹ = 2.5 × 10²⁰ electrons.</div>
+  </section>
+  <section class="block" style="background:#e8f0fc;border-color:#c4d7f5">
+    <span class="block-tag" style="background:#2f6fd1">Potential difference</span>
+    <h2 id="sec4">Electric potential difference (V) and emf</h2>
+    <ul class="items"><li><b>Definition</b><span>The work done to move a charge of 1 coulomb between two points.</span></li><li><b>Law</b><span>V = W ÷ Q. W is the work in joule (J), Q in coulomb (C).</span></li><li><b>Unit</b><span>Volt (V) = joule per coulomb (J/C).</span></li><li><b>Voltmeter</b><span>Measures potential difference. It is connected in parallel across the two points.</span></li><li><b>Electromotive force (emf)</b><span>The potential difference across the source terminals when no current is drawn from it (open circuit).</span></li><li><b>Ground point</b><span>A point taken as zero potential.</span></li></ul>
+    <div class="ex">Example: W = 20 J moves Q = 5 C. V = 20 ÷ 5 = 4 V.</div>
+    <div class="ex">Example: a lamp has +20 V at one end and −30 V at the other. V = 20 − (−30) = 50 V. W = V Q = 50 × 20 = 1000 J.</div>
+  </section>
+  <section class="block" style="background:#e5f5ec;border-color:#bfe3d0">
+    <span class="block-tag" style="background:#1f8f55">Resistance</span>
+    <h2 id="sec5">Resistance and Ohm's law</h2>
+    <ul class="items"><li><b>Electric resistance (R)</b><span>The opposition to the flow of current in a conductor. It comes from collisions between the free electrons and the atoms of the conductor.</span></li><li><b>Types</b><span>Fixed resistor and variable resistor (rheostat).</span></li><li><b>Ohm's law</b><span>At constant temperature, the current through a conductor is directly proportional to the potential difference across it: V = I R.</span></li><li><b>Unit</b><span>Ohm (Ω) = volt ÷ ampere.</span></li><li><b>Graph I against V</b><span>A straight line through the origin. Slope = 1 ÷ R, so a steeper line means a smaller resistance.</span></li></ul>
+    <ul class="pts"><li>Ohmic conductor: the I–V line is straight, R is constant. Non-ohmic: the line is curved, R changes.</li><li>R is found from V ÷ I, but it does NOT depend on V or I. It depends on the material, the dimensions and the temperature.</li><li>Raising the temperature of a metal raises its resistance. The atoms vibrate with a bigger amplitude and faster, so the free electrons collide more often.</li></ul>
+  </section>
+  <section class="block" style="background:#fdeaf1;border-color:#f6cfdd">
+    <span class="block-tag" style="background:#c23a74">Internal resistance</span>
+    <h2 id="sec6">Cell internal resistance (r)</h2>
+    <ul class="pts"><li>A real source has its own resistance r. Some of the emf is used inside the source.</li><li>V_B = I R + I r (emf = voltage across the outside circuit + voltage lost inside).</li><li>Terminal voltage: V = V_B − I r, so V = I R.</li><li>Current: I = V_B ÷ (R + r).</li><li>Graph of V against I: a straight line. The intercept on the V axis = V_B, and the slope = −r.</li></ul>
+    <div class="ex">Example: V_B = 12 V, r = 1 Ω, R = 5 Ω. I = 12 ÷ 6 = 2 A. Terminal voltage = 2 × 5 = 10 V.</div>
+  </section>
+  <section class="block" style="background:#fff1d6;border-color:#f0c97a">
+    <span class="block-tag" style="background:#d9791f">Energy and power</span>
+    <h2 id="sec7">Electric energy and electric power</h2>
+    <ul class="items"><li><b>Electric energy (W)</b><span>The energy produced or consumed by the circuit. Unit: joule (J).</span></li><li><b>Electric power (P)</b><span>The electric energy produced or consumed in one second. Unit: watt (W) = joule ÷ second.</span></li></ul>
+    <div class="lawrow" dir="ltr" data-noi18n="1"><span>Power</span><b style="font-family:inherit;font-size:15px;font-weight:700">P = W ÷ t = V I = I² R = V² ÷ R</b></div>
+    <div class="lawrow" dir="ltr" data-noi18n="1"><span>Energy</span><b style="font-family:inherit;font-size:15px;font-weight:700">W = P t = V Q = V I t = I² R t = V² t ÷ R</b></div>
+    <div class="ex">Example: V = 75 V, I = 1.5 A. P = V I = 75 × 1.5 = 112.5 W. For 10 min (600 s): W = P t = 112.5 × 600 = 6.75 × 10⁴ J.</div>
+    <div class="rule">At the same current, P = I² R, so the bigger resistance gets more power. At the same voltage, P = V² ÷ R, so the smaller resistance gets more power.</div>
+  </section>
+  <section class="block" style="background:#f4eefc;border-color:#d8c8f2">
+    <span class="block-tag" style="background:#7a4bc4">Resistivity</span>
+    <h2 id="sec8">Resistance of a wire: R = ρ ℓ ÷ A</h2>
+    <ul class="items"><li><b>Length ℓ</b><span>R is directly proportional to the length: R ∝ ℓ (same material, same area, same temperature).</span></li><li><b>Cross-section A</b><span>R is inversely proportional to the area: R ∝ 1 ÷ A. For a round wire, A = π r².</span></li><li><b>Resistivity (ρ)</b><span>A property of the material at a given temperature. R = ρ ℓ ÷ A, so ρ = R A ÷ ℓ. Unit: ohm·metre (Ω·m).</span></li><li><b>Conductivity (σ)</b><span>How well a material conducts. σ = 1 ÷ ρ. Unit: Ω⁻¹·m⁻¹ (ohm⁻¹ metre⁻¹).</span></li><li><b>What ρ depends on</b><span>The type of material and the temperature. It does NOT depend on the length or the area.</span></li></ul>
+    <ul class="pts"><li>Graph of R against ℓ: a straight line through the origin, slope = ρ ÷ A.</li><li>Graph of R against 1 ÷ A: a straight line through the origin, slope = ρ ℓ.</li><li>Power cables are made of copper because its resistivity is small and its conductivity high, so little electric energy is lost.</li><li>A rheostat changes the current because moving the slider changes the length of wire in the circuit (R ∝ ℓ).</li></ul>
+  </section>
+  <section class="block" style="background:#fdeaea;border-color:#f3c9c6">
+    <span class="block-tag" style="background:#d2382f">Wire problems</span>
+    <h2 id="sec9">Comparing wires, coils and drawn wires</h2>
+    <ul class="pts"><li>Same material, two wires: R₁ ÷ R₂ = (ℓ₁ ÷ ℓ₂) × (A₂ ÷ A₁).</li><li>A coil of N turns of radius r: wire length ℓ = N × 2π r.</li><li>A wire with a given mass m and density d: its volume is m ÷ d, and volume = A ℓ.</li><li>A wire drawn out uniformly: its volume A ℓ stays constant. If ℓ becomes n times longer, A becomes n times smaller, so R becomes n² times bigger.</li></ul>
+    <div class="tbl-wrap"><table class="tbl"><tr><th>Statement</th><th>What it means for R (same material, volume constant)</th></tr><tr><td>Length increased to 2 times</td><td>A halves, so R × 4</td></tr><tr><td>Length increased to 3 times</td><td>A is one third, so R × 9</td></tr></table></div>
+    <div class="ex">Example: R = 20 Ω, ℓ = 30 m, A = 0.5 cm². Another wire of the same material: ℓ = 10 m, A = 0.3 cm². R₂ = 20 × (10 ÷ 30) × (0.5 ÷ 0.3) = 11.1 Ω.</div>
+    <div class="ex">Example: R = 5 Ω, drawn out to double its length. New R = 5 × 4 = 20 Ω.</div>
+  </section>
+  <h2 class="sec-title" style="margin-top:30px">Lesson Two</h2>
+  <p class="sec-sub">Resistors in series and in parallel.</p>
+  <section class="block" style="background:#e8f0fc;border-color:#c4d7f5">
+    <span class="block-tag" style="background:#2f6fd1">Lesson Two</span>
+    <h2 id="sec10">Series connection</h2>
+    <ul class="pts"><li>One path for the current. The resistors are joined one after another.</li><li>Purpose: to get a large resistance from small ones. The total is larger than the largest resistor.</li></ul>
+    <div class="tbl-wrap"><table class="tbl"><tr><th>Quantity</th><th>In series</th></tr><tr><td>Current</td><td>The same in every resistor, and equal to the total current: I = I₁ = I₂ = I₃</td></tr><tr><td>Potential difference</td><td>Adds up: V = V₁ + V₂ + V₃. Each V is directly proportional to its R, so the biggest resistor has the biggest V</td></tr><tr><td>Equivalent resistance</td><td>R = R₁ + R₂ + R₃ + …</td></tr><tr><td>N equal resistors</td><td>R = N × R</td></tr></table></div>
+    <div class="ex">Example: three resistors in series with a 45 V source. R = 70 + 85 + 25 = 180 Ω. I = 45 ÷ 180 = 0.25 A. V across 70 Ω = 0.25 × 70 = 17.5 V. V across 85 Ω = 0.25 × 85 = 21.25 V.</div>
+  </section>
+  <section class="block" style="background:#e5f5ec;border-color:#bfe3d0">
+    <span class="block-tag" style="background:#1f8f55">Lesson Two</span>
+    <h2 id="sec11">Parallel connection</h2>
+    <ul class="pts"><li>The current has several paths. Each resistor is connected across the same two points.</li><li>Purpose: to get a small resistance and to let each device work on its own.</li></ul>
+    <div class="tbl-wrap"><table class="tbl"><tr><th>Quantity</th><th>In parallel</th></tr><tr><td>Potential difference</td><td>The same across every resistor, equal to the source: V = V₁ = V₂ = V₃</td></tr><tr><td>Current</td><td>Adds up: I = I₁ + I₂ + I₃. Each I is inversely proportional to its R, so the smallest resistor takes the biggest current</td></tr><tr><td>Equivalent resistance</td><td>1 ÷ R = 1 ÷ R₁ + 1 ÷ R₂ + 1 ÷ R₃ + …</td></tr><tr><td>Two resistors</td><td>R = (R₁ × R₂) ÷ (R₁ + R₂)</td></tr><tr><td>N equal resistors</td><td>R = R ÷ N</td></tr></table></div>
+    <div class="rule">The total parallel resistance is smaller than the smallest resistor.</div>
+    <ul class="pts"><li>Home appliances are connected in parallel, so each gets the full voltage and one can be off while the others work.</li><li>The wires at the source are thick because the total current is big.</li></ul>
+    <div class="ex">Example: 6 Ω and 3 Ω in parallel. R = 6 × 3 ÷ 9 = 2 Ω. With 12 V across them: I = 12 ÷ 6 = 2 A and 12 ÷ 3 = 4 A. Total 6 A.</div>
+  </section>
+  <section class="block" style="background:#fdeaf1;border-color:#f6cfdd">
+    <span class="block-tag" style="background:#c23a74">Complex circuits</span>
+    <h2 id="sec12">Complex circuits: how to simplify</h2>
+    <ol class="steps2"><li>Choose the two ends where the source connects.</li><li>Name the points. Points joined by a plain wire (no resistor) get the same name because they are at the same potential. Points with different potentials get different names.</li><li>Redraw the circuit with these names, then group resistors that are in series or in parallel, step by step.</li><li>Open branch: a resistor in a branch that is not closed carries no current, so ignore it.</li><li>Shorted resistor: a resistor with a plain wire across its ends (the same potential at both ends) carries no current, so cancel it.</li></ol>
+    <div class="ex">Example of the method: 4 Ω and 12 Ω in parallel: 4 × 12 ÷ 16 = 3 Ω. That 3 Ω in series with another 3 Ω gives 6 Ω. 9 Ω and 18 Ω in parallel: 9 × 18 ÷ 27 = 6 Ω. Always redraw first, then combine one group at a time.</div>
+  </section>
+  <section class="block" style="background:#fff1d6;border-color:#f0c97a">
+    <span class="block-tag" style="background:#d9791f">Switches</span>
+    <h2 id="sec13">Switches, voltmeters and variable resistors</h2>
+    <ul class="pts"><li>Opening or closing a switch can change the equivalent resistance.</li><li>A switch across a resistor (a wire parallel to it): when closed, the resistor is shorted and carries no current.</li><li>Resistors in series share the voltage in the ratio of their resistances: V₁ ÷ V₂ = R₁ ÷ R₂.</li><li>Increasing a variable resistor in series raises the total resistance, so the total current falls. The voltmeter across the variable resistor rises, and a voltmeter across the fixed resistor falls.</li><li>A voltmeter across the terminals of a source with negligible internal resistance always reads the emf, whatever the variable resistor is.</li></ul>
+  </section>
+  <section class="block" style="background:#f4eefc;border-color:#d8c8f2">
+    <span class="block-tag" style="background:#7a4bc4">Brightness</span>
+    <h2 id="sec14">Brightness of lamps</h2>
+    <ul class="pts"><li>A lamp's brightness depends on the power it consumes.</li><li>In series (same I): P = I² R, so the lamp with the bigger R is brighter.</li><li>In parallel (same V): P = V² ÷ R, so the lamp with the smaller R is brighter.</li><li>If the current through a lamp rises, it gets brighter. If it falls, it gets dimmer. If it becomes zero, the lamp goes off.</li><li>Closing a switch that lowers the total resistance raises the total current, so the lamps in series with the source get brighter.</li></ul>
+    <div class="tbl-wrap"><table class="tbl"><tr><th>Connection</th><th>Same quantity</th><th>Power</th><th>Brighter lamp</th></tr><tr><td>Series</td><td>I</td><td>P ∝ R</td><td>Larger R</td></tr><tr><td>Parallel</td><td>V</td><td>P ∝ 1 ÷ R</td><td>Smaller R</td></tr></table></div>
+    <div class="ex">Example: 2 Ω and 6 Ω in series. P₁ : P₂ = R₁ : R₂ = 1 : 3. In parallel: P₁ : P₂ = 6 : 2 = 3 : 1.</div>
+  </section>
+  <h2 class="sec-title" style="margin-top:30px">Lesson Three</h2>
+  <p class="sec-sub">Internal resistance and emf of cells.</p>
+  <section class="block" style="background:#fdeaea;border-color:#f3c9c6">
+    <span class="block-tag" style="background:#d2382f">Lesson Three</span>
+    <h2 id="sec15">Lesson Three: emf and internal resistance</h2>
+    <ul class="pts"><li>V_B = I (R + r), so I = V_B ÷ (R + r).</li><li>The current is directly proportional to the emf V_B, and inversely proportional to the total resistance R + r.</li><li>Increasing R lowers the current and raises the terminal voltage V = V_B − I r.</li><li>Two cells in series with the same poles joined (aiding): the emfs add and the internal resistances add. With opposite poles joined (opposing): the emfs subtract.</li></ul>
+    <div class="rule">Terminal voltage is less than the emf when a current flows. They are equal only when the current is zero.</div>
+  </section>
+  <section class="block" style="background:#e8f0fc;border-color:#c4d7f5">
+    <span class="block-tag" style="background:#2f6fd1">Wrap-up</span>
+    <h2 id="sec16">Quick reference</h2>
+    <div class="tbl-wrap"><table class="tbl"><tr><th></th><th>Series</th><th>Parallel</th></tr><tr><td>Purpose</td><td>Obtain a large resistance</td><td>Obtain a small resistance</td></tr><tr><td>Current</td><td>Same</td><td>Splits: I = I₁ + I₂</td></tr><tr><td>Potential difference</td><td>Splits: V = V₁ + V₂</td><td>Same</td></tr><tr><td>Equivalent resistance</td><td>R₁ + R₂ + …</td><td>1/R = 1/R₁ + 1/R₂ + …</td></tr><tr><td>Power in each (same source)</td><td>P ∝ R</td><td>P ∝ 1 ÷ R</td></tr><tr><td>Ammeter / voltmeter</td><td>Ammeter in series</td><td>Voltmeter in parallel</td></tr></table></div>
+  </section>
+</main>
+<footer><div class="wrap">Ahmed's Ai · study notes, so always check small details against your book.</div></footer>
+<script>
+(function(){document.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('.tri .v');if(!v)return;var t=v.closest('.tri'),k=v.getAttribute('data-k'),T=t.dataset.t,L=t.dataset.l,R=t.dataset.r,s;
+if(k==='T')s=T+' = '+L+' × '+R;else if(k==='L')s=L+' = '+T+' ÷ '+R;else s=R+' = '+T+' ÷ '+L;
+var all=t.querySelectorAll('.v');for(var i=0;i<all.length;i++)all[i].classList.remove('cov');v.classList.add('cov');t.querySelector('.tres').textContent=s;t.classList.add('on');});})();
+</script>
+<script src="i18n.js?v=20261202r4"></script>
+<script src="arnotes.js?v=20261202r4"></script>
+<script src="summary.js?v=20261202r4"></script><script src="theme.js?v=20261202r4"></script>
+</body>
+</html>

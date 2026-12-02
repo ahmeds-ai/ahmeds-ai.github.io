@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards Physics Ch 1: Current electricity | Ahmed's Ai</title>
+<meta name="description" content="Flashcards for English science terms in Thanaweya Amma chemistry and biology chapters. Tap to flip, shuffle, and hear the term.">
+<link rel="stylesheet" href="style.css?v=20261202r4">
+<script>try{var t=localStorage.getItem("theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script data-goatcounter="https://ahmedsai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo">A</span><span><b>Ahmed's Ai</b><small>Thanaweya study hub · منصة المذاكرة</small></span></a>
+  <nav class="nav"><a href="index.html">Home</a><a href="ask.html">Ask AI</a><a href="index.html#summaries">Subjects</a><a href="practice.html">Quizzes</a><a href="mistakes.html">Mistakes</a><a href="plan.html">Plan</a></nav>
+  <div class="tools"><button type="button" id="langbtn" class="tbtn">عربي</button><button type="button" id="themebtn" class="tbtn" aria-label="Toggle dark mode">☾</button></div>
+</div></header>
+
+<main class="wrap">
+  <a class="back" href="flashcards.html">← All flashcard decks</a>
+  <div class="page-head">
+    <h1>Flashcards: Physics Ch 1: Current electricity</h1>
+    <p>21 key terms. Term on the front, meaning on the back.</p>
+  </div>
+  <p class="note"><b>How it works.</b> Tap a card to flip it. Use Next and Back, or Shuffle. The speaker button plays the English term in a female voice. If the audio file is missing, it uses your device voice.</p>
+  <div class="fc-wrap">
+    <button type="button" id="fc" class="fc" aria-live="polite"><span id="fc-t" class="fc-t"></span><small id="fc-h">Tap to flip</small></button>
+    <p id="fc-n" class="sec-sub" style="text-align:center"></p>
+    <div class="fc-row">
+      <button type="button" class="chip" id="fc-b">Back</button>
+      <button type="button" class="chip" id="fc-s">Shuffle</button>
+      <button type="button" class="chip" id="fc-a">Speak</button>
+      <button type="button" class="chip send" id="fc-x">Next</button>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">Ahmed's Ai · study notes, so always check small details against your book.</div></footer>
+<script>
+var CARDS = [{"t": "Electric current", "d": "Flow of electric charges through a conductor. I = Q ÷ t."}, {"t": "Ampere", "d": "Unit of current. 1 A = 1 coulomb per second. Measured by an ammeter in series."}, {"t": "Conductor", "d": "Has many free electrons, so high conductivity. Example: metals such as copper."}, {"t": "Insulator", "d": "Very few free electrons, so low conductivity. Examples: sulfur, wood, rubber."}, {"t": "Semiconductor", "d": "Conductivity between a conductor and an insulator. Examples: silicon, germanium."}, {"t": "Conventional current", "d": "Flows from the positive pole to the negative pole outside the source. Opposite to the electron flow."}, {"t": "Potential difference", "d": "Work done to move 1 coulomb between two points. V = W ÷ Q. Measured by a voltmeter in parallel."}, {"t": "Volt", "d": "Unit of potential difference. 1 V = 1 joule per coulomb."}, {"t": "Electromotive force (emf)", "d": "Potential difference across the source terminals when no current is drawn from it."}, {"t": "Resistance", "d": "Opposition to the flow of current, from collisions of free electrons with atoms. R = V ÷ I."}, {"t": "Ohm's law", "d": "At constant temperature, I is directly proportional to V. V = I R."}, {"t": "Ohm", "d": "Unit of resistance. 1 Ω = 1 volt per ampere."}, {"t": "Rheostat", "d": "A variable resistor. Moving the slider changes the length of wire in the circuit."}, {"t": "Internal resistance", "d": "Resistance inside the source itself. V_B = I R + I r, and I = V_B ÷ (R + r)."}, {"t": "Electric power", "d": "Energy used in one second. P = W ÷ t = V I = I² R = V² ÷ R. Unit: watt."}, {"t": "Joule", "d": "Unit of energy. 1 J = 1 watt × 1 second."}, {"t": "Resistivity", "d": "Property of a material at a given temperature. ρ = R A ÷ ℓ. Unit: Ω·m."}, {"t": "Conductivity", "d": "Reciprocal of resistivity. σ = 1 ÷ ρ. Unit: Ω⁻¹·m⁻¹."}, {"t": "Series connection", "d": "One path. Same current, voltages add. R = R₁ + R₂ + …"}, {"t": "Parallel connection", "d": "Several paths. Same voltage, currents add. 1/R = 1/R₁ + 1/R₂ + …"}, {"t": "Short circuit (shorted resistor)", "d": "A resistor with a plain wire across its ends. Same potential at both ends, so no current passes through it."}];
+var order = CARDS.map(function (_, i) { return i; });
+var pos = 0, flipped = false;
+var fc = document.getElementById('fc'), ft = document.getElementById('fc-t'), fh = document.getElementById('fc-h'), fn = document.getElementById('fc-n');
+function show() {
+  var c = CARDS[order[pos]];
+  ft.textContent = flipped ? c.d : c.t;
+  fc.className = 'fc' + (flipped ? ' back' : '');
+  fh.textContent = flipped ? 'Tap to see the term' : 'Tap to flip';
+  fn.textContent = (pos + 1) + ' of ' + CARDS.length;
+}
+fc.addEventListener('click', function () { flipped = !flipped; show(); });
+document.getElementById('fc-x').addEventListener('click', function () { pos = (pos + 1) % CARDS.length; flipped = false; show(); });
+document.getElementById('fc-b').addEventListener('click', function () { pos = (pos + CARDS.length - 1) % CARDS.length; flipped = false; show(); });
+document.getElementById('fc-s').addEventListener('click', function () {
+  for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+  pos = 0; flipped = false; show();
+});
+var sp = document.getElementById('fc-a');
+function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+var voices = [];
+function loadVoices() { if ('speechSynthesis' in window) voices = window.speechSynthesis.getVoices() || []; }
+loadVoices();
+if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = loadVoices;
+function pickVoice() {
+  var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+  var pref = /(zira|samantha|aria|jenny|susan|hazel|karen|moira|tessa|serena|female|google us english|google uk english female)/i;
+  var f = en.filter(function (v) { return pref.test(v.name); });
+  return f[0] || en[0] || null;
+}
+function tts(text) {
+  if (!('speechSynthesis' in window)) return;
+  var u = new SpeechSynthesisUtterance(text);
+  var v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+  u.rate = 0.85; u.pitch = 1.05;
+  window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+}
+var player = null;
+sp.addEventListener('click', function () {
+  var term = CARDS[order[pos]].t;
+  if (player) { try { player.pause(); } catch (e) {} }
+  try {
+    player = new Audio('audio/' + slug(term) + '.mp3');
+    player.addEventListener('error', function () { tts(term); });
+    var p = player.play(); if (p && p.catch) p.catch(function () { tts(term); });
+  } catch (e) { tts(term); }
+});
+show();
+</script>
+<script src="i18n.js?v=20261202r4"></script>
+<script src="fc-ar.js?v=20261202r4"></script>
+<script src="theme.js?v=20261202r4"></script>
+</body>
+</html>

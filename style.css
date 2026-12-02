@@ -7,6 +7,7 @@
   --violet:#7a4bc4; --violet-soft:#f3eefc;
   --chem:#e6f5ee; --chem-line:#bfe3d0; --chem-ink:#166b45;
   --bio:#e8f0fc; --bio-line:#c4d7f5; --bio-ink:#1c4f9c;
+  --phy:#fff2e0; --phy-line:#f2cf9b; --phy-ink:#a8540f;
   --soon:#fff4e0; --soon-line:#f3d9a6; --soon-ink:#8a5a00;
   --pink:#fdeaf1; --pink-ink:#b02a5b;
   
@@ -505,3 +506,7 @@ body.sum .page-head::before{inset-inline-end:auto;right:14px}
 body.sum .page-head h1{padding-inline-end:0;padding-right:46px}
 body.sum .sumbar{direction:ltr}
 body.sum section.foldable:not(.collapsed) .oneline.auto{display:none}
+
+.card.phy{background:var(--phy);border-color:var(--phy-line);box-shadow:var(--shadow)}.card.phy .tag{color:var(--phy-ink)}
+.card.phy:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(30,20,50,.12)}
+[data-theme=dark] .card.phy{background:#33240f !important;border-color:#6a4a20 !important}
