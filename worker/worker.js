@@ -2,8 +2,8 @@ import { KB } from "./kb.js";
 const ALLOWED = ["https://ahmeds-ai.github.io"];
 const MAX_CHARS = 600;
 const MAX_TOKENS = 380;
-const PER_VISITOR_DAY = 20;
-const GLOBAL_DAY = 120;
+const PER_VISITOR_DAY = 12;
+const GLOBAL_DAY = 80;
 
 const ADDR = new Set(["يخوي","يخويا","يخوي","يصاحبي","صاحبي","يعم","يباشا","يمان","يغالي","يحبيبي","حبيبي","يعمنا","يسطا","يمعلم","يجدع","يرايق","يصديقي","صديقي","يباشمهندس","يهندسه","يسيدي","غالي","يبرنس","برنس","يكبير","كبير","ياعم","عم","يزعيم","زعيم","يحج","حج","ياباشا","باشا","يمعلم","معلم","ياغالي","يبطل","بطل","ياصاحبي","يصاحبي","يا"]);
 function norm(msg) {
@@ -235,10 +235,10 @@ export default {
     } catch (e) {}
 
     if (ipCount >= PER_VISITOR_DAY) {
-      return reply({ error: "limit", reply: "You have used today's questions. Come back tomorrow." }, 429, headers);
+      return reply({ error: "limit", reply: "You have used today's questions. Come back tomorrow after 2 AM Cairo time. / خلصت أسئلة النهارده، ارجع بكرة بعد 2 الفجر بتوقيت القاهرة." }, 429, headers);
     }
     if (gCount >= GLOBAL_DAY) {
-      return reply({ error: "busy", reply: "The helper has answered a lot today and is resting. Please try again tomorrow." }, 429, headers);
+      return reply({ error: "busy", reply: "The AI is resting for today. Back after 2 AM Cairo time. / الـ AI بياخد راحة النهارده، هيرجع بعد الساعة 2 الفجر بتوقيت القاهرة." }, 429, headers);
     }
 
     if (trM || pending) {
@@ -348,7 +348,11 @@ export default {
       }
       answer = String((res && (res.response || res.result)) || "").trim();
     } catch (e) {
-      return reply({ error: "ai_failed", reply: "The helper could not answer just now. Please try again in a minute." }, 502, headers);
+      var em = String(e && e.message || e);
+      if (em.indexOf("4006") >= 0 || em.indexOf("daily free allocation") >= 0) {
+        return reply({ error: "busy", reply: "The AI is resting for today. Back after 2 AM Cairo time. / الـ AI بياخد راحة النهارده، هيرجع بعد الساعة 2 الفجر بتوقيت القاهرة." }, 429, headers);
+      }
+      return reply({ error: "ai_failed", reply: "The helper could not answer just now. Please try again in a minute. / جرب تاني كمان دقيقة." }, 502, headers);
     }
     if (isAr(message)) {
       const cleaned = answer.replace(FOREIGN, "");
