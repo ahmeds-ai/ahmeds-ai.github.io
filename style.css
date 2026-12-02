@@ -95,3 +95,10 @@ ol.steps2 li::before{content:counter(t);flex:none;width:24px;height:24px;border-
 .bio-item{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:14px;padding:10px 12px;font-size:14px}
 .bio-item strong{display:block;font-size:14px}
 .bio-memory{margin-top:12px;border-radius:14px;padding:10px 12px;background:#fff;border:1px dashed rgba(0,0,0,.14);font-size:13.5px}
+@media(max-width:600px){
+  .brand small{display:none}
+  .brand b{font-size:16px}
+  .nav a{padding:8px 10px;font-size:12.5px}
+  .hero{padding:22px 18px}
+  .hero h1{font-size:21px}
+}
