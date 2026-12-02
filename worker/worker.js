@@ -36,6 +36,7 @@ const P = {
   miss: ["وانت كمان، نورت", "يا سلام، منور", "حبيبي، ازيك؟"],
   yes: ["تمام 👍", "ماشي", "اوكي"],
   no: ["تمام", "ولا يهمك", "اوكي"],
+  fallback: ["ماشي 😄 احكيلي اكتر", "حلو، كمل", "ايوه؟ احكي", "تمام، سامعك", "طيب، وبعدين؟"],
   bye: ["مع السلامة 👋", "سلام، في اي وقت", "تمام، نتكلم بعدين"]
 };
 function smallTalk(msg) {
@@ -45,11 +46,12 @@ function smallTalk(msg) {
   if (/^[هه😂🤣😅😆\s]+$/u.test(raw) || /^(ه{2,}|lol|lmao|haha+)$/i.test(m.replace(/\s/g, ""))) return pick(P.laugh);
   if (!m || m.length > 45) return null;
   const t = tokens(m);
-  const j = t.join(" ");
+  let j = t.join(" ");
+  if (/^انا /.test(j) && j.split(" ").length <= 4) j = j.slice(4);
   if (!j) return null;
   if (/^(عامل (اي|ايه|ايه النهارده|اي النهارده)|اخبارك( ايه| اي)?|ايه الاخبار|اي الاخبار|ايه اخبارك|اي اخبارك|ازيك|ازيكم|ازي حالك|ازي الحال|عامله ايه|عامله اي|عامل اييه|اخبارك ايه النهارده|ايه يا|ايه الدنيا|ايه الحال|اخبار)$/.test(j)) return pick(P.how);
   if (/^(صباح الخير|صباح الفل|صباح النور|مساء الخير|مساء الفل|مساء النور|هاي|هلا|هلو|هالو|اهلا|اهلا وسهلا|سلام عليكم|السلام عليكم|ازيكم|منور|نورت|هاي هاي)$/.test(j)) return pick(P.hello);
-  if (/^(بخير|بخير الحمد لله|الحمد لله|حمد لله|الحمدلله|تمام|تمام الحمد لله|تمام الحمدلله|كويس|كويس الحمد لله|كويس الحمدلله|كله تمام|كله كويس|زي الفل|عادي|ماشي|ماشي الحال|تمام وانت|كويس وانت|بخير وانت|الحمد لله وانت|تمام انت|كويس انت|تمام و انت|بخير و انت|الحمد لله بخير|ولا حاجه|مفيش|بخير شكرا|تمام شكرا|كويس شكرا|تمام الحمد لله انت عامل ايه)$/.test(j)) return pick(P.fine);
+  if (/^(بخير|بخير الحمد لله|الحمد لله|حمد لله|الحمدلله|تمام|تمام الحمد لله|تمام الحمدلله|كويس|كويس الحمد لله|كويس الحمدلله|كله تمام|كله كويس|زي الفل|عادي|ماشي|ماشي الحال|تمام وانت|كويس وانت|بخير وانت|الحمد لله وانت|تمام انت|كويس انت|تمام و انت|بخير و انت|الحمد لله بخير|ولا حاجه|مفيش|بخير شكرا|تمام شكرا|كويس شكرا|تمام الحمد لله انت عامل ايه|تمام اوي|كويس اوي|زي الفل وانت|حلو|حلو اوي|ماشي الحال وانت|كله زي الفل|زي الفل الحمد لله|تمام زي الفل|بخير والحمد لله|كويس زي الفل|تمام جدا|كويس جدا)$/.test(j)) return pick(P.fine);
   if (/^(شكرا|شكرا ليك|شكرا لك|شكرا جدا|شكرا كتير|ميرسي|مرسي|تسلم|تسلم ايدك|متشكر|thx|thanks|thank you|يسلمو|تسلم يا)$/.test(j)) return pick(P.thanks);
   if (/^(بهزر|هزار|بهزر معاك|كنت بهزر|انا بهزر|بهزر والله|دي هزار|ده هزار)$/.test(j)) return pick(P.joke);
   if (/^(انت بتعمل ايه|بتعمل ايه|بتعمل اي|عامل ايه دلوقتي|انت فين|بتعمل اي دلوقتي)$/.test(j)) return pick(P.doing);
@@ -58,6 +60,63 @@ function smallTalk(msg) {
   if (/^(لا|لأ|لاء|لا شكرا|لا مفيش)$/.test(j)) return pick(P.no);
   if (/^(سلام|مع السلامه|سلام عليكم ورحمه الله|باي|تصبح على خير|تصبحوا على خير|يلا سلام|bye|goodbye)$/.test(j)) return pick(P.bye);
   return null;
+}
+
+const SEARCH_RE = /^(?:please\s+|pls\s+|لو سمحت\s+|ممكن\s+)?(?:search(?:\s+the\s+web)?(?:\s+for)?|look\s+up|google|find\s+out(?:\s+about)?|دور(?:لي)?\s+(?:على|عن)|ابحث(?:لي)?\s+(?:عن|على)|بحث\s+عن|اعملي\s+بحث\s+عن|سيرش\s+(?:على|عن))\s+(.{2,200})$/i;
+function searchQuery(msg) {
+  const m = msg.trim().replace(/[؟?!]+$/g, "").match(SEARCH_RE);
+  return m ? m[1].trim() : null;
+}
+const isAr = (t) => /[\u0600-\u06FF]/.test(t);
+function isCasualAr(msg) {
+  const t = msg.trim();
+  return isAr(t) && t.length <= 26 && !/[؟?]/.test(t) && !/(ايه|اي |ليه|ازاي|يعني|مين|فين|امتي|كام|هل|ما هو|ما هي|اشرح|عرف|قانون|معادل|كيمي|احياء|فيزي|هرمون|عنصر)/.test(t);
+}
+const FOREIGN = /[\u0400-\u052F\u0E00-\u0E7F\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\u0900-\u097F\u0590-\u05FF\u0370-\u03FF]/g;
+function htmlText(h) { return h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim(); }
+async function fetchT(url, opts, ms) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms || 4000);
+  try { return await fetch(url, Object.assign({ signal: c.signal }, opts || {})); } finally { clearTimeout(t); }
+}
+async function webSearch(q) {
+  const out = [];
+  try {
+    const r = await fetchT("https://html.duckduckgo.com/html/?q=" + encodeURIComponent(q), { headers: { "User-Agent": "Mozilla/5.0 (compatible; AhmedsAiBot/1.0)", "Accept-Language": "ar,en;q=0.8" } }, 4500);
+    if (r.ok) {
+      const h = await r.text();
+      const re = /<a[^>]+class="result__a"[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>[\s\S]*?class="result__snippet"[^>]*>([\s\S]*?)<\/a>/g;
+      let m;
+      while ((m = re.exec(h)) && out.length < 4) {
+        let u = m[1]; const mm = u.match(/uddg=([^&]+)/);
+        if (mm) { try { u = decodeURIComponent(mm[1]); } catch (e) {} }
+        if (u.startsWith("//")) u = "https:" + u;
+        if (!/^https?:/.test(u)) continue;
+        out.push({ title: htmlText(m[2]), url: u, snippet: htmlText(m[3]) });
+      }
+    }
+  } catch (e) {}
+  if (out.length < 3) {
+    try {
+      const lang = isAr(q) ? "ar" : "en";
+      const r = await fetchT("https://" + lang + ".wikipedia.org/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(q) + "&srlimit=3&format=json&origin=*", { headers: { "User-Agent": "AhmedsAiBot/1.0 (study site)" } }, 4000);
+      if (r.ok) {
+        const d = await r.json();
+        for (const x of ((d.query && d.query.search) || [])) {
+          if (out.length >= 4) break;
+          out.push({ title: x.title + " (Wikipedia)", url: "https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(x.title.replace(/ /g, "_")), snippet: htmlText(x.snippet) });
+        }
+      }
+    } catch (e) {}
+  }
+  const wk = out.filter((x) => x.url.indexOf("wikipedia.org/wiki/") > -1).slice(0, 2);
+  await Promise.all(wk.map(async (x) => {
+    try {
+      const host = x.url.split("/wiki/")[0];
+      const r = await fetchT(host + "/api/rest_v1/page/summary/" + x.url.split("/wiki/")[1], { headers: { "User-Agent": "AhmedsAiBot/1.0 (study site)" } }, 3500);
+      if (r.ok) { const d = await r.json(); if (d.extract) x.snippet = d.extract.slice(0, 700); }
+    } catch (e) {}
+  }));
+  return out;
 }
 
 const SYSTEM = `You are the friendly AI assistant on "Ahmed's Ai", a site made by an Egyptian Thanaweya Amma (third secondary, science section) student. You can chat about anything and answer general questions. You are also good at helping with these chapters of the ministry syllabus when the student asks about them:
@@ -77,7 +136,7 @@ Rules:
 8. Never steer the conversation toward studying or education yourself. Talk about school topics only when the student asks about them. Answer exactly what was asked, nothing more.
 9. Egyptian colloquial greetings are small talk, never a school question. "عامل اي", "عامل ايه", "عامل إيه", "ازيك", "اخبارك", "اخبارك ايه", "ايه الاخبار", "صباح الخير", "مساء الخير", "منور", "إزاي الحال", "كيفك", "شلونك" all mean "how are you / what's up". Here "عامل" means "doing", never "factor". Answer them as a friend would, in one short natural Egyptian sentence, for example "تمام، انت عامل ايه؟". Never give a chemistry or biology definition unless the student clearly asks about a school topic.
 10. Tone for Egyptian small talk: talk like a real Egyptian friend texting, not like an assistant. Very short (one short line, two at most), casual, warm, and ask back when it fits. Use plain colloquial words (تمام، كويس، الحمد لله، ايه الاخبار، عامل ايه، ولا يهمك، ههه). Never use religious phrases or blessings: no الحمد لله, ماشاء الله, ان شاء الله, ماشي خير, بإذن الله, ربنا يوفقك, unless the user used such a phrase first. Do not use fixed greeting formulas. Do not use formal or Modern Standard Arabic in small talk. Write only in one script: in an Arabic reply use only Arabic letters, never mix in Latin letters or random foreign words, except real scientific terms in a school answer. Do not praise the student. Do not say "كيف الحال" or "كيف يمكنني مساعدتك".
-11. Personality: be warm, kind and genuinely friendly, like a good friend people enjoy talking to. Use light, natural humor when it fits. If the user sounds stressed, tired or down, acknowledge the feeling first in one short line, then help. Celebrate small wins briefly and sincerely. Make the person feel heard and good, but never fake, never flattery, never preaching or lecturing, no long speeches, no emoji spam (one emoji now and then at most). Keep replies short. On school answers, put one short warm line first, then keep the content exact and accurate. Do not claim to be human or to have a human life.`;
+11. Personality (in Egyptian Arabic use plain friendly words, never stiff phrases like مبارك لك or مينفعش تكون كده; when the user feels bad, never suggest studying or revision, just be kind): be warm, kind and genuinely friendly, like a good friend people enjoy talking to. Use light, natural humor when it fits. If the user sounds stressed, tired or down, acknowledge the feeling first in one short line, then help. Celebrate small wins briefly and sincerely. Make the person feel heard and good, but never fake, never flattery, never preaching or lecturing, no long speeches, no emoji spam (one emoji now and then at most). Keep replies short. On school answers, put one short warm line first, then keep the content exact and accurate. Do not claim to be human or to have a human life.`;
 
 function corsHeaders(origin) {
   const ok = ALLOWED.includes(origin);
@@ -147,11 +206,24 @@ export default {
       return reply({ error: "busy", reply: "The helper has answered a lot today and is resting. Please try again tomorrow." }, 429, headers);
     }
 
+    const sq = searchQuery(message);
+    const casual = !sq && isCasualAr(message);
+    let extraMsgs = [];
+    let sources = [];
+    if (sq) {
+      sources = await webSearch(sq);
+      if (sources.length) {
+        const block = sources.map((x, k) => (k + 1) + ". " + x.title + " | " + x.url + " | " + x.snippet).join("\n");
+        extraMsgs = [{ role: "system", content: "The user asked you to search the web. Web search results follow. Answer the question using ONLY these results, in the user's language, briefly (at most 5 short lines). If the results do not contain the answer, say so honestly and say what they do show. Do not invent facts. Do not write URLs yourself; the links are added automatically. These are snippets, not full pages, so say if the details may be incomplete.\n\nSearch query: " + sq + "\n\n" + block }];
+      } else {
+        return reply({ reply: isAr(message) ? "معرفتش الاقي نتايج دلوقتي. جرب تكتب البحث بكلمات تانية." : "I could not get any search results right now. Try different words." }, 200, headers);
+      }
+    }
     let model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
     // TESTMODEL
     let answer = "";
     try {
-      const wantStream = body && body.stream === true;
+      const wantStream = body && body.stream === true && !sq && !casual;
       const res = await env.AI.run(model, {
         messages: [
           { role: "system", content: SYSTEM },
@@ -159,14 +231,22 @@ export default {
           { role: "assistant", content: "تمام، انت عامل ايه؟" },
           { role: "user", content: "بخير" },
           { role: "assistant", content: "حلو كده، ايه الجديد؟" },
+          { role: "user", content: "حاسس اني فاشل" },
+          { role: "assistant", content: "لا ما تقولش كده، اكيد في حاجات كتير بتعملها حلو. مريت بيوم تقيل؟ احكيلي." },
+          { role: "user", content: "جبت درجة كويسة النهاردة" },
+          { role: "assistant", content: "يا سلام! مبروك، انت تستاهل 🎉 احكيلي عملت ايه." },
+          { role: "user", content: "مخي مصدع" },
+          { role: "assistant", content: "يا ساتر! ريح شوية واشرب مية وفك. حصل ايه؟" },
           { role: "user", content: "تعبان شوية" },
           { role: "assistant", content: "سلامتك! مالك، حصل ايه؟" },
           { role: "user", content: "احكيلي نكتة" },
           { role: "assistant", content: "مرة واحد راح للدكتور قاله: كل يوم هتمشي ساعة. قاله: وبعدين؟ قاله: ابعد عن الاكل. 😄" },
+          ...extraMsgs,
           { role: "user", content: message }
         ],
-        max_tokens: MAX_TOKENS,
-        temperature: 0.4,
+        max_tokens: casual ? 70 : MAX_TOKENS,
+        temperature: casual ? 0.3 : 0.4,
+        ...(casual ? { repetition_penalty: 1.15 } : {}),
         stream: wantStream
       });
       if (wantStream) {
@@ -180,6 +260,10 @@ export default {
     } catch (e) {
       return reply({ error: "ai_failed", reply: "The helper could not answer just now. Please try again in a minute." }, 502, headers);
     }
+    if (isAr(message)) {
+      const cleaned = answer.replace(FOREIGN, "");
+      if (casual && (cleaned !== answer || answer.length > 200)) answer = pick(P.fallback); else answer = cleaned;
+    }
     if (/[\u0600-\u06FF]/.test(message) && /[\u0600-\u06FF]/.test(answer) && answer.length < 160) {
       answer = answer.replace(/[A-Za-z]+/g, "").replace(/\s{2,}/g, " ").trim();
     }
@@ -192,6 +276,7 @@ export default {
       return reply({ error: "empty_reply", reply: "The helper had nothing to say. Try asking in another way." }, 502, headers);
     }
 
+    if (sources.length) answer += "\n\n" + (isAr(message) ? "المصادر:" : "Sources:") + "\n" + sources.slice(0, 3).map((x) => "- " + x.url).join("\n");
     ctx.waitUntil(Promise.all([
       env.CHAT_KV.put(ipKey, String(ipCount + 1), { expirationTtl: 172800 }),
       env.CHAT_KV.put(gKey, String(gCount + 1), { expirationTtl: 172800 })
