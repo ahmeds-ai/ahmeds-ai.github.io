@@ -8,7 +8,17 @@
 <link rel="stylesheet" href="style.css?v=20261202r6">
 <script>try{var t=localStorage.getItem("theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script data-goatcounter="https://ahmedsai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</head>
+<style>.art{width:100%;height:100%;display:block}
+.hero{position:relative;overflow:hidden;padding-left:118px}
+.hero .mas{position:absolute;left:12px;bottom:10px;width:92px;height:92px;transform:rotate(-6deg)}
+.hero:after{content:"";position:absolute;right:-34px;bottom:-40px;width:110px;height:110px;border-radius:50%;background:#ffd23f44;z-index:0;pointer-events:none}.hero>*{position:relative;z-index:1}.hero>.mas{position:absolute}
+.card.subj:not(.soonc) .ico{display:block;width:86px;height:86px;margin:0 auto 4px;font-size:0;transition:transform .2s}
+.card.subj:not(.soonc):hover .ico{transform:translateY(-3px) rotate(-3deg)}
+.card.chem{background:linear-gradient(160deg,#dcf7ec,#eefaf5)}.card.bio{background:linear-gradient(160deg,#dff4e0,#f1faea)}.card.phy{background:linear-gradient(160deg,#ffecc9,#fff6e6)}
+.card.subj:not(.soonc){box-shadow:0 6px 0 rgba(0,0,0,.06)}
+.sec-title{margin-top:30px}
+[data-theme=dark] .card.subj:not(.soonc) .ico,[data-theme=dark] .hero .mas{background:#ffffffe6;border-radius:50%;padding:8px}[data-theme=dark] .card.chem{background:#13302a}[data-theme=dark] .card.bio{background:#16301b}[data-theme=dark] .card.phy{background:#35291a}
+@media(max-width:480px){.hero{padding-left:104px}.hero .mas{width:80px;height:80px}}</style></head>
 <body>
 <header class="site">
   <div class="wrap">
@@ -22,7 +32,12 @@
 </header>
 
 <main class="wrap">
-  <section class="hero">
+  <section class="hero"><span class="mas"><svg viewBox="0 0 100 100" class="art"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M18 52C18 30 32 20 50 20s32 10 32 32c0 22-14 34-32 34S18 74 18 52z" fill="#8fb4ff"/>
+<path d="M12 42l38-24 38 24-38 12z" fill="#2a1f3d"/><path d="M82 44v18" /><circle cx="82" cy="66" r="3.5" fill="#ffd23f"/>
+<ellipse cx="50" cy="70" rx="16" ry="11" fill="#fff"/><path d="M14 66q-8-10-2-18" fill="none"/><path d="M86 70q10-4 8-16" fill="none"/></g>
+<circle cx="39" cy="58" r="8" fill="#fff" stroke="#2a1f3d" stroke-width="2.5"/><circle cx="61" cy="58" r="8" fill="#fff" stroke="#2a1f3d" stroke-width="2.5"/><circle cx="40" cy="59" r="3.5" fill="#2a1f3d"/><circle cx="62" cy="59" r="3.5" fill="#2a1f3d"/>
+<path d="M45 72l5 5 5-5z" fill="#ffb84d" stroke="#2a1f3d" stroke-width="2"/></svg></span>
     <h1>مرحبا بيك في منصتك للمذاكرة</h1>
     <p>الملخصات والاختبارات في مكان واحد، وشات بيرد على أسئلتك.</p>
     <div class="hero-actions">
@@ -34,9 +49,17 @@
   <h2 id="summaries" class="sec-title">Subjects <span>· المواد</span></h2>
   <p class="sec-sub">Pick a subject. Each one has its own summaries, quizzes, flashcards and common mistakes.</p>
   <div class="grid subjects">
-    <a class="card chem subj" href="subject-chemistry.html"><span class="ico">⚗️</span><h3>Chemistry · كيمياء</h3><p>2 chapters: summaries, quizzes, flashcards, mistakes</p><span class="open">Open →</span></a>
-    <a class="card bio subj" href="subject-biology.html"><span class="ico">🧬</span><h3>Biology · أحياء</h3><p>2 chapters: summaries, quizzes, flashcards, mistakes</p><span class="open">Open →</span></a>
-    <a class="card phy subj" href="subject-physics.html"><span class="ico">⚛️</span><h3>Physics · فيزياء</h3><p>2 chapters: summaries, quizzes, flashcards, formula triangles</p><span class="open">Open →</span></a>
+    <a class="card chem subj" href="subject-chemistry.html"><span class="ico"><svg viewBox="0 0 100 110" class="art"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M38 8h24v30l27 46q6 14-8 14H19q-14 0-8-14l27-46z" fill="#fff"/>
+<path d="M27 66h46l16 20q6 12-8 12H19q-14 0-8-12z" fill="#34d399"/><path d="M34 8h32" /></g>
+<circle cx="40" cy="58" r="5" fill="#fff" stroke="#2a1f3d" stroke-width="2.5"/><circle cx="56" cy="46" r="3.5" fill="#fff" stroke="#2a1f3d" stroke-width="2.5"/><circle cx="62" cy="26" r="4" fill="#fff" stroke="#2a1f3d" stroke-width="2.5"/><circle cx="46" cy="18" r="2.5" fill="#fff" stroke="#2a1f3d" stroke-width="2"/><g transform="translate(50 82) scale(1.1)"><circle cx="-7" r="3.2" fill="#2a1f3d"/><circle cx="7" r="3.2" fill="#2a1f3d"/><circle cx="-6" cy="-1" r="1" fill="#fff"/><circle cx="8" cy="-1" r="1" fill="#fff"/><path d="M-5 7q5 5 10 0" stroke="#2a1f3d" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-13" cy="5" r="3" fill="#ff8fab" opacity=".7"/><circle cx="13" cy="5" r="3" fill="#ff8fab" opacity=".7"/></g></svg></span><h3>Chemistry · كيمياء</h3><p>2 chapters: summaries, quizzes, flashcards, mistakes</p><span class="open">Open →</span></a>
+    <a class="card bio subj" href="subject-biology.html"><span class="ico"><svg viewBox="0 0 100 110" class="art"><g stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M50 70V36" fill="none"/><path d="M50 56C30 56 20 44 18 30c18 0 30 8 32 26z" fill="#6ee7a0"/><path d="M50 46C68 46 80 36 82 22c-18 0-30 8-32 24z" fill="#34d399"/>
+<circle cx="50" cy="28" r="10" fill="#ffd23f"/><g fill="#ff8fab"><circle cx="50" cy="12" r="6"/><circle cx="66" cy="26" r="6"/><circle cx="34" cy="26" r="6"/><circle cx="50" cy="44" r="6" opacity="0"/></g><circle cx="50" cy="28" r="9" fill="#ffd23f"/>
+<path d="M26 70h48l-6 32H32z" fill="#e8955a"/><path d="M23 70h54" /></g><g transform="translate(50 86) scale(0.9)"><circle cx="-7" r="3.2" fill="#2a1f3d"/><circle cx="7" r="3.2" fill="#2a1f3d"/><circle cx="-6" cy="-1" r="1" fill="#fff"/><circle cx="8" cy="-1" r="1" fill="#fff"/><path d="M-5 7q5 5 10 0" stroke="#2a1f3d" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-13" cy="5" r="3" fill="#ff8fab" opacity=".7"/><circle cx="13" cy="5" r="3" fill="#ff8fab" opacity=".7"/></g></svg></span><h3>Biology · أحياء</h3><p>2 chapters: summaries, quizzes, flashcards, mistakes</p><span class="open">Open →</span></a>
+    <a class="card phy subj" href="subject-physics.html"><span class="ico"><svg viewBox="0 0 100 100" class="art"><g fill="none" stroke="#2a1f3d" stroke-width="3" stroke-linecap="round"><ellipse cx="50" cy="50" rx="44" ry="16"/><ellipse cx="50" cy="50" rx="44" ry="16" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="16" transform="rotate(120 50 50)"/></g>
+<circle cx="50" cy="50" r="15" fill="#ffd23f" stroke="#2a1f3d" stroke-width="3"/><g transform="translate(50 49) scale(0.8)"><circle cx="-7" r="3.2" fill="#2a1f3d"/><circle cx="7" r="3.2" fill="#2a1f3d"/><circle cx="-6" cy="-1" r="1" fill="#fff"/><circle cx="8" cy="-1" r="1" fill="#fff"/><path d="M-5 7q5 5 10 0" stroke="#2a1f3d" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-13" cy="5" r="3" fill="#ff8fab" opacity=".7"/><circle cx="13" cy="5" r="3" fill="#ff8fab" opacity=".7"/></g>
+<circle cx="94" cy="50" r="5" fill="#ff6b9d" stroke="#2a1f3d" stroke-width="2.5"/><circle cx="28" cy="12" r="5" fill="#6ea8ff" stroke="#2a1f3d" stroke-width="2.5"/><circle cx="28" cy="88" r="5" fill="#34d399" stroke="#2a1f3d" stroke-width="2.5"/></svg></span><h3>Physics · فيزياء</h3><p>2 chapters: summaries, quizzes, flashcards, formula triangles</p><span class="open">Open →</span></a>
     <div class="card subj soonc"><span class="ico">📖</span><h3>Arabic · عربي</h3><p>Coming soon. Needs the book.</p></div>
     <div class="card subj soonc"><span class="ico">🔤</span><h3>English · انجليزي</h3><p>Coming soon. Needs the book.</p></div>
     <div class="card subj soonc"><span class="ico">🌍</span><h3>Geology · جيولوجيا</h3><p>Coming soon. Needs the book.</p></div>
