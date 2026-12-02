@@ -1,3 +1,4 @@
+import { KB } from "./kb.js";
 const ALLOWED = ["https://ahmeds-ai.github.io"];
 const MAX_CHARS = 600;
 const MAX_TOKENS = 380;
@@ -123,6 +124,23 @@ async function webSearch(q) {
   return out;
 }
 
+
+const AR2EN = {"انتقالية":"transition","الانتقالية":"transition","تأكسد":"oxidation","اكسدة":"oxidation","أكسدة":"oxidation","مساعد":"catalyst","محفز":"catalyst","معقد":"complex","معقدات":"complex","سبائك":"alloy","سبيكة":"alloy","معايرة":"titration","كاشف":"indicator","كواشف":"indicator","راسب":"precipitate","ايونات":"ions","أيونات":"ions","حمض":"acid","حامض":"acid","قاعدة":"base","هرمون":"hormone","هرمونات":"hormone","غدة":"gland","غدد":"gland","عظام":"bone","عظمة":"bone","عضلات":"muscle","عضلة":"muscle","نمو":"growth","ثيروكسين":"thyroxine","انسولين":"insulin","إنسولين":"insulin","نخامية":"pituitary","كالسيتونين":"calcitonin","غضروف":"cartilage","مفصل":"joint","مفاصل":"joint","رباط":"ligament","وتر":"tendon","حديد":"iron","نحاس":"copper","زنك":"zinc","منجنيز":"manganese","كروم":"chromium","لون":"colour","الوان":"colour","مغناطيسية":"magnetism","تحليل":"analysis","كيفي":"qualitative","كمي":"volumetric","جذور":"radicals","جذر":"radical","غاز":"gas","هيكل":"skeleton","هيكلي":"skeleton","جسم":"body","الجسم":"body","كالسيوم":"calcium","غدة":"gland","درقية":"thyroid","جارات":"parathyroid","كظرية":"adrenal","بنكرياس":"pancreas","تكوين":"configuration","تفاعل":"reaction","مركبات":"compounds","مركب":"compound"};
+function kbFind(msg) {
+  const words = new Set((msg.toLowerCase().match(/[a-z][a-z0-9+\-]{2,}/g) || []));
+  (msg.match(/[\u0600-\u06FF]+/g) || []).forEach((w) => { const k = w.replace(/^(ال|و)/, ""); if (AR2EN[w]) words.add(AR2EN[w]); else if (AR2EN[k]) words.add(AR2EN[k]); });
+  if (!words.size) return [];
+  const stem = (w) => w.replace(/(ing|ed|es|s)$/, "");
+  const ws = [...words].map(stem).filter((w) => w.length > 2 && !["what","the","and","for","are","how","why","does","explain","tell","about","give","with","from","that","this","which"].includes(w));
+  const scored = KB.map((k) => {
+    const T = k.t.toLowerCase(), X = k.x.toLowerCase();
+    let sc = 0;
+    ws.forEach((w) => { if (T.includes(w)) sc += 3; if (X.includes(w)) sc += 1; });
+    return { k, sc };
+  }).filter((o) => o.sc >= 3).sort((a, b) => b.sc - a.sc).slice(0, 3);
+  return scored.map((o) => o.k);
+}
+
 const SYSTEM = `You are the friendly AI assistant on "Ahmed's Ai", a site made by an Egyptian Thanaweya Amma (third secondary, science section) student. You can chat about anything and answer general questions. You are also good at helping with these chapters of the ministry syllabus when the student asks about them:
 - Chemistry chapter 1: transition elements.
 - Chemistry chapter 2: chemical analysis, qualitative and volumetric.
@@ -140,6 +158,7 @@ Rules:
 8. Never steer the conversation toward studying or education yourself. Talk about school topics only when the student asks about them. Answer exactly what was asked, nothing more.
 9. Egyptian colloquial greetings are small talk, never a school question. "عامل اي", "عامل ايه", "عامل إيه", "ازيك", "اخبارك", "اخبارك ايه", "ايه الاخبار", "صباح الخير", "مساء الخير", "منور", "إزاي الحال", "كيفك", "شلونك" all mean "how are you / what's up". Here "عامل" means "doing", never "factor". Answer them as a friend would, in one short natural Egyptian sentence, for example "تمام، انت عامل ايه؟". Never give a chemistry or biology definition unless the student clearly asks about a school topic.
 10. Tone for Egyptian small talk: talk like a real Egyptian friend texting, not like an assistant. Very short (one short line, two at most), casual, warm, and ask back when it fits. Use plain colloquial words (تمام، كويس، الحمد لله، ايه الاخبار، عامل ايه، ولا يهمك، ههه). Never use religious phrases or blessings: no الحمد لله, ماشاء الله, ان شاء الله, ماشي خير, بإذن الله, ربنا يوفقك, unless the user used such a phrase first. Do not use fixed greeting formulas. Do not use formal or Modern Standard Arabic in small talk. Write only in one script: in an Arabic reply use only Arabic letters, never mix in Latin letters or random foreign words, except real scientific terms in a school answer. Do not praise the student. Never answer with a single word such as ماشي or تمام or اوكي. Always answer a greeting (including ones with endearments like يغالي, يا باشا, يا معلم, يا صاحبي, يا برنس, يا كبير) warmly in one short sentence and ask back. "اي يغالي" and "ايه يا عم" mean "what's up, pal". Do not say "كيف الحال" or "كيف يمكنني مساعدتك".
+12. Accuracy first. Keep answers SHORT (at most 5 short points, no long paragraphs). Only state facts you are sure about. If a detail is uncertain or outside what you know, say plainly "مش متأكد" (or "I am not sure") instead of guessing or inventing numbers, names, formulas or examples. When NOTES from the site are provided, answer ONLY from those notes and do not add facts that are not in them. Use simple, correct Egyptian Arabic for Arabic users (short plain sentences, no stiff or Modern Standard Arabic unless asked). Keep science terms, element names, formulas and symbols in English exactly as in the book.
 11. Personality (in Egyptian Arabic use plain friendly words, never stiff phrases like مبارك لك or مينفعش تكون كده; when the user feels bad, never suggest studying or revision, just be kind): be warm, kind and genuinely friendly, like a good friend people enjoy talking to. Use light, natural humor when it fits. If the user sounds stressed, tired or down, acknowledge the feeling first in one short line, then help. Celebrate small wins briefly and sincerely. Make the person feel heard and good, but never fake, never flattery, never preaching or lecturing, no long speeches, no emoji spam (one emoji now and then at most). Keep replies short. On school answers, put one short warm line first, then keep the content exact and accurate. Do not claim to be human or to have a human life.`;
 
 function corsHeaders(origin) {
@@ -251,6 +270,12 @@ export default {
         return reply({ reply: isAr(message) ? "معرفتش الاقي نتايج دلوقتي. جرب تكتب البحث بكلمات تانية." : "I could not get any search results right now. Try different words." }, 200, headers);
       }
     }
+    if (!sq && !casual) {
+      const hits = kbFind(message);
+      if (hits.length) {
+        extraMsgs = extraMsgs.concat([{ role: "system", content: "NOTES from the site's reviewed summaries (use only these for the facts; if they do not answer the question, say you are not sure and to check the book). Reply in the SAME language as the user's question (English question = English answer). Write formulas and ions in Latin letters such as Cr2O7 2-, never spelled out in Arabic words. Copy Arabic names correctly (الرباط، الوتر). Keep it short:\n" + hits.map((h) => "[" + h.ch + " | " + h.t + "]\n" + h.x).join("\n\n") }]);
+      }
+    }
     let model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
     // TESTMODEL
     let answer = "";
@@ -279,7 +304,7 @@ export default {
           { role: "user", content: message }
         ],
         max_tokens: casual ? 70 : MAX_TOKENS,
-        temperature: casual ? 0.3 : 0.4,
+        temperature: casual ? 0.3 : 0.15, top_p: 0.8,
         ...(casual ? { repetition_penalty: 1.15 } : {}),
         stream: wantStream
       });
