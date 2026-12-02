@@ -200,3 +200,4 @@ html[dir=rtl] .back{flex-direction:row-reverse;justify-content:flex-end}
 .site .nav{flex:1;min-width:0;justify-content:flex-end;overflow-x:auto}
 .site .tools{flex:none}
 @media(max-width:700px){.site .wrap{flex-wrap:wrap}}
+.site .nav{flex-wrap:nowrap;white-space:nowrap}
