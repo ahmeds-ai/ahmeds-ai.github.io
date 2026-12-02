@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards: English science terms | Ahmed's Ai</title>
+<meta name="description" content="Flashcards for English science terms in Thanaweya Amma chemistry and biology chapters. Tap to flip, shuffle, and hear the term.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo">A</span><span><b>Ahmed's Ai</b><small>Thanaweya study hub · منصة المذاكرة</small></span></a>
+  <nav class="nav"><a href="index.html">Home</a><a href="chemistry-ch1.html">Chem Ch 1</a><a href="chemistry.html">Chem Ch 2</a><a href="biology-ch1.html">Bio Ch 1</a><a href="biology.html">Bio Ch 2</a><a href="practice.html">Practice</a><a href="mistakes.html">Mistakes</a><a href="flashcards.html">Cards</a><a href="plan.html">Plan</a></nav>
+</div></header>
+
+<main class="wrap">
+  <a class="back" href="index.html">← Home</a>
+  <div class="page-head">
+    <h1>Flashcards: key terms</h1>
+    <p>40 English terms from the four chapters. Term on the front, meaning on the back.</p>
+  </div>
+  <p class="note"><b>How it works.</b> Tap a card to flip it. Use Next and Back, or Shuffle. The speaker button reads the English term aloud using your phone's own voice. It is free, but it only works on devices and browsers that have an English voice installed.</p>
+  <div class="fc-wrap">
+    <button type="button" id="fc" class="fc" aria-live="polite"><span id="fc-t" class="fc-t"></span><small id="fc-h">Tap to flip</small></button>
+    <p id="fc-n" class="sec-sub" style="text-align:center"></p>
+    <div class="fc-row">
+      <button type="button" class="chip" id="fc-b">Back</button>
+      <button type="button" class="chip" id="fc-s">Shuffle</button>
+      <button type="button" class="chip" id="fc-a">Speak</button>
+      <button type="button" class="chip send" id="fc-x">Next</button>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">Ahmed's Ai · study notes, so always check small details against your book.</div></footer>
+<script>
+var CARDS = [{"t": "Transition element", "d": "An element whose atom has an incomplete d subshell, or which forms an ion with an incomplete d subshell."}, {"t": "Ligand", "d": "An ion or molecule that donates a pair of electrons to the central metal ion."}, {"t": "Coordination number", "d": "The number of coordinate bonds from ligands to the central ion."}, {"t": "Paramagnetic", "d": "Contains unpaired electrons and is pulled into a magnetic field."}, {"t": "Diamagnetic", "d": "All electrons are paired, so it is pushed out of a magnetic field."}, {"t": "Catalyst", "d": "A substance that speeds up a reaction and is not used up."}, {"t": "Alloy", "d": "A mixture of a metal with other elements, such as brass or steel."}, {"t": "Oxidising agent", "d": "A substance that takes electrons from another substance. KMnO4 is one."}, {"t": "Qualitative analysis", "d": "Finding out what is in a sample."}, {"t": "Volumetric analysis", "d": "Finding an unknown concentration by measuring volumes of solutions."}, {"t": "Titration", "d": "Adding the standard solution from the burette until the reaction is complete."}, {"t": "Standard solution", "d": "A solution of known concentration. It goes in the burette."}, {"t": "End point", "d": "The moment the indicator changes colour and the reaction is complete."}, {"t": "Indicator", "d": "A substance that changes colour at the end point."}, {"t": "Precipitate", "d": "A solid that forms in a solution."}, {"t": "Molarity", "d": "Moles of solute divided by the volume of solution in litres."}, {"t": "Turgor pressure", "d": "The pressure of water inside a plant cell against its cell wall."}, {"t": "Collenchyma", "d": "Living plant tissue with cellulose-thickened corners and no lignin. Flexible support."}, {"t": "Sclerenchyma", "d": "Dead plant tissue with lignified walls. Rigid support."}, {"t": "Hydrostatic skeleton", "d": "Fluid held under pressure in a body cavity, as in the earthworm."}, {"t": "Exoskeleton", "d": "A hard covering outside the body that cannot grow, so it is moulted."}, {"t": "Endoskeleton", "d": "A skeleton inside the body, made of bone and cartilage in vertebrates."}, {"t": "Periosteum", "d": "The membrane that covers bone. Bone thickens and heals here."}, {"t": "Osteoblast", "d": "A cell that builds new bone tissue."}, {"t": "Osteoclast", "d": "A cell that breaks down old bone tissue."}, {"t": "Ligament", "d": "Tissue that joins bone to bone."}, {"t": "Tendon", "d": "Tissue that joins muscle to bone."}, {"t": "Hormone", "d": "A chemical messenger made by an endocrine gland and carried in the blood to target cells."}, {"t": "Target cell", "d": "A cell with receptors for a particular hormone."}, {"t": "Endocrine gland", "d": "A ductless gland that releases hormones into the blood."}, {"t": "Exocrine gland", "d": "A gland that releases its secretion through a duct."}, {"t": "Auxin", "d": "A plant hormone made in the shoot tip that controls elongation and phototropism."}, {"t": "Phototropism", "d": "Growth of a plant part toward or away from light."}, {"t": "Negative feedback", "d": "A rise in a hormone in the blood switches off its own release."}, {"t": "Antagonistic hormones", "d": "Two hormones with opposite effects, such as insulin and glucagon."}, {"t": "Gigantism", "d": "Too much growth hormone in childhood."}, {"t": "Acromegaly", "d": "Too much growth hormone in adults."}, {"t": "Simple goiter", "d": "An enlarged thyroid gland caused by iodine deficiency."}, {"t": "Tetany", "d": "Painful muscle spasms caused by low blood calcium."}, {"t": "Basal metabolic rate", "d": "The rate of energy use of the body at rest. Thyroxine raises it."}];
+var order = CARDS.map(function (_, i) { return i; });
+var pos = 0, flipped = false;
+var fc = document.getElementById('fc'), ft = document.getElementById('fc-t'), fh = document.getElementById('fc-h'), fn = document.getElementById('fc-n');
+function show() {
+  var c = CARDS[order[pos]];
+  ft.textContent = flipped ? c.d : c.t;
+  fc.className = 'fc' + (flipped ? ' back' : '');
+  fh.textContent = flipped ? 'Tap to see the term' : 'Tap to flip';
+  fn.textContent = (pos + 1) + ' of ' + CARDS.length;
+}
+fc.addEventListener('click', function () { flipped = !flipped; show(); });
+document.getElementById('fc-x').addEventListener('click', function () { pos = (pos + 1) % CARDS.length; flipped = false; show(); });
+document.getElementById('fc-b').addEventListener('click', function () { pos = (pos + CARDS.length - 1) % CARDS.length; flipped = false; show(); });
+document.getElementById('fc-s').addEventListener('click', function () {
+  for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+  pos = 0; flipped = false; show();
+});
+var sp = document.getElementById('fc-a');
+if (!('speechSynthesis' in window)) { sp.style.display = 'none'; }
+sp.addEventListener('click', function () {
+  var u = new SpeechSynthesisUtterance(CARDS[order[pos]].t);
+  u.lang = 'en-US';
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+});
+show();
+</script>
+</body>
+</html>

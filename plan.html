@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study timetable and exam countdown | Ahmed's Ai</title>
+<meta name="description" content="A free weekly study timetable with tick boxes and an exam countdown for Thanaweya Amma revision.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo">A</span><span><b>Ahmed's Ai</b><small>Thanaweya study hub · منصة المذاكرة</small></span></a>
+  <nav class="nav"><a href="index.html">Home</a><a href="chemistry-ch1.html">Chem Ch 1</a><a href="chemistry.html">Chem Ch 2</a><a href="biology-ch1.html">Bio Ch 1</a><a href="biology.html">Bio Ch 2</a><a href="practice.html">Practice</a><a href="mistakes.html">Mistakes</a><a href="flashcards.html">Cards</a><a href="plan.html">Plan</a></nav>
+</div></header>
+
+<main class="wrap">
+  <a class="back" href="index.html">← Home</a>
+  <div class="page-head">
+    <h1>Study plan and exam countdown</h1>
+    <p>A weekly plan you can tick off, and a countdown to your first exam.</p>
+  </div>
+  <section class="block" style="background:#f4eefc;border-color:#d8c8f2">
+    <span class="block-tag" style="background:#6b4fc2">Countdown</span>
+    <h2>Exam countdown</h2>
+    <p class="s">Pick your first exam date. It is saved on this device only.</p>
+    <div class="chat-form"><input type="date" id="exam" aria-label="Exam date"><button type="button" class="chip send" id="exam-save">Save</button></div>
+    <p id="count" class="pc"></p>
+  </section>
+  <section class="block" style="background:#eaf4ff;border-color:#c3dcf5">
+    <span class="block-tag" style="background:#2d6cb5">Timetable</span>
+    <h2>Weekly study plan</h2>
+    <p class="s">A simple plan that cycles through the four chapters, with a revision day. Tick a block when you finish it. Ticks are saved on this device.</p>
+    <div class="tbl-wrap"><table class="tbl" id="tt"><thead><tr><th>Day</th><th>Block 1</th><th>Block 2</th></tr></thead><tbody></tbody></table></div>
+    <p class="s"><button type="button" class="chip" id="reset">Clear ticks</button></p>
+  </section>
+  <p class="note"><b>Tip.</b> Two blocks of 45 minutes with a 10 minute break is easier to keep up than one long session. Change the plan to match your school timetable.</p>
+</main>
+<footer><div class="wrap">Ahmed's Ai · study notes, so always check small details against your book.</div></footer>
+<script>
+var DAYS = [
+  ['Saturday', ['Chemistry Ch 1: read the summary', 'Chemistry Ch 1: practice MCQs']],
+  ['Sunday', ['Chemistry Ch 2: read the summary', 'Chemistry Ch 2: practice MCQs']],
+  ['Monday', ['Biology Ch 1: read the summary', 'Biology Ch 1: practice MCQs']],
+  ['Tuesday', ['Biology Ch 2: read the summary', 'Biology Ch 2: practice MCQs']],
+  ['Wednesday', ['Flashcards: all terms', 'Common mistakes: both subjects']],
+  ['Thursday', ['Redo the MCQs you got wrong', 'Past papers from your teacher']],
+  ['Friday', ['Rest or light revision', 'Plan next week']]
+];
+var tb = document.querySelector('#tt tbody');
+var saved = {};
+try { saved = JSON.parse(localStorage.getItem('ticks') || '{}'); } catch (e) {}
+function draw() {
+  tb.innerHTML = '';
+  DAYS.forEach(function (d, i) {
+    var tr = document.createElement('tr');
+    var th = document.createElement('td'); th.textContent = d[0]; th.style.fontWeight = '700'; tr.appendChild(th);
+    d[1].forEach(function (t, j) {
+      var td = document.createElement('td');
+      var lb = document.createElement('label');
+      var cb = document.createElement('input'); cb.type = 'checkbox';
+      var k = i + '-' + j; cb.checked = !!saved[k];
+      cb.addEventListener('change', function () { saved[k] = cb.checked; localStorage.setItem('ticks', JSON.stringify(saved)); });
+      lb.appendChild(cb); lb.appendChild(document.createTextNode(' ' + t));
+      td.appendChild(lb); tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+}
+draw();
+document.getElementById('reset').addEventListener('click', function () { saved = {}; localStorage.removeItem('ticks'); draw(); });
+var ex = document.getElementById('exam'), cnt = document.getElementById('count');
+function count() {
+  var v = localStorage.getItem('exam');
+  if (!v) { cnt.textContent = 'No exam date saved yet.'; return; }
+  ex.value = v;
+  var p = v.split('-'), t = new Date(+p[0], +p[1] - 1, +p[2]), n = new Date();
+  var days = Math.round((t - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000);
+  cnt.textContent = days > 0 ? days + ' days to go (about ' + Math.ceil(days / 7) + ' weeks).' : days === 0 ? 'The exam is today. Good luck!' : 'That date has passed. Pick the next exam date.';
+}
+document.getElementById('exam-save').addEventListener('click', function () { if (ex.value) { localStorage.setItem('exam', ex.value); count(); } });
+count();
+</script>
+</body>
+</html>

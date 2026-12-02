@@ -123,3 +123,15 @@ table.tbl td b{color:var(--ink)}
 .chip.send:disabled{opacity:.6}
 input,button,textarea{font-family:inherit}
 .bubble,.sec-sub,.chat-form input{unicode-bidi:plaintext}
+
+.nav{overflow-x:auto;white-space:nowrap;max-width:100%}
+.fc-wrap{max-width:520px;margin:10px auto}
+.fc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;min-height:200px;padding:22px;border-radius:22px;border:2px solid #b9a8e6;background:#fff;font:inherit;cursor:pointer;text-align:center}
+.fc.back{background:#f4eefc}
+.fc-t{font-size:22px;font-weight:800}
+.fc.back .fc-t{font-size:17px;font-weight:600}
+.fc small{color:var(--muted)}
+.fc-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pc{font-size:22px;font-weight:800;margin:8px 0 0}
+#tt label{display:flex;gap:8px;align-items:flex-start}
+#tt input{margin-top:4px;min-width:18px;min-height:18px}
