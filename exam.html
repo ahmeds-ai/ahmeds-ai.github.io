@@ -71,6 +71,15 @@
       <button type="button" class="pk" data-s="Physics"><span class="em">⚛️</span><b>Physics</b><small>30 questions, Ch 1 and Ch 2</small></button>
       <button type="button" class="pk" data-s="every"><span class="em">📚</span><b>Everything</b><small>All questions on the site (136), shuffled</small></button>
     </div>
+    <h2 class="sec-title" style="margin:20px 0 8px">Exam for one chapter</h2>
+    <div class="pick">
+      <button type="button" class="pk" data-s="c0"><span class="em">⚗️</span><b>Chemistry Ch 1</b><small>Transition elements · 16 questions</small></button>
+      <button type="button" class="pk" data-s="c1"><span class="em">⚗️</span><b>Chemistry Ch 2</b><small>Chemical analysis · 25 questions</small></button>
+      <button type="button" class="pk" data-s="c2"><span class="em">🧬</span><b>Biology Ch 1</b><small>Support and movement · 15 questions</small></button>
+      <button type="button" class="pk" data-s="c3"><span class="em">🧬</span><b>Biology Ch 2</b><small>Hormonal co-ordination · 31 questions</small></button>
+      <button type="button" class="pk" data-s="c4"><span class="em">⚛️</span><b>Physics Ch 1</b><small>Current electricity · 24 questions</small></button>
+      <button type="button" class="pk" data-s="c5"><span class="em">⚛️</span><b>Physics Ch 2</b><small>Magnetic effect of the electric current · 25 questions</small></button>
+    </div>
     <p class="note" style="margin-top:14px">Every attempt picks a new random set of questions, and shuffles the answers. Questions come from the chapter quizzes on this site. <b>Check against your book</b> for small details.</p>
   </div>
   <div id="run" hidden>
@@ -104,11 +113,12 @@ function pick(ch,n){return shuf(D.filter(function(q){return q.c===ch})).slice(0,
 function build(s){var r=[];
  if(s==='all'){for(var c=0;c<6;c++)r=r.concat(pick(c,10))}
  else if(s==='every'){r=D.slice()}
+ else if(/^c\d$/.test(s)){r=pick(+s.charAt(1),99)}
  else{for(var c=0;c<6;c++)if(CH[c][1]===s)r=r.concat(pick(c,15))}
  return shuf(r).map(function(q){var idx=shuf([0,1,2,3]);return {q:q,o:idx.map(function(i){return q.o[i]}),a:idx.indexOf(q.a),my:-1}})}
 function fmt(s){var m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x}
 function start(s){scope=s;cur=build(s);$('setup').hidden=true;$('out').hidden=true;$('run').hidden=false;
- $('rt').textContent=s==='all'?'Full exam':s==='every'?'Everything':s+' exam';
+ $('rt').textContent=/^c\d$/.test(s)?CH[+s.charAt(1)][1]+' '+CH[+s.charAt(1)][2].split(':')[0]+' exam':s==='all'?'Full exam':s==='every'?'Everything':s+' exam';
  var h='';cur.forEach(function(e,i){h+='<div class="exq" data-i="'+i+'"><p class="tag">Question '+(i+1)+' · '+CH[e.q.c][1]+' '+CH[e.q.c][2].split(':')[0]+'</p><p class="q">'+e.q.q+'</p><div class="opts">'+e.o.map(function(o,k){return '<button type="button" class="opt" data-k="'+k+'"><b>'+'ABCD'.charAt(k)+'</b> '+o+'</button>'}).join('')+'</div></div>'});
  $('qs').innerHTML=h;upd();t0=Date.now();clearInterval(tm);tm=setInterval(function(){$('rc').textContent=fmt(Math.floor((Date.now()-t0)/1000))},500);window.scrollTo(0,0)}
 function upd(){var n=cur.filter(function(e){return e.my>=0}).length;$('ra').textContent=n+' / '+cur.length+' answered';$('pg').style.width=(100*n/cur.length)+'%'}
@@ -154,6 +164,7 @@ $('mk').onclick=function(){var n=$('nm').value.trim();if(!n){$('nm').focus();ret
 $('dl').onclick=function(){var a=document.createElement('a');a.download='certificate-ahmeds-ai.png';a.href=$('cv').toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()};
 $('sh').onclick=function(){$('cv').toBlob(function(bl){var f=new File([bl],'certificate-ahmeds-ai.png',{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"My certificate from Ahmed's Ai"}).catch(function(){})}else{$('dl').click();alert('Sharing is not supported here, so the image was downloaded. Send it from your gallery.')}})};
+if(/^#c\d$/.test(location.hash))start(location.hash.slice(1));
 </script>
 <script src="i18n.js?v=20261202r7"></script>
 <script src="theme.js?v=20261202r7"></script>
