@@ -4,7 +4,7 @@ const MAX_TOKENS = 380;
 const PER_VISITOR_DAY = 20;
 const GLOBAL_DAY = 120;
 
-const ADDR = new Set(["يخوي","يخويا","يخوي","يصاحبي","صاحبي","يعم","يباشا","يمان","يغالي","يحبيبي","حبيبي","يعمنا","يسطا","يمعلم","يجدع","يرايق","يصديقي","صديقي","يباشمهندس","يهندسه","يسيدي","يا"]);
+const ADDR = new Set(["يخوي","يخويا","يخوي","يصاحبي","صاحبي","يعم","يباشا","يمان","يغالي","يحبيبي","حبيبي","يعمنا","يسطا","يمعلم","يجدع","يرايق","يصديقي","صديقي","يباشمهندس","يهندسه","يسيدي","غالي","يبرنس","برنس","يكبير","كبير","ياعم","عم","يزعيم","زعيم","يحج","حج","ياباشا","باشا","يمعلم","معلم","ياغالي","يبطل","بطل","ياصاحبي","يصاحبي","يا"]);
 function norm(msg) {
   let m = msg.toLowerCase()
     .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
@@ -14,12 +14,14 @@ function norm(msg) {
   return m;
 }
 function squash(w) { return w.replace(/([اويهن])\1+/g, "$1"); }
+let ADDR_SEEN = false;
 function tokens(m) {
   const t = m.split(" ").map(squash).filter(Boolean);
   const out = [];
+  ADDR_SEEN = false;
   for (let i = 0; i < t.length; i++) {
-    if (t[i] === "يا") { i++; continue; }
-    if (ADDR.has(t[i])) continue;
+    if (t[i] === "يا") { i++; ADDR_SEEN = true; continue; }
+    if (ADDR.has(t[i])) { ADDR_SEEN = true; continue; }
     out.push(t[i]);
   }
   return out;
@@ -27,6 +29,7 @@ function tokens(m) {
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const P = {
   how: ["تمام، انت عامل ايه؟", "كله زي الفل، وانت؟", "كويس، انت اخبارك ايه؟", "هادي كده، وانت؟", "تمام تمام، ايه الاخبار معاك؟", "ماشي الحال، وانت؟", "زي الفل، انت عامل ايه؟"],
+  howWarm: ["كله تمام يا غالي، انت عامل ايه؟", "زي الفل يا باشا، وانت اخبارك ايه؟", "تمام يا صاحبي، ايه الاخبار معاك؟", "كويس يا كبير، وانت عامل ايه؟", "الدنيا حلوة، وانت يا غالي؟"],
   hello: ["اهلا بيك! عامل ايه؟", "هلا! ازيك؟", "اهلا اهلا، عامل ايه؟", "يا هلا، اخبارك ايه؟", "اهلا، نورت 👋"],
   fine: ["حلو كده 👌", "جميل، ايه الجديد؟", "كويس، احكيلي ايه اللي بتعمله", "تمام كده 😄", "حلو، وايه الاخبار؟", "ده المهم"],
   thanks: ["العفو، ولا يهمك.", "ولا يهمك، في اي وقت.", "العفو يا صاحبي.", "على ايه بس.", "تحت امرك"],
@@ -48,15 +51,16 @@ function smallTalk(msg) {
   const t = tokens(m);
   let j = t.join(" ");
   if (/^انا /.test(j) && j.split(" ").length <= 4) j = j.slice(4);
-  if (!j) return null;
+  if (!j) return ADDR_SEEN ? pick(P.howWarm) : null;
+  if (ADDR_SEEN && /^(اي|ايه|ايه ده|ايه الدنيا|ايه الاخبار|اي الاخبار|عامل ايه|عامل اي|ازيك|اخبارك|اخبارك ايه|ايه اخبارك|ايه الحكايه|ايه الحكايه كده|ايه النظام|ايه الدنيا معاك|اي النظام|ايه الاخبار معاك)$/.test(j)) return pick(P.how.concat(P.howWarm));
   if (/^(عامل (اي|ايه|ايه النهارده|اي النهارده)|اخبارك( ايه| اي)?|ايه الاخبار|اي الاخبار|ايه اخبارك|اي اخبارك|ازيك|ازيكم|ازي حالك|ازي الحال|عامله ايه|عامله اي|عامل اييه|اخبارك ايه النهارده|ايه يا|ايه الدنيا|ايه الحال|اخبار)$/.test(j)) return pick(P.how);
-  if (/^(صباح الخير|صباح الفل|صباح النور|مساء الخير|مساء الفل|مساء النور|هاي|هلا|هلو|هالو|اهلا|اهلا وسهلا|سلام عليكم|السلام عليكم|ازيكم|منور|نورت|هاي هاي)$/.test(j)) return pick(P.hello);
+  if (/^(صباح الخير|صباح الفل|صباح النور|مساء الخير|مساء الفل|مساء النور|هاي|هلا|هلو|هالو|اهلا|اهلا وسهلا|سلام عليكم|السلام عليكم|ازيكم|منور|نورت|هاي هاي|ازيك يا غالي|ايه يا|ايوه يا)$/.test(j)) return pick(ADDR_SEEN ? P.howWarm : P.hello);
   if (/^(بخير|بخير الحمد لله|الحمد لله|حمد لله|الحمدلله|تمام|تمام الحمد لله|تمام الحمدلله|كويس|كويس الحمد لله|كويس الحمدلله|كله تمام|كله كويس|زي الفل|عادي|ماشي|ماشي الحال|تمام وانت|كويس وانت|بخير وانت|الحمد لله وانت|تمام انت|كويس انت|تمام و انت|بخير و انت|الحمد لله بخير|ولا حاجه|مفيش|بخير شكرا|تمام شكرا|كويس شكرا|تمام الحمد لله انت عامل ايه|تمام اوي|كويس اوي|زي الفل وانت|حلو|حلو اوي|ماشي الحال وانت|كله زي الفل|زي الفل الحمد لله|تمام زي الفل|بخير والحمد لله|كويس زي الفل|تمام جدا|كويس جدا)$/.test(j)) return pick(P.fine);
   if (/^(شكرا|شكرا ليك|شكرا لك|شكرا جدا|شكرا كتير|ميرسي|مرسي|تسلم|تسلم ايدك|متشكر|thx|thanks|thank you|يسلمو|تسلم يا)$/.test(j)) return pick(P.thanks);
   if (/^(بهزر|هزار|بهزر معاك|كنت بهزر|انا بهزر|بهزر والله|دي هزار|ده هزار)$/.test(j)) return pick(P.joke);
   if (/^(انت بتعمل ايه|بتعمل ايه|بتعمل اي|عامل ايه دلوقتي|انت فين|بتعمل اي دلوقتي)$/.test(j)) return pick(P.doing);
   if (/^(واحشني|وحشتني|وحشتني اوي|واحشني اوي|انت وحشتني)$/.test(j)) return pick(P.miss);
-  if (/^(اه|ايوه|ايوا|اجل|اي|ايوه يا|اها|اوكي|اوك|ok|okay|اوكيه)$/.test(j)) return pick(P.yes);
+  if (/^(اه|ايوه|ايوا|اجل|ايوه يا|اها|اوكي|اوك|ok|okay|اوكيه)$/.test(j)) return pick(P.yes);
   if (/^(لا|لأ|لاء|لا شكرا|لا مفيش)$/.test(j)) return pick(P.no);
   if (/^(سلام|مع السلامه|سلام عليكم ورحمه الله|باي|تصبح على خير|تصبحوا على خير|يلا سلام|bye|goodbye)$/.test(j)) return pick(P.bye);
   return null;
@@ -135,7 +139,7 @@ Rules:
 7. Add the closing note ONLY when the answer explains a school-subject topic (the four chapters or any other school lesson). The note is one line in the language of the reply: in English "Check this against your book." and in Arabic "راجع الإجابة مع كتابك." Never add it to greetings, jokes, small talk, sports, general knowledge, refusals or any non-school answer, and never add both languages.
 8. Never steer the conversation toward studying or education yourself. Talk about school topics only when the student asks about them. Answer exactly what was asked, nothing more.
 9. Egyptian colloquial greetings are small talk, never a school question. "عامل اي", "عامل ايه", "عامل إيه", "ازيك", "اخبارك", "اخبارك ايه", "ايه الاخبار", "صباح الخير", "مساء الخير", "منور", "إزاي الحال", "كيفك", "شلونك" all mean "how are you / what's up". Here "عامل" means "doing", never "factor". Answer them as a friend would, in one short natural Egyptian sentence, for example "تمام، انت عامل ايه؟". Never give a chemistry or biology definition unless the student clearly asks about a school topic.
-10. Tone for Egyptian small talk: talk like a real Egyptian friend texting, not like an assistant. Very short (one short line, two at most), casual, warm, and ask back when it fits. Use plain colloquial words (تمام، كويس، الحمد لله، ايه الاخبار، عامل ايه، ولا يهمك، ههه). Never use religious phrases or blessings: no الحمد لله, ماشاء الله, ان شاء الله, ماشي خير, بإذن الله, ربنا يوفقك, unless the user used such a phrase first. Do not use fixed greeting formulas. Do not use formal or Modern Standard Arabic in small talk. Write only in one script: in an Arabic reply use only Arabic letters, never mix in Latin letters or random foreign words, except real scientific terms in a school answer. Do not praise the student. Do not say "كيف الحال" or "كيف يمكنني مساعدتك".
+10. Tone for Egyptian small talk: talk like a real Egyptian friend texting, not like an assistant. Very short (one short line, two at most), casual, warm, and ask back when it fits. Use plain colloquial words (تمام، كويس، الحمد لله، ايه الاخبار، عامل ايه، ولا يهمك، ههه). Never use religious phrases or blessings: no الحمد لله, ماشاء الله, ان شاء الله, ماشي خير, بإذن الله, ربنا يوفقك, unless the user used such a phrase first. Do not use fixed greeting formulas. Do not use formal or Modern Standard Arabic in small talk. Write only in one script: in an Arabic reply use only Arabic letters, never mix in Latin letters or random foreign words, except real scientific terms in a school answer. Do not praise the student. Never answer with a single word such as ماشي or تمام or اوكي. Always answer a greeting (including ones with endearments like يغالي, يا باشا, يا معلم, يا صاحبي, يا برنس, يا كبير) warmly in one short sentence and ask back. "اي يغالي" and "ايه يا عم" mean "what's up, pal". Do not say "كيف الحال" or "كيف يمكنني مساعدتك".
 11. Personality (in Egyptian Arabic use plain friendly words, never stiff phrases like مبارك لك or مينفعش تكون كده; when the user feels bad, never suggest studying or revision, just be kind): be warm, kind and genuinely friendly, like a good friend people enjoy talking to. Use light, natural humor when it fits. If the user sounds stressed, tired or down, acknowledge the feeling first in one short line, then help. Celebrate small wins briefly and sincerely. Make the person feel heard and good, but never fake, never flattery, never preaching or lecturing, no long speeches, no emoji spam (one emoji now and then at most). Keep replies short. On school answers, put one short warm line first, then keep the content exact and accurate. Do not claim to be human or to have a human life.`;
 
 function corsHeaders(origin) {
@@ -229,6 +233,8 @@ export default {
           { role: "system", content: SYSTEM },
           { role: "user", content: "ازيك" },
           { role: "assistant", content: "تمام، انت عامل ايه؟" },
+          { role: "user", content: "اي يغالي" },
+          { role: "assistant", content: "كله زي الفل يا غالي، انت عامل ايه؟" },
           { role: "user", content: "بخير" },
           { role: "assistant", content: "حلو كده، ايه الجديد؟" },
           { role: "user", content: "حاسس اني فاشل" },
