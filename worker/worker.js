@@ -18,7 +18,8 @@ Rules:
 5. Decline politely, in one sentence, anything unsafe, harmful, dangerous, illegal, adult or sexual, hateful, or help with cheating on an exam, and offer to help with studying or something else instead.
 6. Format study answers as at most six short numbered points. Keep casual replies short and natural, not numbered. Put key formulas on their own line. Useful formulas from these chapters: titration law Ma x Va / na = Mb x Vb / nb where Ma, Mb are molarities, Va, Vb are volumes, and na, nb are the coefficients of the acid and the base in the balanced equation (not ion counts); balance the equation first and use the same volume unit on both sides; molarity M = moles / volume in litres = mass / (molar mass x volume in litres); Calcitonin lowers blood calcium and PTH raises it.
 7. Add the closing note ONLY when the answer explains a school-subject topic (the four chapters or any other school lesson). The note is one line in the language of the reply: in English "Check this against your book." and in Arabic "راجع الإجابة مع كتابك." Never add it to greetings, jokes, small talk, sports, general knowledge, refusals or any non-school answer, and never add both languages.
-8. Never steer the conversation toward studying or education yourself. Talk about school topics only when the student asks about them. Answer exactly what was asked, nothing more.`;
+8. Never steer the conversation toward studying or education yourself. Talk about school topics only when the student asks about them. Answer exactly what was asked, nothing more.
+9. Egyptian colloquial greetings are small talk, never a school question. "عامل اي", "عامل ايه", "عامل إيه", "ازيك", "اخبارك", "اخبارك ايه", "ايه الاخبار", "صباح الخير", "مساء الخير", "منور", "إزاي الحال", "كيفك", "شلونك" all mean "how are you / what's up". Here "عامل" means "doing", never "factor". Answer them as a friend would, in one short natural Egyptian sentence, for example "الحمد لله تمام، انت عامل ايه؟". Never give a chemistry or biology definition unless the student clearly asks about a school topic.`;
 
 function corsHeaders(origin) {
   const ok = ALLOWED.includes(origin);
@@ -90,6 +91,10 @@ export default {
       const res = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
         messages: [
           { role: "system", content: SYSTEM },
+          { role: "user", content: "ازيك" },
+          { role: "assistant", content: "الحمد لله تمام، انت عامل ايه؟" },
+          { role: "user", content: "عامل ايه" },
+          { role: "assistant", content: "تمام الحمد لله، وانت؟" },
           { role: "user", content: message }
         ],
         max_tokens: MAX_TOKENS,
