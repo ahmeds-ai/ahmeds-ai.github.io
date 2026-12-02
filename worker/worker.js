@@ -188,7 +188,12 @@ export default {
       return reply({ error: "empty", reply: "Write a question first." }, 400, headers);
     }
 
-    const quick = smallTalk(message);
+    let hist = [];
+    if (body && Array.isArray(body.history)) {
+      hist = body.history.slice(-6).map((h) => ({ role: h && h.role === "assistant" ? "assistant" : "user", content: String((h && h.content) || "").trim().slice(0, 700) })).filter((h) => h.content);
+    }
+    const trM = message.length <= 40 && /^(ترجم|ترجمه|ترجمها|ترجملي|translate)/i.test(message.replace(/[^\u0600-\u06FFA-Za-z ]/g, "").trim());
+    const quick = trM ? null : smallTalk(message);
     if (quick) return reply({ reply: quick }, 200, headers);
 
     const day = new Date().toISOString().slice(0, 10);
@@ -208,6 +213,26 @@ export default {
     }
     if (gCount >= GLOBAL_DAY) {
       return reply({ error: "busy", reply: "The helper has answered a lot today and is resting. Please try again tomorrow." }, 429, headers);
+    }
+
+    if (trM) {
+      const last = hist.length ? hist[hist.length - 1].content : "";
+      if (!last) return reply({ reply: isAr(message) ? "ابعتلي النص اللي عايز اترجمه." : "Send me the text you want translated." }, 200, headers);
+      const toEn = /(انجليزي|إنجليزي|english)/i.test(message);
+      let tr = "";
+      try {
+        const r2 = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [
+          { role: "system", content: toEn ? "Translate the user's text into clear English. Output only the translation." : "ترجم النص اللي هيجيلك للعربي الفصيح المبسط بوضوح. سيب المصطلحات العلمية والاسماء الكيميائية بالانجليزي زي ما هي. اكتب الترجمة بس من غير اي مقدمة ولا شرح." },
+          { role: "user", content: last }
+        ], max_tokens: MAX_TOKENS, temperature: 0.2 });
+        tr = String((r2 && (r2.response || r2.result)) || "").trim();
+      } catch (e) {}
+      if (!tr) return reply({ error: "empty_reply", reply: "معرفتش اترجم دلوقتي. جرب تاني." }, 502, headers);
+      ctx.waitUntil(Promise.all([
+        env.CHAT_KV.put(ipKey, String(ipCount + 1), { expirationTtl: 172800 }),
+        env.CHAT_KV.put(gKey, String(gCount + 1), { expirationTtl: 172800 })
+      ]).catch(function () {}));
+      return reply({ reply: tr }, 200, headers);
     }
 
     const sq = searchQuery(message);
@@ -245,8 +270,8 @@ export default {
           { role: "assistant", content: "يا ساتر! ريح شوية واشرب مية وفك. حصل ايه؟" },
           { role: "user", content: "تعبان شوية" },
           { role: "assistant", content: "سلامتك! مالك، حصل ايه؟" },
-          { role: "user", content: "احكيلي نكتة" },
-          { role: "assistant", content: "مرة واحد راح للدكتور قاله: كل يوم هتمشي ساعة. قاله: وبعدين؟ قاله: ابعد عن الاكل. 😄" },
+          ...(hist.length ? [] : [{ role: "user", content: "احكيلي نكتة" }, { role: "assistant", content: "مرة واحد راح للدكتور قاله: كل يوم هتمشي ساعة. قاله: وبعدين؟ قاله: ابعد عن الاكل. 😄" }]),
+          ...hist,
           ...extraMsgs,
           { role: "user", content: message }
         ],

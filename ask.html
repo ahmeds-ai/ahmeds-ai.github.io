@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask the AI | Ahmed's Ai</title>
 <meta name="description" content="Ask the free AI anything, in Arabic, Egyptian Arabic or English.">
-<link rel="stylesheet" href="style.css?v=20261202v">
+<link rel="stylesheet" href="style.css?v=20261202w">
 <script>try{var t=localStorage.getItem("theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script data-goatcounter="https://ahmedsai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -31,6 +31,7 @@ var thread = document.getElementById('thread');
 var form = document.getElementById('chatform');
 var input = document.getElementById('q');
 var sendBtn = document.getElementById('send');
+var hist = [];
 function addBubble(text, me) {
   var d = document.createElement('div');
   d.className = 'bubble' + (me ? ' me' : '');
@@ -59,7 +60,7 @@ function ask(q) {
   fetch(CHAT_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: q, stream: true }),
+    body: JSON.stringify({ message: q, stream: true, history: hist.slice(-6) }),
     signal: ctrl.signal
   }).then(function (r) {
     var ct = r.headers.get('content-type') || '';
@@ -79,17 +80,17 @@ function ask(q) {
           if (!p || p === '[DONE]') return;
           try { var o = JSON.parse(p); if (o.response) full += o.response; } catch (e) {}
         });
-        if (full) { wait.classList.remove('typing'); wait.textContent = clean(full, q); wait.scrollIntoView({ block: 'end' }); }
+        if (full) { wait.classList.remove('typing'); wait.textContent = clean(full, q) || full.trim(); wait.scrollIntoView({ block: 'end' }); }
         return pump();
       });
     }
     return pump().then(function () { if (!full) { wait.classList.remove('typing'); wait.textContent = 'مفيش رد. جرب تسأل بطريقة تانية.'; } });
   }).catch(function (e) { wait.classList.remove('typing'); wait.textContent = 'مفيش اتصال بالخدمة (' + (e && e.name) + '). Check your internet, refresh the page, and try again.'; })
-    .then(function () { clearTimeout(timer); sendBtn.disabled = false; });
+    .then(function () { clearTimeout(timer); sendBtn.disabled = false; var a = (wait.textContent || '').trim(); if (!a) { wait.classList.remove('typing'); a = 'مفيش رد. جرب تسأل بطريقة تانية.'; wait.textContent = a; } else if (wait.classList.contains('typing')) { wait.classList.remove('typing'); } if (!/^(مفيش|حصلت مشكلة|The helper|You have used|Write a question)/.test(a)) { hist.push({ role: 'user', content: q }); hist.push({ role: 'assistant', content: a }); if (hist.length > 8) hist = hist.slice(-8); } });
 }
 form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
 </script>
-<script src="i18n.js?v=20261202v"></script>
-<script src="theme.js?v=20261202v"></script>
+<script src="i18n.js?v=20261202w"></script>
+<script src="theme.js?v=20261202w"></script>
 </body>
 </html>
