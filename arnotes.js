@@ -34,10 +34,10 @@
     "Permanganate titration": "المعايرة بالبرمنجنات: البرمنجنات بتكون الدليل لنفسها لأن لونها بنفسجي.",
     "Support and movement in living organisms": "الدعامة والحركة: إزاي الكائنات الحية بتحافظ على شكلها وبتتحرك.",
     "Support in plants": "الدعامة في النبات: ضغط الامتلاء (Turgor pressure) والأنسجة الدعامية زي الكولنشيما والاسكلرنشيما.",
-    "Three kinds of skeleton in animals": "ثلاثة أنواع هياكل في الحيوان: Hydrostatic وExoskeleton وEndoskeleton.",
+    "Three kinds of skeleton in animals": "ثلاثة أنواع هياكل في الحيوان: Hydrostatic و Exoskeleton و Endoskeleton.",
     "The human skeleton": "الهيكل العظمي للإنسان وأجزاؤه الأساسية.",
     "Structure of bone": "تركيب العظمة: Periosteum والعظم الإسفنجي والصلب والنخاع.",
-    "Joints, ligaments and tendons": "المفاصل: Ligament بيربط عظمة بعظمة، وTendon بيربط عضلة بعظمة.",
+    "Joints, ligaments and tendons": "المفاصل: Ligament بيربط عظمة بعظمة، و Tendon بيربط عضلة بعظمة.",
     "The three kinds of muscle": "ثلاثة أنواع عضلات: هيكلية وملساء وقلبية.",
     "Structure of a skeletal muscle": "تركيب العضلة الهيكلية من ألياف عضلية وليفات.",
     "How a muscle shortens: the sliding filament theory": "نظرية الخيوط المنزلقة: خيوط الأكتين بتنزلق على الميوسين فيقصر الساركومير.",
@@ -46,7 +46,7 @@
     "Problems of support and movement": "مشاكل الدعامة والحركة وأمراضها.",
     "Support tissues in plants compared": "مقارنة الأنسجة الدعامية في النبات.",
     "The three skeletons side by side": "مقارنة الهياكل الثلاثة جنب بعض.",
-    "How bone grows and repairs itself": "نمو العظام وإصلاحها بواسطة Osteoblast اللي بيبني وOsteoclast اللي بيهدم.",
+    "How bone grows and repairs itself": "نمو العظام وإصلاحها بواسطة Osteoblast اللي بيبني و Osteoclast اللي بيهدم.",
     "Joints compared": "مقارنة أنواع المفاصل.",
     "Muscle types compared": "مقارنة أنواع العضلات.",
     "Plant movements compared": "مقارنة حركات النبات.",
@@ -55,6 +55,7 @@
     "Hormones of the menstrual cycle": "هرمونات الدورة الشهرية وترتيب تأثيرها.",
     "Hormones in plants": "الهرمونات في النبات زي Auxin وتأثيرها على النمو والانتحاء."
   };
+  function bi(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/[A-Za-z][A-Za-z0-9 .+()\/\-]*[A-Za-z0-9+)]|[A-Za-z]/g, function (m) { return '<bdi dir="ltr">' + m + '</bdi>'; }); }
   function lang() { return document.documentElement.getAttribute('lang') === 'ar'; }
   function apply() {
     var old = document.querySelectorAll('.arnote');
@@ -67,7 +68,7 @@
       if (!t) continue;
       var p = document.createElement('p');
       p.className = 'arnote'; p.setAttribute('dir', 'rtl'); p.setAttribute('data-noi18n', '1');
-      p.textContent = t;
+      p.innerHTML = bi(t);
       hs[j].insertAdjacentElement('afterend', p);
     }
   }

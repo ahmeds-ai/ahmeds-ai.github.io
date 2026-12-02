@@ -41,6 +41,7 @@
     "Tetany": "التكزز: تقلصات عضلية مؤلمة بسبب نقص الكالسيوم في الدم.",
     "Basal metabolic rate": "معدل الأيض الأساسي: معدل استهلاك الجسم للطاقة وهو في الراحة. الثيروكسين بيرفعه."
   };
+  function bi(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/[A-Za-z][A-Za-z0-9 .+()\/\-]*[A-Za-z0-9+)]|[A-Za-z]/g, function (m) { return '<bdi dir="ltr">' + m + '</bdi>'; }); }
   function render() {
     var p = document.getElementById('fc-ar');
     if (!p || typeof CARDS === 'undefined') return;
@@ -48,7 +49,7 @@
     var flipped = document.getElementById('fc').className.indexOf('back') > -1;
     var t = CARDS[order[pos]].t;
     p.style.display = ar && flipped && A[t] ? 'block' : 'none';
-    p.textContent = A[t] || '';
+    p.innerHTML = bi(A[t] || '');
   }
   function boot() {
     var fc = document.getElementById('fc'); if (!fc) return;
