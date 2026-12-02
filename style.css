@@ -202,3 +202,26 @@ html[dir=rtl] .back{flex-direction:row-reverse;justify-content:flex-end}
 @media(max-width:700px){.site .wrap{flex-wrap:wrap}}
 .site .nav{flex-wrap:nowrap;white-space:nowrap}
 .arnote{margin:6px 0 10px;padding:8px 12px;border-radius:12px;background:var(--violet-soft);border-inline-start:4px solid var(--violet);font-size:15px;line-height:1.8}
+/* dark mode hardening */
+[data-theme=dark] body{background:#14121a;color:#ece8f3}
+[data-theme=dark] .site,[data-theme=dark] .btn.ghost,[data-theme=dark] .tag,[data-theme=dark] .pill{background:#1d1a28;color:#ece8f3;border-color:#3a3548}
+[data-theme=dark] section.block,[data-theme=dark] .bio-card,[data-theme=dark] .bio-item,[data-theme=dark] .bio-memory,[data-theme=dark] .ex,[data-theme=dark] .mem,[data-theme=dark] .rule,[data-theme=dark] .steps li,[data-theme=dark] .qa details,[data-theme=dark] table.tbl,[data-theme=dark] .tbl-wrap,[data-theme=dark] .chat,[data-theme=dark] .bubble,[data-theme=dark] .fc,[data-theme=dark] .plan,[data-theme=dark] .card{background:#1d1a28 !important;border-color:#3a3548 !important;color:#ece8f3 !important}
+[data-theme=dark] .rule,[data-theme=dark] .mem{background:#2a2340 !important}
+[data-theme=dark] .note{background:#3a2030 !important;color:#f6d3e0 !important}
+[data-theme=dark] .arnote{background:#2a2340 !important;color:#f0ebfa !important;border-color:#a98bec !important}
+[data-theme=dark] table.tbl th{background:#2a2638 !important;color:#ece8f3 !important}
+[data-theme=dark] table.tbl td{background:#1d1a28 !important;color:#ece8f3 !important;border-color:#3a3548 !important}
+[data-theme=dark] main span,[data-theme=dark] main li,[data-theme=dark] main td,[data-theme=dark] main p,[data-theme=dark] main b,[data-theme=dark] main sub,[data-theme=dark] main sup,[data-theme=dark] main summary,[data-theme=dark] main small,[data-theme=dark] main h1,[data-theme=dark] main h2,[data-theme=dark] main h3{color:#e6e1ee}
+[data-theme=dark] main .block-tag,[data-theme=dark] main .block-tag *,[data-theme=dark] .bubble.me,[data-theme=dark] .chip.send{color:#fff !important}
+[data-theme=dark] .bubble.me{background:var(--violet) !important}
+[data-theme=dark] main a{color:#c9b3ff}
+[data-theme=dark] .sec-sub,[data-theme=dark] .askfoot,[data-theme=dark] .page-head p,[data-theme=dark] .fc small{color:#b6b0c2 !important}
+[data-theme=dark] .opt .ltr,[data-theme=dark] .opt b{color:inherit}
+[data-theme=dark] .opt.good *,[data-theme=dark] .opt.bad *{color:inherit}
+[data-theme=dark] .opt.good{color:#eafff0 !important}[data-theme=dark] .opt.bad{color:#ffecec !important}
+[data-theme=dark] .fb.ok{color:#a6f0c0 !important}[data-theme=dark] .fb.no{color:#ffc2c2 !important}
+[data-theme=dark] .askform input,[data-theme=dark] .chat-form input,[data-theme=dark] input,[data-theme=dark] textarea{background:#221f2d !important;color:#ece8f3 !important;border-color:#6a5aa0 !important}
+[data-theme=dark] ::placeholder{color:#9a93a8}
+[data-theme=dark] .chip{background:#221f2d;color:#ece8f3;border-color:#463f5a}
+[data-theme=dark] .chip.send,[data-theme=dark] .chip[aria-pressed="true"]{background:var(--violet) !important;color:#fff !important}
+[data-theme=dark] footer{color:#b6b0c2;border-color:#3a3548}
