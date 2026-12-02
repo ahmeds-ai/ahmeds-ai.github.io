@@ -1,5 +1,7 @@
 (function () {
   var E2A = {
+    "Ask AI": "اسأل الـ AI", "Everything for this subject in one place.": "كل حاجة للمادة دي في مكان واحد.", "Summary": "الملخص", "Quiz": "اختبار", "Flashcards": "بطاقات", "All quizzes": "كل الاختبارات", "All flashcards": "كل البطاقات", "Timetable and countdown": "الجدول والعد التنازلي", "Common mistakes": "الأخطاء الشائعة", "Open →": "افتح →", "Coming soon. Needs the book.": "قريبا. محتاجة الكتاب.", "Pick a deck. Each chapter has its own flashcards.": "اختار مجموعة. كل باب ليه بطاقاته.", "Flashcards": "بطاقات", "Start the quiz →": "ابدأ الاختبار →",
+    "Pick a subject. Each one has its own summaries, quizzes, flashcards and common mistakes.": "اختار المادة. كل مادة ليها ملخصاتها واختباراتها وبطاقاتها وأخطائها الشائعة.", "Ask about the four chapters, or just chat, in Arabic, Egyptian Arabic or English.": "اسأل عن الأبواب الأربعة، أو اتكلم عادي، بالعربي أو المصري أو الإنجليزي.",
     "Home": "الرئيسية", "Subjects": "المواد", "Chem Ch 1": "كيمياء ب1", "Chem Ch 2": "كيمياء ب2", "Bio Ch 1": "أحياء ب1", "Bio Ch 2": "أحياء ب2",
     "Quizzes": "الاختبارات", "Mistakes": "الأخطاء", "Cards": "البطاقات", "Plan": "الخطة",
     "Thanaweya study hub · منصة المذاكرة": "منصة المذاكرة",
@@ -137,6 +139,9 @@
     [/^(\d+) of (\d+)$/, function (m) { return m[1] + " من " + m[2]; }],
     [/^(\d+) days to go \(about (\d+) weeks\)\.$/, function (m) { return "فاضل " + m[1] + " يوم (حوالي " + m[2] + " أسبوع)."; }],
     [/^Correct\. /, function (m, s) { return "صح. " + s.slice(m[0].length); }],
+    [/^Also for (.+)$/, function (m) { return "كمان في " + ({Chemistry: "الكيمياء", Biology: "الأحياء"}[m[1]] || m[1]); }],
+    [/^(\d+) terms$/, function (m) { return m[1] + " مصطلح"; }],
+    [/^2 chapters: summaries, quizzes, flashcards, mistakes$/, function () { return "بابين: ملخصات، اختبارات، بطاقات، أخطاء شائعة"; }],
     [/^Wrong\. The correct answer is ([A-D])\. /, function (m, s) { return "غلط. الإجابة الصح هي " + m[1] + ". " + s.slice(m[0].length); }]
   ];
   var orig = new WeakMap(), dirSet = new WeakSet();
