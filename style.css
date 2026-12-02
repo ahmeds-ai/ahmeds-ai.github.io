@@ -225,3 +225,8 @@ html[dir=rtl] .back{flex-direction:row-reverse;justify-content:flex-end}
 [data-theme=dark] .chip{background:#221f2d;color:#ece8f3;border-color:#463f5a}
 [data-theme=dark] .chip.send,[data-theme=dark] .chip[aria-pressed="true"]{background:var(--violet) !important;color:#fff !important}
 [data-theme=dark] footer{color:#b6b0c2;border-color:#3a3548}
+[data-theme=dark] .formula{background:#2a2340 !important;border-color:#6a5aa0 !important}
+[data-theme=dark] .bio-label{color:#d9c8ff !important}
+[data-theme=dark] .bio-num{color:#fff !important}
+[data-theme=dark] main a.btn{color:#fff !important;background:var(--violet)}
+[data-theme=dark] main a.btn.ghost{color:#d9c8ff !important;background:#1d1a28}
