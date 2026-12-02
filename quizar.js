@@ -10,8 +10,8 @@
     for (var i = 0; i < old.length; i++) old[i].remove();
     if (!ar()) return;
     var qs = document.querySelectorAll('.mcq');
-    for (var j = 0; j < qs.length && j < rows.length; j++) {
-      var q = qs[j], r = rows[j];
+    for (var j = 0; j < qs.length; j++) {
+      var q = qs[j], r = rows[q.hasAttribute('data-n') ? +q.getAttribute('data-n') : j]; if (!r) continue;
       var p = q.querySelector('.q');
       var a = document.createElement('p');
       a.className = 'arnote arq'; a.setAttribute('dir', 'rtl'); a.setAttribute('data-noi18n', '1');

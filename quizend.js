@@ -6,6 +6,16 @@
   var ar = function () { return document.documentElement.getAttribute('lang') === 'ar'; };
   var T = function (e, a) { return ar() ? a : e; };
   qs.forEach(function (q, i) { q.setAttribute('data-n', i); });
+  function shuffleOpts(q) {
+    var box = q.querySelector('.opts'); if (!box) return;
+    var o = [].slice.call(box.querySelectorAll('.opt'));
+    if (o.every(function (b) { return /^\s*[A-D]\s*[\d.]/.test(b.textContent); })) return;
+    var a = +q.getAttribute('data-a'), right = o[a], m = o.slice();
+    for (var i = m.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = m[i]; m[i] = m[j]; m[j] = t; }
+    m.forEach(function (b, k) { box.appendChild(b); b.setAttribute('data-i', k); var l = b.querySelector('b'); if (l) l.textContent = 'ABCD'.charAt(k); });
+    q.setAttribute('data-a', m.indexOf(right));
+  }
+  qs.forEach(shuffleOpts);
   var card = document.createElement('div');
   card.id = 'qend'; card.hidden = true; card.setAttribute('role', 'status');
   card.style.cssText = 'border:2px solid #a56cc1;border-radius:16px;padding:16px;margin:12px 0;text-align:center;background:rgba(165,108,193,.12)';
@@ -26,9 +36,10 @@
     var f = q.querySelector('.fb'); if (f) { f.hidden = true; f.textContent = ''; }
   }
   function sync() { var b = document.querySelector('.flt[aria-pressed="true"]'); if (b) b.click(); }
-  function show(list, resetAll) {
+  function show(list, resetAll, reshuffle) {
     card.hidden = true;
     if (resetAll) qs.forEach(resetQ);
+    if (reshuffle) list.forEach(shuffleOpts);
     qs.forEach(function (q) { q.hidden = list.indexOf(q) < 0; });
     list.forEach(function (q) { parent.appendChild(q); });
     subset = true; number();
@@ -52,7 +63,7 @@
     var pick = fresh.concat(old).slice(0, n);
     if (!fresh.length) prev = [];
     prev = prev.concat(pick);
-    show(shuffle(pick), true);
+    show(shuffle(pick), true, true);
   }
   function finish() {
     var o = vis(); if (!o.length) return;
