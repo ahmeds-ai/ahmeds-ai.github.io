@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards Physics Ch 2: Magnetic effect of the electric current | Ahmed's Ai</title>
+<meta name="description" content="Flashcards for English science terms in Thanaweya Amma chemistry and biology chapters. Tap to flip, shuffle, and hear the term.">
+<link rel="stylesheet" href="style.css?v=20261202r4">
+<script>try{var t=localStorage.getItem("theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script data-goatcounter="https://ahmedsai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo">A</span><span><b>Ahmed's Ai</b><small>Thanaweya study hub · منصة المذاكرة</small></span></a>
+  <nav class="nav"><a href="index.html">Home</a><a href="ask.html">Ask AI</a><a href="index.html#summaries">Subjects</a><a href="practice.html">Quizzes</a><a href="mistakes.html">Mistakes</a><a href="plan.html">Plan</a></nav>
+  <div class="tools"><button type="button" id="langbtn" class="tbtn">عربي</button><button type="button" id="themebtn" class="tbtn" aria-label="Toggle dark mode">☾</button></div>
+</div></header>
+
+<main class="wrap">
+  <a class="back" href="flashcards.html">← All flashcard decks</a>
+  <div class="page-head">
+    <h1>Flashcards: Physics Ch 2: Magnetic effect of the electric current</h1>
+    <p>20 key terms. Term on the front, meaning on the back.</p>
+  </div>
+  <p class="note"><b>How it works.</b> Tap a card to flip it. Use Next and Back, or Shuffle. The speaker button plays the English term in a female voice. If the audio file is missing, it uses your device voice.</p>
+  <div class="fc-wrap">
+    <button type="button" id="fc" class="fc" aria-live="polite"><span id="fc-t" class="fc-t"></span><small id="fc-h">Tap to flip</small></button>
+    <p id="fc-n" class="sec-sub" style="text-align:center"></p>
+    <div class="fc-row">
+      <button type="button" class="chip" id="fc-b">Back</button>
+      <button type="button" class="chip" id="fc-s">Shuffle</button>
+      <button type="button" class="chip" id="fc-a">Speak</button>
+      <button type="button" class="chip send" id="fc-x">Next</button>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">Ahmed's Ai · study notes, so always check small details against your book.</div></footer>
+<script>
+var CARDS = [{"t": "Magnetic flux", "d": "Φm = B A cos θ. Unit: weber (Wb)."}, {"t": "Weber", "d": "Unit of magnetic flux. 1 Wb = 1 T·m²."}, {"t": "Tesla", "d": "Unit of flux density. 1 T = 1 Wb/m² = 1 N/A·m: the force on 1 m of wire carrying 1 A, perpendicular to the field, is 1 N."}, {"t": "Flux density", "d": "B = Φm ÷ A (face-on). Also called magnetic field strength."}, {"t": "Magnetic permeability", "d": "How easily a medium lets magnetic flux pass. Unit: Wb/A·m. For air, μ = 4π × 10⁻⁷."}, {"t": "Ampere's circuital law", "d": "B of a straight wire is directly proportional to I and inversely proportional to d. B = μI ÷ 2πd."}, {"t": "Right-hand screw rule", "d": "Turn a screw in the direction of the current in a loop or solenoid. The way it moves is the direction of the field."}, {"t": "Solenoid", "d": "Long coil of many turns. B = μNI ÷ ℓ inside, on its axis."}, {"t": "Neutral point", "d": "A point where the net magnetic field is zero."}, {"t": "Magnetic force on a wire", "d": "F = BIℓ sin θ. Zero when the wire is parallel to the field, maximum when perpendicular."}, {"t": "Force between parallel wires", "d": "F ÷ ℓ = μI₁I₂ ÷ 2πd. Same direction: attract. Opposite directions: repel."}, {"t": "Magnetic dipole moment", "d": "|m_d| = I A N. Unit: A·m²."}, {"t": "Torque on a coil", "d": "Two equal opposite forces on the sides turn the coil. Maximum when the coil plane is parallel to the field."}, {"t": "Moving coil galvanometer", "d": "Detects and measures very weak DC currents using the torque on a coil in a radial field, with spiral springs and a pointer."}, {"t": "Galvanometer sensitivity", "d": "θ ÷ I, in degree per μA. The slope of the θ–I graph."}, {"t": "Shunt resistance", "d": "Very small resistance in parallel with the coil to make an ammeter. R_s = I_gR_g ÷ (I − I_g)."}, {"t": "Multiplier resistance", "d": "Very large resistance in series with the coil to make a voltmeter. R_m = (V − I_gR_g) ÷ I_g."}, {"t": "Ammeter", "d": "Measures current. Connected in series. Has a very small resistance."}, {"t": "Voltmeter", "d": "Measures potential difference. Connected in parallel. Has a very large resistance."}, {"t": "Ohmmeter", "d": "Measures an unknown resistance with a cell and a standard resistance in series with the galvanometer. Non-uniform scale."}];
+var order = CARDS.map(function (_, i) { return i; });
+var pos = 0, flipped = false;
+var fc = document.getElementById('fc'), ft = document.getElementById('fc-t'), fh = document.getElementById('fc-h'), fn = document.getElementById('fc-n');
+function show() {
+  var c = CARDS[order[pos]];
+  ft.textContent = flipped ? c.d : c.t;
+  fc.className = 'fc' + (flipped ? ' back' : '');
+  fh.textContent = flipped ? 'Tap to see the term' : 'Tap to flip';
+  fn.textContent = (pos + 1) + ' of ' + CARDS.length;
+}
+fc.addEventListener('click', function () { flipped = !flipped; show(); });
+document.getElementById('fc-x').addEventListener('click', function () { pos = (pos + 1) % CARDS.length; flipped = false; show(); });
+document.getElementById('fc-b').addEventListener('click', function () { pos = (pos + CARDS.length - 1) % CARDS.length; flipped = false; show(); });
+document.getElementById('fc-s').addEventListener('click', function () {
+  for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+  pos = 0; flipped = false; show();
+});
+var sp = document.getElementById('fc-a');
+function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+var voices = [];
+function loadVoices() { if ('speechSynthesis' in window) voices = window.speechSynthesis.getVoices() || []; }
+loadVoices();
+if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = loadVoices;
+function pickVoice() {
+  var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+  var pref = /(zira|samantha|aria|jenny|susan|hazel|karen|moira|tessa|serena|female|google us english|google uk english female)/i;
+  var f = en.filter(function (v) { return pref.test(v.name); });
+  return f[0] || en[0] || null;
+}
+function tts(text) {
+  if (!('speechSynthesis' in window)) return;
+  var u = new SpeechSynthesisUtterance(text);
+  var v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+  u.rate = 0.85; u.pitch = 1.05;
+  window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+}
+var player = null;
+sp.addEventListener('click', function () {
+  var term = CARDS[order[pos]].t;
+  if (player) { try { player.pause(); } catch (e) {} }
+  try {
+    player = new Audio('audio/' + slug(term) + '.mp3');
+    player.addEventListener('error', function () { tts(term); });
+    var p = player.play(); if (p && p.catch) p.catch(function () { tts(term); });
+  } catch (e) { tts(term); }
+});
+show();
+</script>
+<script src="i18n.js?v=20261202r4"></script>
+<script src="fc-ar.js?v=20261202r4"></script>
+<script src="theme.js?v=20261202r4"></script>
+</body>
+</html>
