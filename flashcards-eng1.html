@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards Lesson 1: My Day in the Hospital | Ahmed's Ai</title>
+<meta name="description" content="Key words of Lesson 1: My Day in the Hospital with their meanings.">
+<link rel="stylesheet" href="style.css?20261202r8">
+<script>try{var t=localStorage.getItem("theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script data-goatcounter="https://ahmedsai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo">A</span><span><b>Ahmed's Ai</b><small>Thanaweya study hub · منصة المذاكرة</small></span></a>
+  <nav class="nav"><a href="index.html">Home</a><a href="ask.html">Ask AI</a><a href="index.html#summaries">Subjects</a><a href="practice.html">Quizzes</a><a href="mistakes.html">Mistakes</a><a href="plan.html">Plan</a></nav>
+  <div class="tools"><button type="button" id="langbtn" class="tbtn">عربي</button><button type="button" id="themebtn" class="tbtn" aria-label="Toggle dark mode">☾</button></div>
+</div></header>
+<main class="wrap">
+  <a class="back" href="flashcards.html">← All flashcard decks</a>
+  <div class="page-head">
+    <h1>Flashcards Lesson 1: My Day in the Hospital</h1>
+    <p>24 key terms. Term on the front, meaning on the back.</p>
+  </div>
+  <p class="note"><b>How it works.</b> Tap a card to flip it. Use Next and Back, or Shuffle. The speaker button plays the English term in a female voice. If the audio file is missing, it uses your device voice.</p>
+  <div class="fc-wrap">
+    <button type="button" id="fc" class="fc" aria-live="polite"><span id="fc-t" class="fc-t"></span><small id="fc-h">Tap to flip</small></button>
+    <p id="fc-n" class="sec-sub" style="text-align:center"></p>
+    <div class="fc-row">
+      <button type="button" class="chip" id="fc-b">Back</button>
+      <button type="button" class="chip" id="fc-s">Shuffle</button>
+      <button type="button" class="chip" id="fc-a">Speak</button>
+      <button type="button" class="chip send" id="fc-x">Next</button>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">Ahmed's Ai · study notes, so always check small details against your book.</div></footer>
+<script>
+var CARDS = [{"t": "administer", "d": "to give medicine or treatment to someone"}, {"t": "attention", "d": "care or notice given to someone or something"}, {"t": "beep", "d": "to make a short high sound, like a machine"}, {"t": "chaos", "d": "a state of complete confusion and disorder"}, {"t": "chest", "d": "the front part of the body between the neck and the stomach"}, {"t": "collapse", "d": "to fall down suddenly, usually because of illness or weakness"}, {"t": "consciousness", "d": "the state of being awake and aware of what is happening around you"}, {"t": "CPR", "d": "Cardiopulmonary Resuscitation: chest compressions to help someone whose heart has stopped"}, {"t": "emergency", "d": "a sudden dangerous situation that needs immediate action"}, {"t": "grab", "d": "to take or hold something quickly and strongly"}, {"t": "heartbreaking", "d": "very sad or upsetting"}, {"t": "kick off", "d": "to start, begin"}, {"t": "medication", "d": "medicine that you take to treat an illness"}, {"t": "paramedic", "d": "gives emergency care and takes people to hospital by ambulance"}, {"t": "pulse", "d": "the regular beating of the heart you can feel on your wrist or neck"}, {"t": "rewarding", "d": "giving satisfaction because you helped someone or achieved something good"}, {"t": "rollercoaster", "d": "a situation with many ups and downs, often emotional"}, {"t": "shift", "d": "a set period of time that a person works"}, {"t": "victim", "d": "a person hurt, killed or affected by an accident or crime"}, {"t": "go the extra mile", "d": "to try harder and do more than what is needed"}, {"t": "no pain, no gain", "d": "you cannot achieve success without hard work"}, {"t": "spring into action", "d": "to suddenly begin working or responding quickly"}, {"t": "teamwork makes the dream work", "d": "working together helps everyone reach success"}, {"t": "wouldn't trade it for anything", "d": "to consider something the most precious thing you have"}];
+var order = CARDS.map(function (_, i) { return i; });
+var pos = 0, flipped = false;
+var fc = document.getElementById('fc'), ft = document.getElementById('fc-t'), fh = document.getElementById('fc-h'), fn = document.getElementById('fc-n');
+function show() {
+  var c = CARDS[order[pos]];
+  ft.textContent = flipped ? c.d : c.t;
+  fc.className = 'fc' + (flipped ? ' back' : '');
+  fh.textContent = flipped ? 'Tap to see the term' : 'Tap to flip';
+  fn.textContent = (pos + 1) + ' of ' + CARDS.length;
+}
+fc.addEventListener('click', function () { flipped = !flipped; show(); });
+document.getElementById('fc-x').addEventListener('click', function () { pos = (pos + 1) % CARDS.length; flipped = false; show(); });
+document.getElementById('fc-b').addEventListener('click', function () { pos = (pos + CARDS.length - 1) % CARDS.length; flipped = false; show(); });
+document.getElementById('fc-s').addEventListener('click', function () {
+  for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+  pos = 0; flipped = false; show();
+});
+var sp = document.getElementById('fc-a');
+function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+var voices = [];
+function loadVoices() { if ('speechSynthesis' in window) voices = window.speechSynthesis.getVoices() || []; }
+loadVoices();
+if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = loadVoices;
+function pickVoice() {
+  var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+  var pref = /(zira|samantha|aria|jenny|susan|hazel|karen|moira|tessa|serena|female|google us english|google uk english female)/i;
+  var f = en.filter(function (v) { return pref.test(v.name); });
+  return f[0] || en[0] || null;
+}
+function tts(text) {
+  if (!('speechSynthesis' in window)) return;
+  var u = new SpeechSynthesisUtterance(text);
+  var v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+  u.rate = 0.85; u.pitch = 1.05;
+  window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+}
+var player = null;
+sp.addEventListener('click', function () {
+  var term = CARDS[order[pos]].t;
+  if (player) { try { player.pause(); } catch (e) {} }
+  try {
+    player = new Audio('audio/' + slug(term) + '.mp3');
+    player.addEventListener('error', function () { tts(term); });
+    var p = player.play(); if (p && p.catch) p.catch(function () { tts(term); });
+  } catch (e) { tts(term); }
+});
+show();
+</script>
+<script src="i18n.js?20261202r8"></script>
+<script src="fc-ar.js?20261202r8"></script>
+<script src="theme.js?20261202r8"></script>
+</body>
+</html>

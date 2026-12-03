@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards Lesson 4: Beyond the White Coat | Ahmed's Ai</title>
+<meta name="description" content="Key words of Lesson 4: Beyond the White Coat with their meanings.">
+<link rel="stylesheet" href="style.css?20261202r8">
+<script>try{var t=localStorage.getItem("theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script data-goatcounter="https://ahmedsai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo">A</span><span><b>Ahmed's Ai</b><small>Thanaweya study hub · منصة المذاكرة</small></span></a>
+  <nav class="nav"><a href="index.html">Home</a><a href="ask.html">Ask AI</a><a href="index.html#summaries">Subjects</a><a href="practice.html">Quizzes</a><a href="mistakes.html">Mistakes</a><a href="plan.html">Plan</a></nav>
+  <div class="tools"><button type="button" id="langbtn" class="tbtn">عربي</button><button type="button" id="themebtn" class="tbtn" aria-label="Toggle dark mode">☾</button></div>
+</div></header>
+<main class="wrap">
+  <a class="back" href="flashcards.html">← All flashcard decks</a>
+  <div class="page-head">
+    <h1>Flashcards Lesson 4: Beyond the White Coat</h1>
+    <p>24 key terms. Term on the front, meaning on the back.</p>
+  </div>
+  <p class="note"><b>How it works.</b> Tap a card to flip it. Use Next and Back, or Shuffle. The speaker button plays the English term in a female voice. If the audio file is missing, it uses your device voice.</p>
+  <div class="fc-wrap">
+    <button type="button" id="fc" class="fc" aria-live="polite"><span id="fc-t" class="fc-t"></span><small id="fc-h">Tap to flip</small></button>
+    <p id="fc-n" class="sec-sub" style="text-align:center"></p>
+    <div class="fc-row">
+      <button type="button" class="chip" id="fc-b">Back</button>
+      <button type="button" class="chip" id="fc-s">Shuffle</button>
+      <button type="button" class="chip" id="fc-a">Speak</button>
+      <button type="button" class="chip send" id="fc-x">Next</button>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">Ahmed's Ai · study notes, so always check small details against your book.</div></footer>
+<script>
+var CARDS = [{"t": "clutch", "d": "to hold something tightly and suddenly, from fear, hurt or pain"}, {"t": "forehead", "d": "the part of your face above your eyes and below your hair"}, {"t": "groan", "d": "to make a deep long sound showing pain, unhappiness or annoyance"}, {"t": "moan", "d": "to make a low sound expressing pain or sadness"}, {"t": "scope", "d": "a medical instrument used to look inside part of the body"}, {"t": "stitch (v)", "d": "to sew the edges of a wound together with a needle and thread"}, {"t": "stitch (n)", "d": "a sudden pain, like a stitch in your side"}, {"t": "swallow", "d": "to make food or drink go from your mouth down into your stomach"}, {"t": "urgency", "d": "importance, necessity, pressure, immediacy"}, {"t": "pale as a ghost", "d": "extremely pale, usually from fear, shock or illness"}, {"t": "rain cats and dogs", "d": "to rain very heavily"}, {"t": "soaked to the skin", "d": "completely wet from head to toe"}, {"t": "appointment", "d": "an arranged time to see someone, like a doctor"}, {"t": "prescription", "d": "a written order from a doctor so you can buy medicine"}, {"t": "symptom", "d": "a sign of an illness, like a cough or a headache"}, {"t": "stethoscope", "d": "a tool doctors use to listen to your heart and chest"}, {"t": "sterile", "d": "completely clean, with no germs"}, {"t": "relief", "d": "the good feeling when a worry or pain stops"}, {"t": "gratitude", "d": "the feeling of being thankful"}, {"t": "hesitation", "d": "a pause before doing something because you are not sure"}, {"t": "miserable", "d": "very unhappy or uncomfortable"}, {"t": "viral", "d": "caused by a virus"}, {"t": "engaging", "d": "so interesting that it holds your attention"}, {"t": "catchy", "d": "easy to remember, like a catchy song or title"}];
+var order = CARDS.map(function (_, i) { return i; });
+var pos = 0, flipped = false;
+var fc = document.getElementById('fc'), ft = document.getElementById('fc-t'), fh = document.getElementById('fc-h'), fn = document.getElementById('fc-n');
+function show() {
+  var c = CARDS[order[pos]];
+  ft.textContent = flipped ? c.d : c.t;
+  fc.className = 'fc' + (flipped ? ' back' : '');
+  fh.textContent = flipped ? 'Tap to see the term' : 'Tap to flip';
+  fn.textContent = (pos + 1) + ' of ' + CARDS.length;
+}
+fc.addEventListener('click', function () { flipped = !flipped; show(); });
+document.getElementById('fc-x').addEventListener('click', function () { pos = (pos + 1) % CARDS.length; flipped = false; show(); });
+document.getElementById('fc-b').addEventListener('click', function () { pos = (pos + CARDS.length - 1) % CARDS.length; flipped = false; show(); });
+document.getElementById('fc-s').addEventListener('click', function () {
+  for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+  pos = 0; flipped = false; show();
+});
+var sp = document.getElementById('fc-a');
+function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+var voices = [];
+function loadVoices() { if ('speechSynthesis' in window) voices = window.speechSynthesis.getVoices() || []; }
+loadVoices();
+if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = loadVoices;
+function pickVoice() {
+  var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+  var pref = /(zira|samantha|aria|jenny|susan|hazel|karen|moira|tessa|serena|female|google us english|google uk english female)/i;
+  var f = en.filter(function (v) { return pref.test(v.name); });
+  return f[0] || en[0] || null;
+}
+function tts(text) {
+  if (!('speechSynthesis' in window)) return;
+  var u = new SpeechSynthesisUtterance(text);
+  var v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+  u.rate = 0.85; u.pitch = 1.05;
+  window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+}
+var player = null;
+sp.addEventListener('click', function () {
+  var term = CARDS[order[pos]].t;
+  if (player) { try { player.pause(); } catch (e) {} }
+  try {
+    player = new Audio('audio/' + slug(term) + '.mp3');
+    player.addEventListener('error', function () { tts(term); });
+    var p = player.play(); if (p && p.catch) p.catch(function () { tts(term); });
+  } catch (e) { tts(term); }
+});
+show();
+</script>
+<script src="i18n.js?20261202r8"></script>
+<script src="fc-ar.js?20261202r8"></script>
+<script src="theme.js?20261202r8"></script>
+</body>
+</html>
