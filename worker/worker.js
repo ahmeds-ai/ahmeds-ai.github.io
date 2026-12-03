@@ -4,6 +4,21 @@ const MAX_CHARS = 600;
 const MAX_TOKENS = 380;
 const PER_VISITOR_DAY = 12;
 const GLOBAL_DAY = 80;
+const MODEL_MAIN = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+const MODEL_CHEAP = "@cf/meta/llama-3.1-8b-instruct-fast";
+function isCapErr(e) { const s = String((e && e.message) || e); return s.indexOf("4006") >= 0 || s.indexOf("daily free allocation") >= 0; }
+async function aiRun(env, sys, user, max, temp, mdl) {
+  try {
+    const r = await env.AI.run(mdl || MODEL_MAIN, { messages: [{ role: "system", content: sys }, { role: "user", content: user }], max_tokens: max, temperature: temp });
+    return String((r && (r.response || r.result)) || "").trim();
+  } catch (e) {
+    if (mdl !== MODEL_CHEAP && isCapErr(e)) {
+      const r2 = await env.AI.run(MODEL_CHEAP, { messages: [{ role: "system", content: sys }, { role: "user", content: user }], max_tokens: max, temperature: temp });
+      return String((r2 && (r2.response || r2.result)) || "").trim();
+    }
+    throw e;
+  }
+}
 
 const ADDR = new Set(["يخوي","يخويا","يخوي","يصاحبي","صاحبي","يعم","يباشا","يمان","يغالي","يحبيبي","حبيبي","يعمنا","يسطا","يمعلم","يجدع","يرايق","يصديقي","صديقي","يباشمهندس","يهندسه","يسيدي","غالي","يبرنس","برنس","يكبير","كبير","ياعم","عم","يزعيم","زعيم","يحج","حج","ياباشا","باشا","يمعلم","معلم","ياغالي","يبطل","بطل","ياصاحبي","يصاحبي","يا"]);
 function norm(msg) {
@@ -252,11 +267,7 @@ export default {
       const toEn = pending ? (/(انجليزي|إنجليزي|english)/i.test(prevU) || !/[A-Za-z]{3}/.test(message)) : /(انجليزي|إنجليزي|english)/i.test(message);
       let tr = "";
       try {
-        const r2 = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [
-          { role: "system", content: toEn ? "Translate the user's text into clear English. Output only the translation." : "ترجم النص اللي هيجيلك للعربي الفصيح المبسط بوضوح. سيب المصطلحات العلمية والاسماء الكيميائية بالانجليزي زي ما هي. اكتب الترجمة بس من غير اي مقدمة ولا شرح." },
-          { role: "user", content: last }
-        ], max_tokens: MAX_TOKENS, temperature: 0.2 });
-        tr = String((r2 && (r2.response || r2.result)) || "").trim();
+        tr = await aiRun(env, toEn ? "Translate the user's text into clear English. Output only the translation." : "ترجم النص اللي هيجيلك للعربي الفصيح المبسط بوضوح. سيب المصطلحات العلمية والاسماء الكيميائية بالانجليزي زي ما هي. اكتب الترجمة بس من غير اي مقدمة ولا شرح.", last, MAX_TOKENS, 0.2, MODEL_CHEAP);
       } catch (e) {}
       if (!tr) return reply({ error: "empty_reply", reply: "معرفتش اترجم دلوقتي. جرب تاني." }, 502, headers);
       ctx.waitUntil(Promise.all([
@@ -281,19 +292,15 @@ export default {
     }
     const qaPath = isAr(message) && !sq && !casual && !hist.length && /(مين|من هو|من هي|ايه|إيه|اي |ليه|لماذا|ازاي|كيف|فين|امتى|متى|كام|كم|هل|اشرح|عرف|اذكر|وضح|قارن|الفرق|ما هو|ما هي|ماهو|ماذا|؟)/.test(message) && !/(حاسس|زهقان|تعبان|مضايق|حزين|مخنوق)/.test(message);
     if (qaPath) {
-      const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-      const run = async (sys, user, max, temp) => {
-        const r = await env.AI.run(MODEL, { messages: [{ role: "system", content: sys }, { role: "user", content: user }], max_tokens: max, temperature: temp });
-        return String((r && (r.response || r.result)) || "").trim();
-      };
+      const run = async (sys, user, max, temp, mdl) => aiRun(env, sys, user, max, temp, mdl);
       let ar = "";
       try {
-        const en = await run("Translate the user's Arabic (often Egyptian dialect) question into clear natural English. Context: Egyptian high-school (Thanaweya Amma) chemistry and biology, so scientific words have their school meaning. Glossary: معايرة = titration, محلول قياسي = standard solution, مول = mole, مولارية = molarity, كاشف = indicator, ايونات سالبة = anions, ايونات موجبة = cations, الغدة الدرقية = thyroid gland, جار الدرقية = parathyroid, الكظرية = adrenal, النخامية = pituitary, باراثورمون = parathormone, كالسيتونين = calcitonin, ثيروكسين = thyroxine, انسولين = insulin, جلوكاجون = glucagon, اوكسين = auxin, انتقال ضوئي = phototropism. Output only the English question.", message, 120, 0.1);
+        const en = await run("Translate the user's Arabic (often Egyptian dialect) question into clear natural English. Context: Egyptian high-school (Thanaweya Amma) chemistry and biology, so scientific words have their school meaning. Glossary: معايرة = titration, محلول قياسي = standard solution, مول = mole, مولارية = molarity, كاشف = indicator, ايونات سالبة = anions, ايونات موجبة = cations, الغدة الدرقية = thyroid gland, جار الدرقية = parathyroid, الكظرية = adrenal, النخامية = pituitary, باراثورمون = parathormone, كالسيتونين = calcitonin, ثيروكسين = thyroxine, انسولين = insulin, جلوكاجون = glucagon, اوكسين = auxin, انتقال ضوئي = phototropism. Output only the English question.", message, 120, 0.1, MODEL_CHEAP);
         if (en) {
           const kb1 = kbFind(en, 3);
           const ans = await run((kb1.length ? "Use the BOOK NOTES below as the source of truth for the answer and follow their wording. If they do not cover the question, answer only from facts you are sure of. BOOK NOTES:\n" + kbCtx(kb1) + "\n\n" : "") + "You are a careful, knowledgeable assistant. Answer the question accurately and briefly (at most 5 short lines or points). State only facts you are sure of. If you are not sure or it concerns events after your knowledge, say exactly: I am not sure. Do not invent names, numbers or formulas. No preamble.", en, 300, 0.15);
           if (ans) {
-            ar = await run("Translate the text into simple, correct Egyptian colloquial Arabic (عامية مصرية بسيطة وواضحة), short plain sentences. Keep scientific terms, chemical element and compound names, formulas, symbols and numbers in English/Latin letters exactly (for example Mn, Cr2O7 2-, pH, ATP). Translate ordinary words and country or person names into Arabic. Translate 'I am not sure' as 'مش متأكد'. Do not add or remove information. Output only the Arabic text, with no notes.", ans, 320, 0.1);
+            ar = await run("Translate the text into simple, correct Egyptian colloquial Arabic (عامية مصرية بسيطة وواضحة), short plain sentences. Keep scientific terms, chemical element and compound names, formulas, symbols and numbers in English/Latin letters exactly (for example Mn, Cr2O7 2-, pH, ATP). Translate ordinary words and country or person names into Arabic. Translate 'I am not sure' as 'مش متأكد'. Do not add or remove information. Output only the Arabic text, with no notes.", ans, 320, 0.1, MODEL_CHEAP);
             ar = ar.replace(FOREIGN, "").trim();
             if (ar && /(oxidation|acid|base|titration|hormone|gland|bone|muscle|\bion|element|reaction|cell|enzyme|molar|catalyst|alloy|chemical|biolog)/i.test(ans)) ar += "\n\nراجع الإجابة مع كتابك.";
           }
@@ -311,12 +318,10 @@ export default {
       const kb2 = kbFind(message + " " + (hist.length ? hist[hist.length - 1].content.slice(0, 200) : ""), 3);
       if (kb2.length) extraMsgs = [{ role: "system", content: "BOOK NOTES from the student's own summaries. Use them as the source of truth for this answer and follow their wording; do not add facts that contradict them. If the question is not covered, answer only from facts you are sure of.\n\n" + kbCtx(kb2) }];
     }
-    let model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-    // TESTMODEL
     let answer = "";
     try {
       const wantStream = body && body.stream === true && !sq && !casual;
-      const res = await env.AI.run(model, {
+      const aiArgs = {
         messages: [
           { role: "system", content: SYSTEM },
           { role: "user", content: "ازيك" },
@@ -342,7 +347,14 @@ export default {
         temperature: casual ? 0.3 : 0.15, top_p: 0.8,
         ...(casual ? { repetition_penalty: 1.15 } : {}),
         stream: wantStream
-      });
+      };
+      let res;
+      try {
+        res = await env.AI.run(MODEL_MAIN, aiArgs);
+      } catch (e1) {
+        if (!isCapErr(e1)) throw e1;
+        res = await env.AI.run(MODEL_CHEAP, aiArgs);
+      }
       if (wantStream) {
         ctx.waitUntil(Promise.all([
           env.CHAT_KV.put(ipKey, String(ipCount + 1), { expirationTtl: 172800 }),
